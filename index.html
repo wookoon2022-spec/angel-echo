@@ -5246,7 +5246,6 @@ function illustratedPrologue(assetsReady){
   const actorCanvas=scene.querySelector(".cityActors").getContext("2d");
   const progress=scene.querySelector(".cityPlayback i"),reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let step=0,auto=false,age=0,read=0,last=0,frame=0,actorTime=-1,raf;
-  const previous=button("이전",()=>{if(step&&!scene.classList.contains("leaving")){step--;render()}});
   const playback=button("대사 자동",()=>{
     if(scene.classList.contains("leaving"))return;
     auto=!auto;updatePlayback();
@@ -5261,7 +5260,6 @@ function illustratedPrologue(assetsReady){
     age=0;read=0;frame=-1;actorTime=-1;
     progress.style.transform="scaleX(0)";
     name.textContent=shot.speaker;line.textContent=shot.line;
-    previous.hidden=step===0;
     dialogue.classList.toggle("announcement",!!shot.signal&&shot.signal!=="escort");
     scene.classList.toggle("watchPost",!!shot.actors);
   }
