@@ -471,11 +471,11 @@ footer{height:168px;padding:0 0 19px;background:linear-gradient(transparent,#081
 #autoPlay{min-width:73px;height:44px;touch-action:manipulation}
 #autoPlay[data-auto=all]{color:#102034;background:#ffe5a1;border-color:#fff1d1}
 #intro .skip[hidden]{display:none}
-#wheel.cancel .cancelAction{color:#ffdfbd;border-color:#d8a58d;background:radial-gradient(ellipse at 45% 35%,#5e3e58,#221e38 74%)}
-#wheel.cancel .cancelAction svg{width:25px;height:25px;pointer-events:none}
+#wheel.cancel .backAction{color:#ffdfbd;border-color:#d8a58d;background:radial-gradient(ellipse at 45% 35%,#5e3e58,#221e38 74%)}
+#wheel.cancel .backAction svg{width:25px;height:25px;pointer-events:none}
 @media(pointer:coarse){
-  #wheel.cancel .cancelAction{width:70px;height:70px}
-  #wheel.cancel .cancelAction span{top:60px}
+  #wheel.cancel .backAction{width:70px;height:70px}
+  #wheel.cancel .backAction span{top:60px}
   #result .menu button.main{min-width:240px;min-height:72px;font-size:23px}
 }
 
@@ -1606,7 +1606,7 @@ function showWheel(u){
   wheel.className=mode;
   wheel.style.left=b.x+"px";
   wheel.style.top=menuTop(mode,b.y)+"px";
-  if(mode==="finish")return finishButtons(u);if(mode==="cancel")return orderCancelButton();if(mode==="magic")finishButtons(u,true);const spots=face?facing.map(([dx,dy])=>{
+  if(mode==="finish")return finishButtons(u);if(mode==="cancel")return orderBackButton();if(mode==="magic")finishButtons(u,true);const spots=face?facing.map(([dx,dy])=>{
     const p=flat({x:u.x+dx,y:u.y+dy});
     return [(p.x-flat(u).x)*faceOffset,(p.y-flat(u).y)*faceOffset];
   }):spellSpots;
@@ -1887,7 +1887,7 @@ const rules='<dl>'+
 '<dt>목표</dt><dd>적을 모두 쓰러뜨리거나 3분 뒤 남은 체력 비율에서 앞서세요.</dd>'+
 '<dt>이동</dt><dd>아군을 선택하고 빈칸을 누르세요. 빈 땅을 끌면 지도를 둘러봅니다.</dd>'+
 '<dt>공격</dt><dd>적을 누르세요. 병사는 길게 누를수록 공격이 강해집니다. 적 체력바를 터치하면 정보를 봅니다.</dd>'+
-'<dt>마법</dt><dd>마법을 고른 뒤 목표를 누르면 시전합니다. 선택을 바꾸려면 캐릭터 옆의 취소 아이콘을 누르세요.</dd>'+
+'<dt>마법</dt><dd>마법을 고른 뒤 목표를 누르면 시전합니다. 머리 위의 이전을 누르면 스킬 목록으로 돌아갑니다.</dd>'+
 '<dt>방어</dt><dd>자신을 누르면 방향을 바꾸거나 방어할 수 있습니다. 방어는 피해 '+guardReduction("basic")+'% 감소, 철벽은 피해 '+guardReduction("iron")+'% 감소에 대기 시간 두 배입니다.</dd>'+
 '<dt>지형</dt><dd>아래로 공격하면 높이 한 단계당 피해 +10%. 계단으로 고지대에 올라가면 아래쪽 적을 유리하게 공격할 수 있습니다.</dd>'+
 '<dt>자동</dt><dd>상단 자동 메뉴에서 전체 조작 방식과 전술을 정하세요. 초상화의 메뉴에서는 아군별로 설정할 수 있어요.</dd></dl>';
@@ -2265,13 +2265,18 @@ function magicAnchor(u,p){
   if(spell===5&&onBoard(p)&&!game.map.blocked(p)&&dist(u,p)<=4)return u;
   return p;
 }
-function orderCancelButton(){
+function orderBackButton(){
   const btn=document.createElement("button");
-  btn.type="button";btn.className="cancelAction";
-  btn.setAttribute("aria-label","선택 취소");
-  btn.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 2L10 8 16 2 18 4 12 10 18 16 16 18 10 12 4 18 2 16 8 10 2 4Z"/></svg><span>취소</span>';
+  btn.type="button";btn.className="backAction";
+  btn.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M9 2h3v3h-2v3h8v4h-8v3h2v3H9v-2H6v-3H3v-2H1V9h2V7h3V4h3Z"/></svg><span>이전</span>';
   btn.onpointerenter=()=>{pointer=null};
-  btn.onclick=()=>{cancelOrder();hud()};
+  btn.onclick=()=>{
+    const u=hero(),kind=armed;
+    cancelOrder();
+    if(kind==="magic"&&ready(u)){openSpells(u);return}
+    if((kind==="skill"||kind==="heal")&&ready(u))stance=u;
+    hud();
+  };
   wheel.append(btn);
 }
 function spellOutline(a){
@@ -2340,7 +2345,7 @@ function menuTop(mode,y){
   return mode==="face"?y:clamp(y-40,244,552);
 }
 
-function placeFinishButtons(b){
+function placeActionRow(b){
   if(wheel.matches(":has(button:active)"))return;
   const buttons=[...wheel.children],step=82;
   const span=(buttons.length-1)*step/2;
@@ -2350,28 +2355,6 @@ function placeFinishButtons(b){
     button.style.left=(center-b.x-span+i*step)+"px";
     button.style.top=(y-b.y)+"px";
   });
-}
-function placeCancelButton(u,b){
-  if(wheel.matches(":has(button:active)"))return;
-  const halfWidth=38,above=29,below=47;
-  const barY=Math.max(80,b.y-140)-b.y;
-  const spots=[[-86,-65],[86,-65],[86,-136],[86,-77],[-86,-136],[-86,-77],[0,barY-(showNames?82:65)],[0,66]];
-  const others=game.units.filter(v=>v.hp&&v!==u)
-    .map(v=>({ ...project(pos(v)), enemy:v.team, height:v.big?165:125 }));
-  let best=Infinity,point;
-  for(const [i,[offset,dy]] of spots.entries()){
-    const x=clamp(b.x+offset,16+halfWidth,1584-halfWidth),dx=x-b.x,y=b.y+dy;
-    const top=y-above,bottom=y+below;
-    let cost=i*4+Math.abs(offset-dx)*3+Math.hypot(dx,dy+79)*.45;
-    if(top<108||bottom>755)cost+=1500+Math.max(108-top,bottom-755);
-    if(Math.abs(dx)<halfWidth+40&&top<b.y+30&&bottom>b.y+Math.min(barY,-122)-14)cost+=1700;
-    for(const p of others){
-      if(Math.abs(x-p.x)<halfWidth+36&&top<p.y+23&&bottom>p.y-p.height)cost+=p.enemy?480:135;
-    }
-    if(cost<best){best=cost;point=[dx,dy]}
-  }
-  const button=wheel.firstElementChild;
-  button.style.left=point[0]+"px";button.style.top=point[1]+"px";
 }
 
 // Empty ground is both a destination and a drag surface. Commit only on release.
@@ -2439,14 +2422,9 @@ $("#stage").insertBefore(bearingsMenu,$("header"));
 function layoutActions(u){
   const mode=wheelMode(u),b=project(pos(u));
   const onScreen=b.x>=0&&b.x<=1600&&b.y>=60&&b.y<=900;
-  if(mode==="finish"){
-    wheel.hidden=!onScreen;
-    if(onScreen)placeFinishButtons(b);
-  }
-  if(mode==="cancel"){
-    const anchor={x:clamp(b.x,60,1540),y:clamp(b.y,190,738)};
-    wheel.style.left=anchor.x+"px";wheel.style.top=anchor.y+"px";
-    placeCancelButton(u,anchor);
+  if(mode==="finish"||mode==="cancel"){
+    wheel.hidden=mode==="finish"&&!onScreen;
+    if(!wheel.hidden)placeActionRow(b);
   }
   const visible=onScreen&&mode==="finish"&&!modal.open;
   if(!visible&&!bearingsMenu.hidden)previewDir=null;
