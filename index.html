@@ -1762,16 +1762,18 @@ function under(p){
 function target(p){
   if(!p)return {};const pick=pickedEnemy(p);if(pick)return {unit:pick,cell:square(pick)};
   const q=nearest(p),feet=q&&game.units.find(v=>v.hp&&same(square(v),q));
-  const ground=q&&!feet&&(armed==="move"||(!armed&&modeOn(null)==="move"&&ready(hero())&&inRange(hero(),q,"move")));
+  const u=hero();
+  if(q&&!feet&&modeOn(null)==="move"&&ready(u)&&inRange(u,q,"move"))return {cell:q,moveCell:true};
+  if(armed==="move")return {unit:feet,cell:q};
   const body=under(p);
   if(armed==="heal"){
-    const u=hero(),eligible=v=>v&&healTarget(game,u,square(v))===v;
+    const eligible=v=>v&&healTarget(game,u,square(v))===v;
     const ally=[feet,body].find(eligible)||game.units.filter(eligible).filter(v=>{
       const b=project(pos(v));return Math.abs(b.x-p.x)<34&&b.y-p.y>=-10&&b.y-p.y<118;
     }).sort((a,b)=>Math.abs(project(pos(a)).x-p.x)-Math.abs(project(pos(b)).x-p.x))[0];
     return ally?{unit:ally,cell:square(ally)}:{unit:feet||body,cell:feet?square(feet):body?square(body):q};
   }
-  const unit=feet||(body&&!body.team&&body!==hero()&&!armed?body:ground?null:nearEnemies(p)[0]||body);
+  const unit=feet||(body&&!body.team&&body!==u&&!armed?body:nearEnemies(p)[0]||body);
   return {unit,cell:unit?square(unit):q};
 }
 function coords(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.x)*1600/r.width,y:(e.clientY-r.y)*900/r.height}}
@@ -1805,14 +1807,14 @@ function inRange(u,p,kind){
 canvas.oncontextmenu=e=>e.preventDefault();
 canvas.onpointermove=e=>pointer=coords(e);
 canvas.onpointerleave=()=>pointer=null;
-canvas.onpointerdown=e=>{if(pendingSkill)return;
+canvas.onpointerdown=(e,lockedTarget)=>{if(pendingSkill)return;
   if(modal.open||game.result||e.button===1)return;
   const u=hero();
   if(charge){
     if(e.button===2&&u.role&&u.role!==1){charge.kind="skill";tone(520,760,.12)}
     return;
   }
-  pointer=coords(e);const {unit,cell}=target(pointer);
+  pointer=coords(e);const {unit,cell}=lockedTarget??target(pointer);
   if(e.button===2&&!u.role){cancelOrder();return}
   if(e.ctrlKey&&u.role){ctrlTap=false;if(!ready(u))return;if(u.role===1){selectOrder("skill");return}armed="skill"}
   if(unit&&!unit.team&&!armed&&e.button===0){choose(unit.i);return}
@@ -2389,15 +2391,17 @@ function bindMapDrag(){
       if(hit){inspectUnit(hit);pointer=null;return}
     }
     inspectedUnit=null;
+    const spot=target(p);
     if(!charge&&!e.ctrlKey&&e.button===0&&(!armed||armed==="move")){
-      const h=hero(),b=project(pos(h)),hit=target(p).unit;
-      const self=ready(h)&&Math.abs(p.x-b.x)<25&&b.y-p.y>0&&b.y-p.y<110&&!hit;
+      const h=hero(),b=project(pos(h)),hit=spot.unit;
+      const self=!spot.moveCell&&!hit&&ready(h)&&Math.abs(p.x-b.x)<25&&b.y-p.y>0&&b.y-p.y<110;
       if(self||hit===h||(!armed&&hit&&!hit.team)){
         inspectUnit(hit||h);openStance(hit||h);return;
       }
     }
-    if(!charge&&(e.button===1||e.button===0&&!e.ctrlKey&&!target(p).unit&&!(armed==="attack"||armed==="skill"))){
-      mapPress={id:e.pointerId,x:e.clientX,y:e.clientY,p,origin:{...camera},moved:false,button:e.button,u:hero(),order:armed};
+    if(!charge&&(e.button===1||e.button===0&&!e.ctrlKey&&!spot.unit&&!(armed==="attack"||armed==="skill"))){
+      mapPress={id:e.pointerId,x:e.clientX,y:e.clientY,p,origin:{...camera},moved:false,button:e.button,
+        u:hero(),order:armed,moveTarget:spot.moveCell?spot:null};
       canvas.setPointerCapture(e.pointerId);
       return;
     }
@@ -2420,8 +2424,8 @@ function bindMapDrag(){
     if(d.id!==e.pointerId)return;
     mapPress=null;
     if(!d.moved&&d.button===0&&hero()===d.u&&armed===d.order&&
-       Math.hypot(e.clientX-d.x,e.clientY-d.y)<6&&!target(coords(e)).unit){
-      manual();down(e);
+       Math.hypot(e.clientX-d.x,e.clientY-d.y)<6&&(d.moveTarget||!target(coords(e)).unit)){
+      manual();down(e,d.moveTarget);
     }
   };
   canvas.onpointercancel=e=>{mapPress=null;cancel(e)};
