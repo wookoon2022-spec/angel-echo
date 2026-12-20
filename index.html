@@ -2335,47 +2335,38 @@ function menuTop(mode,y){
   return mode==="face"?y:clamp(y-40,244,552);
 }
 
-function placeFinishButtons(u,b){
+function placeFinishButtons(b){
   if(wheel.matches(":has(button:active)"))return;
-  const buttons=[...wheel.children],count=buttons.length;
+  const buttons=[...wheel.children],step=82;
+  const span=(buttons.length-1)*step/2;
+  const center=clamp(b.x,span+42,1558-span);
+  const y=clamp(Math.max(80,b.y-140)-(showNames?84:67),66,710);
+  buttons.forEach((button,i)=>{
+    button.style.left=(center-b.x-span+i*step)+"px";
+    button.style.top=(y-b.y)+"px";
+  });
+}
+function placeCancelButton(u,b){
+  if(wheel.matches(":has(button:active)"))return;
   const halfWidth=38,above=29,below=47;
   const barY=Math.max(80,b.y-140)-b.y;
-  const row=(dy,step=78)=>buttons.map((_,i)=>[(i-(count-1)/2)*step,dy]);
-  const split=[[-86,-67],[86,-67]];
-  const groups=count===1?[[[-86,-65]],[[86,-65]]]:count===2?[split]:[
-    [...split,[86,-148]],[...split,[-86,-148]]
-  ];
-  for(const side of [1,-1]){
-    groups.push(buttons.map((_,i)=>[side*86,-136+(i-(count-1)/2)*80]));
-    groups.push(buttons.map((_,i)=>[side*86,-77+(i-(count-1)/2)*80]));
-  }
-  groups.push(row(barY-(showNames?82:65)),row(66));
+  const spots=[[-86,-65],[86,-65],[86,-136],[86,-77],[-86,-136],[-86,-77],[0,barY-(showNames?82:65)],[0,66]];
   const others=game.units.filter(v=>v.hp&&v!==u)
     .map(v=>({ ...project(pos(v)), enemy:v.team, height:v.big?165:125 }));
-  let best=Infinity,spots;
-  for(const [i,group] of groups.entries()){
-    const xs=group.map(([dx])=>b.x+dx);
-    const minX=Math.min(...xs),maxX=Math.max(...xs);
-    const shift=clamp(0,16+halfWidth-minX,1584-halfWidth-maxX);
-    const points=group.map(([dx,dy])=>[dx+shift,dy]);
-    let cost=i*4+Math.abs(shift)*3;
-    for(const [dx,dy] of points){
-      const x=b.x+dx,y=b.y+dy;
-      cost+=Math.hypot(dx,dy+79)*.45;
-      const top=y-above,bottom=y+below;
-      if(top<108||bottom>755)cost+=1500+Math.max(108-top,bottom-755);
-      if(Math.abs(dx)<halfWidth+40&&top<b.y+30&&bottom>b.y+Math.min(barY,-122)-14)cost+=1700;
-      for(const p of others){
-        if(Math.abs(x-p.x)<halfWidth+36&&top<p.y+23&&bottom>p.y-p.height)
-          cost+=p.enemy?480:135;
-      }
+  let best=Infinity,point;
+  for(const [i,[offset,dy]] of spots.entries()){
+    const x=clamp(b.x+offset,16+halfWidth,1584-halfWidth),dx=x-b.x,y=b.y+dy;
+    const top=y-above,bottom=y+below;
+    let cost=i*4+Math.abs(offset-dx)*3+Math.hypot(dx,dy+79)*.45;
+    if(top<108||bottom>755)cost+=1500+Math.max(108-top,bottom-755);
+    if(Math.abs(dx)<halfWidth+40&&top<b.y+30&&bottom>b.y+Math.min(barY,-122)-14)cost+=1700;
+    for(const p of others){
+      if(Math.abs(x-p.x)<halfWidth+36&&top<p.y+23&&bottom>p.y-p.height)cost+=p.enemy?480:135;
     }
-    if(cost<best){best=cost;spots=points}
+    if(cost<best){best=cost;point=[dx,dy]}
   }
-  buttons.forEach((btn,i)=>{
-    const [x,y]=spots[i];
-    btn.style.left=x+"px";btn.style.top=y+"px";
-  });
+  const button=wheel.firstElementChild;
+  button.style.left=point[0]+"px";button.style.top=point[1]+"px";
 }
 
 // Empty ground is both a destination and a drag surface. Commit only on release.
@@ -2443,12 +2434,12 @@ function layoutActions(u){
   const onScreen=b.x>=0&&b.x<=1600&&b.y>=60&&b.y<=900;
   if(mode==="finish"){
     wheel.hidden=!onScreen;
-    if(onScreen)placeFinishButtons(u,b);
+    if(onScreen)placeFinishButtons(b);
   }
   if(mode==="cancel"){
     const anchor={x:clamp(b.x,60,1540),y:clamp(b.y,190,738)};
     wheel.style.left=anchor.x+"px";wheel.style.top=anchor.y+"px";
-    placeFinishButtons(u,anchor);
+    placeCancelButton(u,anchor);
   }
   const visible=onScreen&&mode==="finish"&&!modal.open;
   if(!visible&&!bearingsMenu.hidden)previewDir=null;
