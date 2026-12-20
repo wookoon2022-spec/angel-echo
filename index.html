@@ -885,6 +885,9 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const dist=(p,q)=>Math.abs(p.x-q.x)+Math.abs(p.y-q.y);
 const same=(a,b)=>a.x===b.x&&a.y===b.y;
 const STEP=.36, REAR_BONUS=.25;
+const GUARD_DAMAGE={basic:.5,iron:.2};
+const guardDamage=u=>GUARD_DAMAGE[u.guard]??1;
+const guardReduction=kind=>Math.round((1-GUARD_DAMAGE[kind])*100);
 // Sprite rows are screen ↘, ↙, ↗, ↖ in the isometric projection.
 const facing=[[1,0],[0,1],[0,-1],[-1,0]];
 function direction(dx,dy,fallback=0){
@@ -923,7 +926,7 @@ const spells=[
   {name:"별의 파동",range:0,cast:15,power:108,info:"자신 중심 4칸 이내 모든 적에게 108 피해"}
 ];
 const skills=[null,
-  {name:"철벽",info:"다음 행동까지 받는 피해 60% 감소 · 대기 2배"},
+  {name:"철벽",info:`다음 행동까지 받는 피해 ${guardReduction("iron")}% 감소 · 대기 2배`},
   {name:"화살비",info:"중심과 상하좌우 5칸에 각각 75% 피해"},
   {name:"전력 베기",info:"공격력 30% 증가 · 행동 대기 30% 증가"}
 ];
@@ -1062,7 +1065,7 @@ class Battle{
       if(special)base*=u.role===2?.75:1.3;
       if(!magic&&u.flame>this.clock)base*=1.2;
       const bonus=terrainBonus(u,v,a);base*=bonus.factor*(u.lvMul||1);const rear=!magic&&behind(u,v);
-      const defense=v.guard==="iron"?.4:v.guard?.5:1;
+      const defense=guardDamage(v);
       const damage=Math.round(base*(1+.5*(combo-1))*defense*(rear?1+REAR_BONUS:1));
       v.hp=Math.max(0,v.hp-damage);v.hurt=this.clock;
       this.effect("damage",v,{damage,combo,rear,terrain:bonus.label,by:u});
@@ -1883,7 +1886,7 @@ const rules='<dl>'+
 '<dt>이동</dt><dd>아군을 선택하고 빈칸을 누르세요. 빈 땅을 끌면 지도를 둘러봅니다.</dd>'+
 '<dt>공격</dt><dd>적을 누르세요. 병사는 길게 누를수록 공격이 강해집니다. 적 체력바를 터치하면 정보를 봅니다.</dd>'+
 '<dt>마법</dt><dd>마법을 고른 뒤 목표를 누르면 시전합니다. 선택을 바꾸려면 캐릭터 옆의 취소 아이콘을 누르세요.</dd>'+
-'<dt>방어</dt><dd>자신을 누르면 방향을 바꾸거나 방어할 수 있습니다. 방어는 피해 50% 감소, 철벽은 피해 60% 감소에 대기 시간 두 배입니다.</dd>'+
+'<dt>방어</dt><dd>자신을 누르면 방향을 바꾸거나 방어할 수 있습니다. 방어는 피해 '+guardReduction("basic")+'% 감소, 철벽은 피해 '+guardReduction("iron")+'% 감소에 대기 시간 두 배입니다.</dd>'+
 '<dt>지형</dt><dd>아래로 공격하면 높이 한 단계당 피해 +10%. 계단으로 고지대에 올라가면 아래쪽 적을 유리하게 공격할 수 있습니다.</dd>'+
 '<dt>자동</dt><dd>상단 자동 메뉴에서 전체 조작 방식과 전술을 정하세요. 초상화의 메뉴에서는 아군별로 설정할 수 있어요.</dd></dl>';
 function panel(type){
@@ -2308,8 +2311,8 @@ const spellSpots=[[-69,-114],[69,-114],[156,-38],[139,62],[-139,62],[-156,-38]];
 const guardSpots=[[-48,126],[48,126]];
 function finishButtons(u,magic=false){
   const choices=[
-    ["철벽","Ctrl","피해 60% 감소 · 대기 2배",()=>selectOrder("skill")],
-    ["방어","D","피해 50% 감소 · 기본 대기",defend]
+    ["철벽","Ctrl","피해 "+guardReduction("iron")+"% 감소 · 대기 2배",()=>selectOrder("skill")],
+    ["방어","D","피해 "+guardReduction("basic")+"% 감소 · 기본 대기",defend]
   ];
   if(JOBS[u.job])choices[0]=[u.skill.name,"",u.skill.info,()=>selectOrder("skill")];
   if(!magic&&!u.role)choices.push(["스킬","1~6","가진 마법 고르기",()=>openSpells(u)]);
@@ -3167,7 +3170,7 @@ function finishSkill(){
 // ── 자동 판단 ──
 function hitPower(u,e,spell){
   let d=u.role?u.low*(u.role===3?1.1:1)*(u.flame>game.clock?1.2:1)*(behind(u,e)?1+REAR_BONUS:1):spells[spell].power;
-  return d*(e.guard==="iron"?.4:e.guard?.5:1);
+  return d*guardDamage(e);
 }
 function threatened(u,foes){
   const me=square(u);
