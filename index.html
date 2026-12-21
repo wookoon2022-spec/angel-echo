@@ -623,11 +623,13 @@ footer{height:168px;padding:0 0 19px;background:linear-gradient(transparent,#081
 #result .stage{display:block;font-size:20px;letter-spacing:3px;color:#bcd0ff;margin-bottom:-4px}
 /* 전투 선택 · 막 완료 */
 .chapterEnd article{min-width:760px}
-#curtain .stageSelect article{inset:51px 68px auto}
-#curtain .stageSelect h2{font-size:69px;margin:0 0 21px}
+#curtain .stageSelect article{inset:46px 68px auto}
+#curtain .stageSelect h2{font-size:64px;margin:0 0 26px;text-align:left}
 .stageColumns{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
 .stageColumns small{display:block;margin-inline:4px;font-size:19px;letter-spacing:2px}
-.stageBrowseTools{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:23px}
+.stageBrowseTools{position:absolute;top:10px;right:122px;display:flex;align-items:center;gap:10px}
+.stageSelect article>.menu{position:absolute;right:0;top:6px;margin:0}
+#curtain .stageSelect article>.menu button{padding:9px 15px;min-width:102px}
 .stageBrowseTools button{padding:7px 20px}
 .stageBrowseTools button[aria-pressed=true]{background:#ecd0a7;color:#1d2031;border-color:#f3dcba}
 .stageBrowseTools small{font-size:15px;color:#dec6a5;margin-left:12px}
@@ -659,8 +661,8 @@ footer{height:168px;padding:0 0 19px;background:linear-gradient(transparent,#081
 #fortressOverview header button{padding:8px 18px}
 #fortressOverview canvas{position:static;display:block;width:1100px;height:520px;border:1px solid #7f705dc4;cursor:crosshair}
 #fortressOverview p{margin:12px 0 0;color:#ccd7e9;font-size:17px}
-#raidHud{position:absolute;z-index:4;left:50%;top:83px;transform:translateX(-50%);
-  width:526px;padding:10px 15px 12px;background:#131827eb;color:#ffe4af;
+#raidHud{position:absolute;z-index:4;left:23px;top:154px;
+  width:399px;padding:10px 15px 12px;background:#131827eb;color:#ffe4af;
   border:1px solid #e8b680a6;border-radius:7px;pointer-events:none}
 #raidHud[hidden]{display:none}
 #raidHud>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;font-size:17px}
@@ -7391,7 +7393,7 @@ function showSiegeScene(lines,actor,caption,onDone=null){
   };
   line();button.focus({preventScroll:true});
   const start=performance.now(),old={x:camera.x,y:camera.y},b=project(actor.raid?raidCenter(actor):actor);
-  const end={x:viewX(old.x+b.x-800),y:viewY(old.y+b.y-355)};
+  const end={x:viewX(old.x+b.x-800),y:viewY(old.y+b.y-(actor.raid?425:355))};
   const ms=idleReduced.matches?1:560;
   function travel(now){
     if(game!==battle||siegeScene.hidden)return;
