@@ -1655,18 +1655,23 @@ function terrain(){
  return layer;
 }
 const stonework=terrain();
-</script><script>const ENEMY_ART={"council-bow":"./assets/8c5cfb2ce4ca05c7327aee3c.webp","council-captain":"./assets/4f00e1ebc6020de22a15f298.webp","crossbow":"./assets/a6068a87b81179787b06fd2d.webp","drone":"./assets/3d20f74e23b35c72295fff02.webp","echo":"./assets/49495fe697d4d6e585b1bda1.webp","frost":"./assets/0709bafe535cc5786d551f3e.webp","jailer":"./assets/5389353103e895498bb53d2a.webp","plate":"./assets/3a51c2c922fe848e530b1fa3.webp","prism":"./assets/47ba11e9f639fd182d8dd22a.webp","rampart":"./assets/f5dfb2f37505609924185053.webp","recovery":"./assets/7efff3df3d34530218a517ac.webp","tracker":"./assets/728bf43a5552dc23502667be.webp"};"use strict";
+</script><script>const ENEMY_ART={"council-bow":"./assets/714b37613a3c8702da2b42fc.webp","council-captain":"./assets/f0ed343b258febbd19c13902.webp","crossbow":"./assets/55461dd27ff2579fb7d0eb9f.webp","drone":"./assets/a405f8df173eb8a6d8b66e5f.webp","echo":"./assets/df295e0cbc037bf04963e55c.webp","frost":"./assets/792a306cb55f46bbcd984e76.webp","jailer":"./assets/f208e384b534f919c604a8ee.webp","plate":"./assets/9ed1726705551104241d70d0.webp","prism":"./assets/f82d78713dd8071bbce6c7ba.webp","rampart":"./assets/e52ab408eb2668d56d1f7671.webp","recovery":"./assets/34dd1d4b9df6a8eb8c7036fc.webp","tracker":"./assets/0c07c37872a4f7547a66db7f.webp"};"use strict";
 // Authored at 1:2 resolution. Frames are blitted at integer scale without interpolation.
 const Pixels=(()=>{
  const urls=["./assets/ecee0af54f4151b0c4dc277e.webp","./assets/e180025614dfa672e262dcf7.webp","./assets/2aba94b68c03542902f50a31.webp","./assets/6cd6870e009eda943870b3e8.webp","./assets/51824004f853abfb68600bcf.webp","./assets/a0c5115c0a88aa4cb45751af.webp","./assets/e8848f2f9af676ed8c6d5e76.webp","./assets/d5e80eceab38c838fbf5c340.webp","./assets/dcc5477284cbc8c416b165d8.webp","./assets/7deb7d61022880ad6731986e.png","./assets/a7e9ea39b46cd609c2defd76.webp"];
  const sheets=urls.map(src=>{const image=new Image();image.src=src;return image});
  const enemies=new Map();
+ const enemyCacheLimit=8;
  function enemySheet(look){
    if(typeof ENEMY_ART==="undefined"||!ENEMY_ART[look])return null;
-   if(!enemies.has(look)){
-     const image=new Image();image.src=ENEMY_ART[look];enemies.set(look,image);
+   const cached=enemies.get(look);
+   if(cached){
+     enemies.delete(look);enemies.set(look,cached);
+     return cached;
    }
-   return enemies.get(look);
+   const image=new Image();image.src=ENEMY_ART[look];enemies.set(look,image);
+   if(enemies.size>enemyCacheLimit)enemies.delete(enemies.keys().next().value);
+   return image;
  }
  const ready=Promise.all(sheets.map(s=>s.decode().catch(e=>new Promise((ok,no)=>{const c=()=>s.naturalWidth?ok():no(e);s.complete?c():s.addEventListener("load",c,{once:true})}))));
  const first={idle:0,walk:8,attack:16,skill:28,hit:40,fall:44};
@@ -1687,9 +1692,9 @@ const Pixels=(()=>{
    const n=dir*52+first[action]+Math.floor(frame)%lengths[action];
    if(typeof i==="string"){
      const sheet=enemySheet(i);
-     if(sheet?.naturalWidth===1950){
+     if(sheet?.naturalWidth===2600){
        ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-       ctx.drawImage(sheet,n%13*150,Math.floor(n/13)*135,150,135,
+       ctx.drawImage(sheet,n%13*200,Math.floor(n/13)*180,200,180,
          R(x-50*scale),R(y-78*scale),100*scale,90*scale);
        ctx.restore();
        return;
