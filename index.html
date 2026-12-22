@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>천사의 잔향 · 7구역 검문소</title>
+<html lang="ko"><head><link rel="preload" as="image" href="./assets/1974df5619ffaaebb51eb932.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="./assets/4609c3356e536fafe38f4add.woff2" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>천사의 잔향 · 7구역 검문소</title>
 <style>
 html,body{margin:0;background:#080f21;overflow:hidden;overscroll-behavior:none}
 #gameViewport{position:fixed;isolation:isolate;overflow:hidden;
@@ -51,7 +51,32 @@ html,body{margin:0;background:#080f21;overflow:hidden;overscroll-behavior:none}
   <button type="button" hidden>가로 전체 화면</button>
  </div>
 </section>
-<script>
+<script>(()=>{
+  const Native=window.Image,src=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");
+  const first=new Set(["./assets/1974df5619ffaaebb51eb932.webp","./assets/284527d4aa9a92bd9b72fea2.png"]),held=[];
+  let open=false,release;
+  const gate=new Promise(ok=>release=ok);
+  function start(){if(open)return;open=true;held.splice(0).forEach(go=>go());release()}
+  window.Image=function(w,h){
+    const image=new Native(w,h);
+    if(open)return image;
+    let waiting=null;
+    Object.defineProperties(image,{
+      src:{configurable:true,get:()=>waiting??src.get.call(image),set(value){
+        if(open||first.has(value)){free();src.set.call(image,value);return}
+        if(waiting===null)held.push(()=>{const next=waiting;free();src.set.call(image,next)});
+        waiting=value;
+      }},
+      complete:{configurable:true,get:()=>false},
+      decode:{configurable:true,writable:true,value:()=>gate.then(()=>Native.prototype.decode.call(image))}
+    });
+    function free(){waiting=null;delete image.src;delete image.complete}
+    return image;
+  };
+  window.Image.prototype=Native.prototype;
+  const title=new Native();title.fetchPriority="high";title.onload=title.onerror=start;title.src=[...first][0];
+  setTimeout(start,12000);
+})()</script><script>
 const gameViewport=document.getElementById("gameViewport");
 const orientationGate=document.getElementById("orientationGate");
 const gameDisplay=window.screen;
@@ -97,6 +122,18 @@ window.visualViewport?.addEventListener("resize",queueViewportFit);
 window.visualViewport?.addEventListener("scroll",queueViewportFit);
 document.addEventListener("fullscreenchange",queueViewportFit);
 resize();
+// decode()는 화면이 바쁘면 그림을 다 받고도 끝났다는 신호를 주지 않을 때가 있다.
+// 그림이 도착한 뒤 0.8초 안에 신호가 없으면 기다리지 않고 그린다(그릴 때 브라우저가 알아서 푼다).
+{
+ const nativeDecode=HTMLImageElement.prototype.decode;
+ HTMLImageElement.prototype.decode=function(){
+  const arrived=new Promise(ok=>{
+   const late=()=>setTimeout(()=>{if(this.naturalWidth)ok()},800);
+   if(this.complete)late();else this.addEventListener("load",late,{once:true});
+  });
+  return Promise.race([nativeDecode.call(this),arrived]);
+ };
+}
 function bootError(){
  const screen=document.getElementById("loading");
  if(!screen)return;
@@ -1910,7 +1947,7 @@ function showWheel(u){
 }
 
 
-</script><script>bootProgress(15,"그림 불러오는 중");const titleArt=new Image();titleArt.src="./assets/2141de822c8e8ca6aad4f5e0.png";const portraits=["./assets/a4546b6f5aff23933e186162.png","./assets/9f6adf60e203764182c7e209.png","./assets/1d8a36204867cb7ccf490934.png","./assets/84d723fda8979e928a990560.png"];const COUNCIL_SPRITE=10;const SCENE_GUESTS={"4":{"name":"소라","portrait":"./assets/bbbb38321cfadc8a5550d405.webp"},"5":{"name":"미카","portrait":"./assets/d3b9e89401765f522159d930.webp"},"6":{"name":"카이","portrait":"./assets/afdaefd04dd57405618bb9ad.webp"},"10":{"name":"엘레나","portrait":"./assets/0e6b8db18e660b9187812123.webp","sprite":"./assets/194bd2136a062a0102e9e754.webp"},"11":{"name":"렉스"}};const checkpointBannerUri="./assets/71188ca6569e7f60fa3b8ec4.png";const cutinArt=["./assets/ff7bce44a7aab19456a10554.webp","./assets/347dbf4341150846e7e16d02.webp","./assets/e998c4e15c69103a80e6224a.webp","./assets/356069e0309e94f81791be21.webp"];const JOB_SHEETS={"1-archer":"./assets/96720b52105d5187416c1c07.webp","1-cavalry":"./assets/0c329eaecd144a62c6d96e74.webp","1-monk":"./assets/09b12a6ab9d4bbdee9c110e7.webp","1-warrior":"./assets/2ed16401113fbe33f7c77c96.webp","2-archer":"./assets/6bfb31722e8e50b0d57d593a.webp","2-cavalry":"./assets/de4f0aff1a51faf3bf487c32.webp","2-monk":"./assets/c7533fe6a4a093a0e670eeb6.webp","2-warrior":"./assets/c881405e03f1c2bc70ed92d3.webp","3-archer":"./assets/3838423d358e4825b4778a93.webp","3-cavalry":"./assets/a6e2a710ee6b7fec60396eb3.webp","3-monk":"./assets/29a808ca2b24788ab64b8ca2.webp","3-warrior":"./assets/268459d534812b6cbf557d6a.webp"};const MAP_LAYOUTS={"12": {"levels": {"150": 2, "151": 1, "177": 2, "178": 2, "179": 2, "180": 1, "204": 2, "205": 2, "206": 2, "207": 2, "208": 2, "231": 2, "232": 2, "233": 2, "234": 2, "235": 2, "258": 2, "259": 2, "260": 2, "285": 2, "286": 2, "287": 2, "288": 2, "313": 1, "314": 2, "315": 2, "316": 2, "342": 1, "343": 2}, "blocked": [159, 183, 185, 186, 187, 188, 213, 214, 215, 216, 241, 242, 243, 261, 262, 266, 267, 269, 270, 289, 290, 291, 292, 294, 295, 297, 300, 318, 319, 320, 321, 322, 323, 331, 346, 347, 348, 349, 350, 351, 375, 376, 377, 378, 400, 402, 403, 404, 405, 409, 413, 430, 431, 432, 454, 456, 458, 459, 483, 484, 486, 490, 510, 511, 512, 537, 538, 539, 540, 550, 566, 567, 626, 629, 632], "water": [159, 186, 187, 213, 214, 241, 261, 262, 267, 289, 290, 291, 292, 294, 295, 318, 319, 320, 321, 322, 346, 347, 348, 349, 375, 376, 402, 403, 430, 456, 483, 484, 510, 511, 537, 538], "starts": [[9, 12], [12, 9], [9, 13], [13, 9], [17, 16], [12, 19], [19, 12], [16, 19]], "trees": [[660, 949], [1990, 918], [2130, 980], [520, 1259], [730, 1352], [1570, 1228], [2060, 1197], [2200, 1321], [1290, 1414], [940, 1445]]}, "13": {"levels": {}, "blocked": [155, 241, 244, 320, 328, 329, 330, 341, 346, 347, 348, 349, 353, 373, 374, 375, 376, 401, 413, 426, 427, 428, 429, 457, 466, 483, 517, 568, 574], "water": [], "starts": [[14, 17], [14, 19], [16, 17], [15, 18], [6, 18], [18, 6], [13, 9], [17, 10]], "trees": [[730, 918], [2060, 887], [520, 1135], [2200, 1135], [940, 1321], [1850, 1352]]}, "14": {"levels": {}, "blocked": [127, 130, 153, 157, 158, 185, 207, 238, 239, 265, 266, 273, 292, 293, 298, 299, 323, 346, 370, 373, 374, 383, 384, 387, 396, 400, 401, 411, 427, 428, 431, 432, 451, 454, 455, 481, 482, 508, 509, 514, 515, 542, 545, 548, 549, 599, 600, 626, 628], "water": [], "starts": [[8, 8], [6, 11], [12, 6], [9, 9], [13, 13], [12, 17], [17, 13], [18, 9]], "trees": [[520, 1259], [2200, 1197], [2060, 1383], [450, 856], [660, 825], [870, 856], [1920, 825], [2130, 856]]}, "15": {"levels": {}, "blocked": [155, 215, 237, 238, 266, 267, 295, 296, 321, 330, 333, 342, 346, 353, 354, 357, 360, 361, 362, 372, 382, 383, 387, 388, 389, 390, 400, 401, 411, 412, 414, 415, 416, 417, 425, 429, 430, 440, 441, 442, 443, 444, 458, 468, 469, 470, 471, 488, 495, 496, 497, 498, 516, 517, 522, 523, 524, 525, 539, 545, 546, 549, 550, 551, 552, 574, 575, 576, 577, 578, 579, 598, 603, 604, 605, 606, 629, 630, 631, 632, 633, 657, 658, 659, 660, 684, 685, 686, 687, 711, 712, 713, 714, 740, 741], "water": [], "starts": [[9, 9], [9, 11], [11, 9], [10, 10], [17, 17], [15, 18], [18, 15], [15, 15]], "trees": [[660, 887], [2060, 887], [520, 1073], [2200, 1073], [590, 1228], [2130, 1290]]}};const stageArtUris=["","./assets/e23e975a1dce6e678d1f0c07.png","./assets/8f67ef0ddf7859d79e1a1be0.png","./assets/98431f06d4ee95f4d3d354d8.webp","./assets/a95cde340b988faae8ec4b1e.png","./assets/417e7634c82c1f6d23915b62.webp","./assets/9dc6e25ded9e3643888592c1.webp","./assets/3994454083c8562077144542.webp","./assets/e0ae84b117be26b0b9613e2c.webp","./assets/37f455e09488e7a488496bb7.webp","./assets/ab603b4d1d542ae2a28c34d2.webp","./assets/673835e9067d7a7d987e82db.webp","./assets/a4275f6bbf37a9d9aab2d1ec.webp","./assets/15f92752c19f3a35456d3eab.webp","./assets/323298fe00c5f39e0c5eaaea.webp","./assets/bd30bb2e8ad17aee9c090f72.webp","./assets/634c11dbb7eac2ae3089303c.webp","./assets/8d16625b114f2b35fec49c92.webp","./assets/b2c24a605de7d363f5382816.webp","./assets/13c0ac13d9f7bb122ca78d82.webp","./assets/5ab3cd0d0ac67840f4ba694f.webp","./assets/bd3eb51e9529e73fc0a1225c.webp","./assets/ba08170523c9dd010e3f5884.webp","./assets/f6cb625db51232d723b68714.webp","./assets/381d9f819dd300b0b3a7260a.webp","./assets/013d75ea69f19835832a08aa.webp","./assets/c8226fc580d35966635a6994.webp","./assets/91eff661ef5f44feb63a952f.webp","./assets/05337f1caed5d658c7dd873e.webp","./assets/006dbc2953bb16c523525021.webp","./assets/f739b9dadd506a2afc1b3f58.webp"];const sceneArtUris=["","","","",""];const detailArt=new Image();detailArt.src="./assets/1153883aa36644d8218157dc.png";const fieldArt=new Image();fieldArt.src="./assets/b2ad47b4f68d066879e2c650.png";</script><script>"use strict";
+</script><script>bootProgress(15,"그림 불러오는 중");const titleArt=new Image();titleArt.src="./assets/1974df5619ffaaebb51eb932.webp";const portraits=["./assets/09b262b1ae2ad595318e59c9.webp","./assets/5e49fa710a490ebd95e2c7ab.webp","./assets/8a63f1768d2ec8fbd9245860.webp","./assets/86d0cd8de1556506bf7c6b6e.webp"];const COUNCIL_SPRITE=10;const SCENE_GUESTS={"4":{"name":"소라","portrait":"./assets/bbbb38321cfadc8a5550d405.webp"},"5":{"name":"미카","portrait":"./assets/d3b9e89401765f522159d930.webp"},"6":{"name":"카이","portrait":"./assets/afdaefd04dd57405618bb9ad.webp"},"10":{"name":"엘레나","portrait":"./assets/0e6b8db18e660b9187812123.webp","sprite":"./assets/194bd2136a062a0102e9e754.webp"},"11":{"name":"렉스"}};const checkpointBannerUri="./assets/71188ca6569e7f60fa3b8ec4.png";const cutinArt=["./assets/ff7bce44a7aab19456a10554.webp","./assets/347dbf4341150846e7e16d02.webp","./assets/e998c4e15c69103a80e6224a.webp","./assets/356069e0309e94f81791be21.webp"];const JOB_SHEETS={"1-archer":"./assets/96720b52105d5187416c1c07.webp","1-cavalry":"./assets/0c329eaecd144a62c6d96e74.webp","1-monk":"./assets/09b12a6ab9d4bbdee9c110e7.webp","1-warrior":"./assets/2ed16401113fbe33f7c77c96.webp","2-archer":"./assets/6bfb31722e8e50b0d57d593a.webp","2-cavalry":"./assets/de4f0aff1a51faf3bf487c32.webp","2-monk":"./assets/c7533fe6a4a093a0e670eeb6.webp","2-warrior":"./assets/c881405e03f1c2bc70ed92d3.webp","3-archer":"./assets/3838423d358e4825b4778a93.webp","3-cavalry":"./assets/a6e2a710ee6b7fec60396eb3.webp","3-monk":"./assets/29a808ca2b24788ab64b8ca2.webp","3-warrior":"./assets/268459d534812b6cbf557d6a.webp"};const MAP_LAYOUTS={"12": {"levels": {"150": 2, "151": 1, "177": 2, "178": 2, "179": 2, "180": 1, "204": 2, "205": 2, "206": 2, "207": 2, "208": 2, "231": 2, "232": 2, "233": 2, "234": 2, "235": 2, "258": 2, "259": 2, "260": 2, "285": 2, "286": 2, "287": 2, "288": 2, "313": 1, "314": 2, "315": 2, "316": 2, "342": 1, "343": 2}, "blocked": [159, 183, 185, 186, 187, 188, 213, 214, 215, 216, 241, 242, 243, 261, 262, 266, 267, 269, 270, 289, 290, 291, 292, 294, 295, 297, 300, 318, 319, 320, 321, 322, 323, 331, 346, 347, 348, 349, 350, 351, 375, 376, 377, 378, 400, 402, 403, 404, 405, 409, 413, 430, 431, 432, 454, 456, 458, 459, 483, 484, 486, 490, 510, 511, 512, 537, 538, 539, 540, 550, 566, 567, 626, 629, 632], "water": [159, 186, 187, 213, 214, 241, 261, 262, 267, 289, 290, 291, 292, 294, 295, 318, 319, 320, 321, 322, 346, 347, 348, 349, 375, 376, 402, 403, 430, 456, 483, 484, 510, 511, 537, 538], "starts": [[9, 12], [12, 9], [9, 13], [13, 9], [17, 16], [12, 19], [19, 12], [16, 19]], "trees": [[660, 949], [1990, 918], [2130, 980], [520, 1259], [730, 1352], [1570, 1228], [2060, 1197], [2200, 1321], [1290, 1414], [940, 1445]]}, "13": {"levels": {}, "blocked": [155, 241, 244, 320, 328, 329, 330, 341, 346, 347, 348, 349, 353, 373, 374, 375, 376, 401, 413, 426, 427, 428, 429, 457, 466, 483, 517, 568, 574], "water": [], "starts": [[14, 17], [14, 19], [16, 17], [15, 18], [6, 18], [18, 6], [13, 9], [17, 10]], "trees": [[730, 918], [2060, 887], [520, 1135], [2200, 1135], [940, 1321], [1850, 1352]]}, "14": {"levels": {}, "blocked": [127, 130, 153, 157, 158, 185, 207, 238, 239, 265, 266, 273, 292, 293, 298, 299, 323, 346, 370, 373, 374, 383, 384, 387, 396, 400, 401, 411, 427, 428, 431, 432, 451, 454, 455, 481, 482, 508, 509, 514, 515, 542, 545, 548, 549, 599, 600, 626, 628], "water": [], "starts": [[8, 8], [6, 11], [12, 6], [9, 9], [13, 13], [12, 17], [17, 13], [18, 9]], "trees": [[520, 1259], [2200, 1197], [2060, 1383], [450, 856], [660, 825], [870, 856], [1920, 825], [2130, 856]]}, "15": {"levels": {}, "blocked": [155, 215, 237, 238, 266, 267, 295, 296, 321, 330, 333, 342, 346, 353, 354, 357, 360, 361, 362, 372, 382, 383, 387, 388, 389, 390, 400, 401, 411, 412, 414, 415, 416, 417, 425, 429, 430, 440, 441, 442, 443, 444, 458, 468, 469, 470, 471, 488, 495, 496, 497, 498, 516, 517, 522, 523, 524, 525, 539, 545, 546, 549, 550, 551, 552, 574, 575, 576, 577, 578, 579, 598, 603, 604, 605, 606, 629, 630, 631, 632, 633, 657, 658, 659, 660, 684, 685, 686, 687, 711, 712, 713, 714, 740, 741], "water": [], "starts": [[9, 9], [9, 11], [11, 9], [10, 10], [17, 17], [15, 18], [18, 15], [15, 15]], "trees": [[660, 887], [2060, 887], [520, 1073], [2200, 1073], [590, 1228], [2130, 1290]]}};const stageArtUris=["","./assets/59afcb38b45a5393c6d6ef83.webp","./assets/d7cd0f803507676efbb7c635.webp","./assets/98431f06d4ee95f4d3d354d8.webp","./assets/01f28193be0768274ed3f0d4.webp","./assets/417e7634c82c1f6d23915b62.webp","./assets/9dc6e25ded9e3643888592c1.webp","./assets/3994454083c8562077144542.webp","./assets/e0ae84b117be26b0b9613e2c.webp","./assets/37f455e09488e7a488496bb7.webp","./assets/ab603b4d1d542ae2a28c34d2.webp","./assets/673835e9067d7a7d987e82db.webp","./assets/a4275f6bbf37a9d9aab2d1ec.webp","./assets/15f92752c19f3a35456d3eab.webp","./assets/323298fe00c5f39e0c5eaaea.webp","./assets/bd30bb2e8ad17aee9c090f72.webp","./assets/634c11dbb7eac2ae3089303c.webp","./assets/8d16625b114f2b35fec49c92.webp","./assets/b2c24a605de7d363f5382816.webp","./assets/13c0ac13d9f7bb122ca78d82.webp","./assets/5ab3cd0d0ac67840f4ba694f.webp","./assets/bd3eb51e9529e73fc0a1225c.webp","./assets/ba08170523c9dd010e3f5884.webp","./assets/f6cb625db51232d723b68714.webp","./assets/381d9f819dd300b0b3a7260a.webp","./assets/013d75ea69f19835832a08aa.webp","./assets/c8226fc580d35966635a6994.webp","./assets/91eff661ef5f44feb63a952f.webp","./assets/05337f1caed5d658c7dd873e.webp","./assets/006dbc2953bb16c523525021.webp","./assets/f739b9dadd506a2afc1b3f58.webp"];const sceneArtUris=["","","","",""];const detailArt=new Image();detailArt.src="./assets/8b05bbd646dc15248ba42c66.webp";const fieldArt=new Image();fieldArt.src="./assets/4859f337eef2046385675aea.webp";</script><script>"use strict";
 const $=s=>document.querySelector(s),canvas=$("#battle"),ctx=canvas.getContext("2d"),modal=$("#modal");
 resize();
 const sprites=Array.from({length:8},(_,i)=>{
@@ -8561,7 +8598,7 @@ let baseTrees=null;
 // ── 시간대 색 ──
 let tintCache=null;
 const loadArt=u=>{if(!u)return null;const i=new Image();i.src=u;return i};
-const stageImgs=stageArtUris.map((uri,i)=>i<6?loadArt(uri):null),sceneImgs=sceneArtUris.map(loadArt);
+const stageImgs=stageArtUris.map(()=>null),sceneImgs=sceneArtUris.map(loadArt);
 const artForStage=i=>stageImgs[i]??=loadArt(stageArtUris[i]);
 const stageArtImg=()=>artForStage(curStage);
 function tintField(b){
@@ -9990,7 +10027,7 @@ function makeTitleWind(){
     ctx.restore();
   };
 }
-</script><script>const DISTRICT_PROLOGUE_ART="./assets/076411c45e6f1827c8aa0e92.png";const WATCH_POST_PROLOGUE_ART="./assets/fe2038f2b3444a872fa60dce.png";const PROLOGUE_SIDE_ART="./assets/c7b768d84c4266c399c5f10d.webp";</script><script>const prologueCityArt=new Image();
+</script><script>const DISTRICT_PROLOGUE_ART="./assets/a5aa25e3581f1f43716fae63.webp";const WATCH_POST_PROLOGUE_ART="./assets/477a086ec218f21413e70fcc.webp";const PROLOGUE_SIDE_ART="./assets/c7b768d84c4266c399c5f10d.webp";</script><script>const prologueCityArt=new Image();
 const prologuePostArt=new Image();
 const prologueSideArt=new Image();
 prologueCityArt.src=DISTRICT_PROLOGUE_ART;
@@ -10262,6 +10299,7 @@ function goTitle(){
    full.textContent="전체 화면";full.onclick=e=>{e.stopPropagation();openGameFullscreen()};
    curtain.querySelector(".titleScene").append(full);
  }
+ curtain.querySelector(".titleScene").addEventListener("click",holdTitleUntilArt,true);
  animateTitleAtmosphere(curtain.querySelector(".titleAtmosphere"));
 }
 function animateTitleAtmosphere(canvas){
@@ -10633,17 +10671,28 @@ function battleGuide(positioned){
  ok.onkeydown=e=>{if(e.key==="Tab")e.preventDefault()};
  ok.focus({preventScroll:true});
 }
+// 전장 그림을 받는 시간이 길면 멈춘 것처럼 보이지 않게 로딩 화면을 띄운다.
+function showWhileLoading(work){
+ const loader=$("#loading"),stage=$("#stage");
+ let shown=false;
+ const timer=setTimeout(()=>{
+   if(!loader.hidden)return;
+   shown=true;bootProgress(60,"전장 불러오는 중");loader.hidden=false;stage.inert=true;
+ },200);
+ return work.finally(()=>{clearTimeout(timer);if(shown){loader.hidden=true;stage.inert=false}});
+}
 function deploy(positioned=false,rosterPicked=false){
  if(stageNow().act>=3&&!seraUpgrade)return pickSeraUpgrade(()=>deploy(positioned,rosterPicked));
  if(canChooseSquad()&&!rosterPicked){
    return pickSquad(()=>deploy(positioned,true),{title:stageNow().id+"  "+stageNow().title});
  }
  const art=stageArtImg();
- if(art&&!art.naturalWidth&&!art.failed){art.decode().then(()=>deploy(positioned,rosterPicked),()=>{art.failed=true;deploy(positioned,rosterPicked)});return}
+ if(art&&!art.naturalWidth&&!art.failed){showWhileLoading(art.decode()).then(()=>deploy(positioned,rosterPicked),()=>{art.failed=true;deploy(positioned,rosterPicked)});return}
  const pending=[...warmEnemyArt(stageNow()),warmRaidArt(stageNow())].filter(image=>image&&!image.complete);
- if(pending.length){Promise.allSettled(pending.map(image=>image.decode())).then(()=>deploy(positioned,rosterPicked));return}
+ if(pending.length){showWhileLoading(Promise.allSettled(pending.map(image=>image.decode()))).then(()=>deploy(positioned,rosterPicked));return}
  trainDeployingSquad();
  saveStage(1);advance=null;curtain.hidden=true;curtain.replaceChildren();prepareStageMap();refreshTint();reset();draw();
+ artForStage(Math.min(curStage+1,STAGES.length-1)); // 다음 전장은 싸우는 동안 미리 받는다
  if(!guideSeen)battleGuide(positioned);else battleIntro(autoAll,positioned);
 
 }
@@ -10657,8 +10706,10 @@ window.addEventListener("keydown",e=>{
  if(phonePortrait||curtain.hidden||$("#stage").inert||e.repeat||!advance)return;
  if(["Space","Enter"].includes(e.code)&&e.target.tagName!=="BUTTON"){e.preventDefault();advance()}
 });
-async function boot(){
-  const images=[titleArt,detailArt,fieldArt,checkpointBannerArt,battleIdleArt,...sprites.slice(0,4),...Pixels.sheets];
+// 타이틀이 먼저 열리고, 전투와 이야기에 쓰는 그림은 뒤에서 이어 받는다.
+let coreArtLoaded=false,coreArt=null;
+async function loadCoreArt(){
+  const images=[detailArt,fieldArt,checkpointBannerArt,battleIdleArt,...sprites.slice(0,4),...Pixels.sheets];
   let loaded=0;
   function progress(){
     bootProgress(15+Math.floor(75*++loaded/images.length),"그림 불러오는 중");
@@ -10669,18 +10720,41 @@ async function boot(){
     else{img.addEventListener("load",done,{once:true});img.addEventListener("error",fail,{once:true})}
   })));
   bootProgress(92,"화면 준비 중");
-  await Promise.all([Pixels.ready,cutinMotionReady,document.fonts.load("20px Pre")]);
+  await Promise.all([Pixels.ready,cutinMotionReady]);
+  battlefield();
+  coreArtLoaded=true;
+}
+// 그림을 다 받기 전에 타이틀 버튼을 누르면 로딩 화면에서 기다렸다가 이어서 연다.
+function holdTitleUntilArt(e){
+  if(coreArtLoaded)return;
+  const pressed=e.target.closest("button"),loader=$("#loading"),stage=$("#stage");
+  if(!pressed||pressed.matches(".titleFullscreen"))return;
+  e.preventDefault();e.stopPropagation();
+  stage.inert=true;loader.hidden=false;
+  coreArt.then(()=>{
+    stage.inert=false;loader.hidden=true;
+    if(pressed.isConnected)pressed.click();
+  },()=>{
+    loader.querySelector("button").onclick=()=>location.reload();
+    bootError();
+  });
+}
+async function boot(){
+  coreArt=loadCoreArt();
+  coreArt.catch(()=>{});
+  await document.fonts.load("20px Pre");
   await titleArt.decode().catch(()=>{if(!titleArt.naturalWidth)throw Error("title")});
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)await titleWindArt.decode().catch(()=>{});
+  // decode()는 뒤에서 받는 큰 그림들과 순서를 다투므로, 바람 그림은 도착했는지만 잠깐 기다린다.
+  if(!titleWindArt.complete&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    await new Promise(ok=>{titleWindArt.addEventListener("load",ok,{once:true});setTimeout(ok,1500)});
   curtain.style.backgroundImage='url("'+titleArt.src+'")';
   gameViewport.style.setProperty("--orientation-art",'url("'+titleArt.src+'")');
-  battlefield();
   if(location.hash==="#promotion-demo"){
+    await coreArt;
     curtain.hidden=true;
     promoteFlow(()=>{location.hash="";location.reload()},{i:1,preview:true,back:true});
   }else goTitle();
   resize();
-  bootProgress(100,"준비 완료");
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     resize();$("#stage").inert=false;
     $("#loading").hidden=true;
