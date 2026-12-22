@@ -1671,7 +1671,7 @@ function terrain(){
  return layer;
 }
 const stonework=terrain();
-</script><script>const ENEMY_ART={"caron":"./assets/6f4869b9335897b4e323c575.webp","council-bow":"./assets/9fb28c05149a25167be1a361.webp","council-captain":"./assets/d0b864778a21d07855d36989.webp","crossbow":"./assets/4311b989b874bd864e495d6a.webp","drone":"./assets/a405f8df173eb8a6d8b66e5f.webp","echo":"./assets/48b24237191b880f9b5af0e3.webp","frost":"./assets/4ebe87fc0e1b4d08ff6af29e.webp","jailer":"./assets/8e16589633d08dfb874c3e29.webp","orten":"./assets/91e09e78b4fffb9aa879b741.webp","plate":"./assets/91bdee1da72b02c641044acf.webp","prism":"./assets/3a6d0035879c88d0ef8f2791.webp","rampart":"./assets/991941f4894105dfe5ee95d2.webp","recovery":"./assets/f8b154456175d3044821ccde.webp","tracker":"./assets/91416a94362a05035c7dfe38.webp"};"use strict";
+</script><script>const ENEMY_ART={"caron":"./assets/6f4869b9335897b4e323c575.webp","council-bow":"./assets/9fb28c05149a25167be1a361.webp","council-captain":"./assets/d0b864778a21d07855d36989.webp","crossbow":"./assets/4311b989b874bd864e495d6a.webp","drone":"./assets/a405f8df173eb8a6d8b66e5f.webp","echo":"./assets/48b24237191b880f9b5af0e3.webp","frost":"./assets/4ebe87fc0e1b4d08ff6af29e.webp","jailer":"./assets/8e16589633d08dfb874c3e29.webp","orten":"./assets/91e09e78b4fffb9aa879b741.webp","outpost-hook":"./assets/5049b990b5eb675c504ea716.webp","outpost-marked":"./assets/39ec368f5bd75882e0a7ebfd.webp","outpost-sentry":"./assets/5154c306880445cc5111589b.webp","outpost-shield":"./assets/b745a33dbef54901731ddcc9.webp","plate":"./assets/91bdee1da72b02c641044acf.webp","prism":"./assets/3a6d0035879c88d0ef8f2791.webp","rampart":"./assets/991941f4894105dfe5ee95d2.webp","recovery":"./assets/f8b154456175d3044821ccde.webp","tracker":"./assets/91416a94362a05035c7dfe38.webp"};"use strict";
 // Authored at 1:2 resolution. Frames are blitted at integer scale without interpolation.
 const Pixels=(()=>{
  const urls=["./assets/ecee0af54f4151b0c4dc277e.webp","./assets/e180025614dfa672e262dcf7.webp","./assets/2aba94b68c03542902f50a31.webp","./assets/6cd6870e009eda943870b3e8.webp","./assets/51824004f853abfb68600bcf.webp","./assets/a0c5115c0a88aa4cb45751af.webp","./assets/e8848f2f9af676ed8c6d5e76.webp","./assets/d5e80eceab38c838fbf5c340.webp","./assets/dcc5477284cbc8c416b165d8.webp","./assets/7deb7d61022880ad6731986e.png","./assets/a7e9ea39b46cd609c2defd76.webp"];
@@ -5218,6 +5218,14 @@ function warmEnemyArt(stage){
   return [...looks].map(Pixels.enemySheet).filter(Boolean);
 }
 const ENEMY_SKILL_DATA={
+  "looks": {
+    "caron": "tracker",
+    "orten": "rampart",
+    "outpost-marked": "recovery",
+    "outpost-sentry": "crossbow",
+    "outpost-shield": "default",
+    "outpost-hook": "tracker"
+  },
   "kits": {
     "default": ["검문 방패치기", "tile", 1, 1.35, 1.04, "shield", "d1ae68", "방패를 들어 한 칸을 내려칩니다."],
     "tracker": ["갈고리 휩쓸기", "fan", 1, 1.4, 0.91, "hook", "ddab62", "갈고리로 정면과 양옆을 훑습니다."],
@@ -5310,7 +5318,7 @@ for(const group of Object.keys(enemySkillBook)){
 }
 function enemySkillsFor(u){
   if(!u.team||u.raid)return [];
-  const look=u.look==="caron"?"tracker":u.look==="orten"?"rampart":String(u.look);
+  const look=ENEMY_SKILL_DATA.looks[u.look]??String(u.look);
   const kit=enemySkillBook.kits.get(look)||enemySkillBook.kits.get("default");
   const named=enemySkillBook.named.get(u.name);
   const signature=(ENEMY_SKILL_DATA.bosses[u.name]??[]).map(key=>enemySkillBook.bonus.get(key));
@@ -6608,7 +6616,12 @@ const STAGES=[
    [1,"결국 야간 근무 맞네."]]},
  {id:"1–4",title:"외곽 초소",tint:{color:"#6f86b8",glow:"#9fd0ff33"},
   starts:[[12,5],[14,5],[13,3],[15,6],[14,12],[12,13],[16,15],[12,16]],
-  foes:[{name:"낙인 집행관",max:2000,low:210,high:290,mark:true},{name:"초소 경비",max:950,low:160,high:230},{name:"초소 경비",max:950,low:160,high:230},{name:"초소 경비",max:950,low:160,high:230}],
+  foes:[
+    {name:"낙인 집행관",look:"outpost-marked",max:2000,low:210,high:290,mark:true},
+    {name:"초소 석궁병",look:"outpost-sentry",max:950,low:160,high:230},
+    {name:"초소 방패병",look:"outpost-shield",max:950,low:160,high:230},
+    {name:"초소 수색병",look:"outpost-hook",max:950,low:160,high:230}
+  ],
   rule:{type:"all"},win:"초소 병력 4명 격파",lose:"아군 전멸",
   winLines:["초소를 넘었어요. 조금만 더 가요.","길 열렸다!","……저 사람, 끝까지 저만 봤어요.","초소 정리 완료."],
   before:[
