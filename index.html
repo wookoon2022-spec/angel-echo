@@ -1262,7 +1262,7 @@ class Battle{
       if(exit&&this.move(threatened,exit))return;
     }
     const options=foes.flatMap(u=>targets.filter(v=>hostile(u,v)).map(v=>{
-      const p=square(v),d=terrainDistance(strikeOrigin(u,p),p),reach=u.footprint||!u.role?Math.max(u.range,enemySkillReach(u)):u.range;
+      const p=square(v),d=terrainDistance(strikeOrigin(u,p),p),reach=u.footprint||!u.role||ENEMY_SKILL_DATA.bosses[u.name]?Math.max(u.range,enemySkillReach(u)):u.range;
       return {u,p,v,d,reach,score:(d>reach?7:0)+d*.58+v.hp/v.max*2+Math.random()*1.85-(v.team?7:0)};
     })).sort((a,b)=>a.score-b.score);
     for(const {u,v,p,d,reach} of options){
@@ -5313,9 +5313,9 @@ function enemySkillsFor(u){
   const look=u.look==="caron"?"tracker":u.look==="orten"?"rampart":String(u.look);
   const kit=enemySkillBook.kits.get(look)||enemySkillBook.kits.get("default");
   const named=enemySkillBook.named.get(u.name);
-  if(!u.footprint)return [named??kit];
   const signature=(ENEMY_SKILL_DATA.bosses[u.name]??[]).map(key=>enemySkillBook.bonus.get(key));
-  return [named??kit,...signature,...(named&&!signature.length?[kit]:[])];
+  if(signature.length)return [named??kit,...signature];
+  return named&&u.footprint?[named,kit]:[named??kit];
 }
 const enemySkillFor=u=>enemySkillsFor(u)[0]??null;
 const enemySkillReach=u=>Math.max(0,...enemySkillsFor(u).map(s=>s.range));
@@ -5344,7 +5344,8 @@ function tryEnemySkill(battle,u,p){
   const skill=order.find(s=>reach<=s.range&&(s.pattern!=="guard"||u.hp/u.max<=.72));
   if(!skill)return false;
   const guard=skill.pattern==="guard";
-  const castChance=u.footprint ? .89 : enemySkillBook.named.has(u.name) ? .71 : .40;
+  const usesRotation=u.footprint||list.length>1;
+  const castChance=usesRotation ? .89 : enemySkillBook.named.has(u.name) ? .71 : .40;
   if(!guard&&u.role&&Math.random()>castChance)return false;
   const area=enemySkillTiles(battle,u,p,skill.pattern);
   if(!area.length||!guard&&!area.some(q=>same(q,p)))return false;
@@ -5354,7 +5355,7 @@ function tryEnemySkill(battle,u,p){
     kind:"enemy",dir,c:0,area,name:skill.name,enemySkill:skill};
   u.ap=0;u.guard=false;u.wait=u.recover;
   u.enemySkillStep=(list.indexOf(skill)+1)%list.length;
-  u.enemySkillAt=battle.clock+skill.cast+(u.footprint?Math.max(6,u.recover*.92):u.role?Math.max(11,u.recover*1.48):Math.max(4,u.recover*.90));
+  u.enemySkillAt=battle.clock+skill.cast+(usesRotation?Math.max(6,u.recover*.92):u.role?Math.max(11,u.recover*1.48):Math.max(4,u.recover*.90));
   if(!u.oriented)u.dir=dir;
   u.task=action;battle.effect("cast",u,action);
   return true;
@@ -6565,7 +6566,7 @@ const STAGES=[
  {id:"1–2",title:"지하 배수로 출구",tint:{color:"#3d4f92",glow:"#1a2b6a55"},
   spellLesson:{id:1,hint:"좁은 통로에서 붙어 있는 두 칸을 번개로 공격해요."},
   starts:[[16,20],[18,19],[14,22],[17,21],[14,8],[11,9],[9,11],[16,7]],
-  foes:[{name:"추격대장 카론",look:"caron",max:1900,low:190,high:260,big:true},{name:"추격대원",max:700,low:140,high:200},{name:"추격대원",max:700,low:140,high:200},{name:"추격대원",max:700,low:140,high:200}],
+  foes:[{name:"추격대장 카론",look:"caron",max:1900,low:190,high:260},{name:"추격대원",max:700,low:140,high:200},{name:"추격대원",max:700,low:140,high:200},{name:"추격대원",max:700,low:140,high:200}],
   rule:{type:"boss"},win:"추격대장 카론 격파",lose:"아군 전멸",
   winLines:["카론이 쓰러졌어요. 지금이에요.","대장이 쓰러지니까 다 도망가네!","겨우 이 정도였어요?","추격 신호가 끊겼습니다."],
   before:[
@@ -6657,7 +6658,7 @@ STAGES.forEach((s,i)=>{
   if(s.foes)s.foes=stageEnemies(s);
   const L=s.layout||(i===1?makeDrainLayout():MAP_LAYOUTS["1"+(i+1)]);
   if(L){s.layout=L;s.starts=L.starts;s.blockSet=new Set(L.blocked);s.waterSet=new Set(L.water);s.levelMap=new Map(Object.entries(L.levels||{}).map(([k,v])=>[+k,v]))}
-  if(s.rule.type==="boss"){
+  if(s.rule.type==="boss"&&s.foes[0].big){
     s.foes[0].footprint=2;
     const [x,y]=s.starts[4],start={x,y},key=p=>p.x+p.y*SIZE;
     const occupied=new Set(s.starts.flatMap(([x,y],i)=>i===4?[]:[key({x,y})]));
@@ -7010,7 +7011,10 @@ function playScene(stage,lines,done,opt={}){
         if(sprite?.naturalWidth){
           const h=178*scale,w=h*sprite.naturalWidth/sprite.naturalHeight;
           c.drawImage(sprite,x-w/2,y-h,w,h);
-        }else Pixels.actor(c,look,d,moving&&!enemy?"walk":"idle",frame??0,x,y,(enemy?.big?3.3:2.65)*scale);
+        }else{
+          const spriteScale=enemy?.big?3.3:2.65*normalActorArtScale(look);
+          Pixels.actor(c,look,d,moving&&!enemy?"walk":"idle",frame??0,x,y,spriteScale*scale);
+        }
         c.restore();
       }
       while(next<foreground.length)foreground[next++].draw();
@@ -7342,7 +7346,13 @@ function actorFoot(u){
   const p=displayPosition(u),offset=((u.footprint??1)-1)/2;
   return offset?{...p,x:p.x+offset,y:p.y+offset}:p;
 }
-const bossSpriteScale=u=>u.footprint?u.look==="caron"||u.look==="orten"?3.65:3.25:u.big?2.6:2;
+// Normalize the planted pose against the party's height within the atlas cells.
+const normalActorArtScale=look=>look==="caron" ? .925 : 1;
+function bossSpriteScale(u){
+  if(u.footprint)return u.look==="caron"||u.look==="orten"?3.65:3.25;
+  if(u.big)return 2.6;
+  return 2*normalActorArtScale(u.look);
+}
 
 function attackTile(u,target,kind,spell=0){
   const choices=unitTiles(target);
