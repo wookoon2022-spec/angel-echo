@@ -783,19 +783,23 @@ footer{height:168px;padding:0 0 19px;background:linear-gradient(transparent,#081
 .town .townPlaces,.town .townPurse{display:none}
 .town.mapping .townPlaces{display:block}
 .town:not(.mapping) .hubNotes{display:none}
-#curtain .town .townPlace{position:absolute;z-index:2;transform:translate(-50%,-100%);display:block;padding:8px 18px 9px;border:2px solid #ffdf80;border-radius:10px;background:#101d3cee;color:#fff;text-align:center;white-space:nowrap;line-height:1.3;height:auto;min-height:0}
-#curtain .town .townPlace:after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid #0000;border-top-color:#ffdf80;border-bottom:0}
-.town .townPlace b{font-size:25px}
+#curtain .town .townPlace{position:absolute;z-index:2;transform:translate(-50%,-100%);display:block;padding:6px 18px 7px;border:1px solid #f0cf86;border-radius:8px;background:linear-gradient(#22366ef2,#121d42f2);box-shadow:0 0 0 2px #0c1433,0 5px 14px #0008,inset 0 1px #ffffff2e;color:#fff;text-align:center;white-space:nowrap;line-height:1.3;height:auto;min-height:0;transition:background .12s}
+#curtain .town .townPlace:after{content:"";position:absolute;left:50%;top:100%;width:12px;height:12px;margin:-6px 0 0 -7px;background:#121d42;border:solid #f0cf86;border-width:0 1px 1px 0;transform:rotate(45deg);box-shadow:2px 2px 0 #0c1433}
+.town .townPlace b{font-size:23px;letter-spacing:.02em;text-shadow:0 2px 3px #0009}
 #curtain .town button small,#curtain .town .townTrain small{margin:0;letter-spacing:0;text-shadow:none;font-weight:500;line-height:1.35}
-#curtain .town .townPlace small{display:block;font-size:18px;color:#cfdcf5}
-.town .townPlace i{position:absolute;right:-13px;top:-15px;width:30px;height:30px;border-radius:50%;background:#e2542f;color:#fff;font:900 20px/30px Pre,sans-serif}
+#curtain .town .townPlace small{display:none;font-size:18px;color:#cfdcf5}
+#curtain .town .townPlace:hover small,#curtain .town .townPlace:focus small{display:block}
+.town .townPlace i{position:absolute;right:-12px;top:-14px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ff9a6b,#d43a26 70%);box-shadow:0 0 0 2px #fff3d6,0 2px 6px #0008;color:#fff;font:900 17px/26px Pre,sans-serif}
 .town .townPlace i:before{content:"!"}
 .town .townPlace.seen{border-color:#8fa3c8}
-.town .townPlace.seen i{background:#2d8a5f}.town .townPlace.seen i:before{content:"✓"}
+#curtain .town .townPlace.seen:after{border-color:#8fa3c8}
+.town .townPlace.seen i{background:radial-gradient(circle at 35% 28%,#7fdcab,#23805a 70%)}.town .townPlace.seen i:before{content:"✓"}
 .town .townPlace.exit i{display:none}
-.town .ready .townPlace.exit{box-shadow:0 0 22px #ffd45e}
-#curtain .town .townPlace:hover,#curtain .town .townPlace:focus-visible{z-index:3;background:#ffe3a6;color:#16283f;outline:none}
-#curtain .town .townPlace:hover small,#curtain .town .townPlace:focus-visible small{color:#3c4a63}
+.town .ready .townPlace.exit{box-shadow:0 0 0 2px #0c1433,0 0 22px #ffd45e}
+#curtain .town .townPlace:hover,#curtain .town .townPlace:focus{z-index:3;background:linear-gradient(#fff4d2,#ffdc93);color:#16283f;outline:none}
+#curtain .town .townPlace:hover:after,#curtain .town .townPlace:focus:after{background:#ffdc93}
+#curtain .town .townPlace:hover b,#curtain .town .townPlace:focus b{text-shadow:none}
+#curtain .town .townPlace:hover small,#curtain .town .townPlace:focus small{color:#3c4a63}
 .town.mapping .townPurse,.town.shopping .townPurse{display:flex;position:absolute;z-index:2;left:34px;bottom:26px;gap:18px;padding:10px 20px;background:#0b1530d9;border:1px solid #d6ac6e88;border-radius:8px;font-size:19px;color:#dbe6fa}
 .town .townPurse b{color:#ffe28a}
 .town.mapping .hubHint{left:auto;right:34px;transform:none}
@@ -1184,7 +1188,7 @@ footer{height:168px;padding:0 0 19px;background:linear-gradient(transparent,#081
 <div id="intel"></div><div id="toast"></div>
 <footer><section id="cards" aria-label="아군"></section></footer>
 <dialog id="modal"><div id="sheet"></div><div id="choices"></div></dialog>
-<div id="curtain"></div></main></div><script>bootProgress(5,"전투 준비 중");</script><script>const spellEffects={"width":128,"height":144,"count":24,"anchor":[64,101],"entries":{"fire":{"row":0,"life":0.76},"thunder":{"row":1,"life":0.78},"stars":{"row":2,"life":0.91},"bolt":{"row":3,"life":0.72},"enchant":{"row":4,"life":0.9},"wave":{"row":5,"life":0.88},"cast":{"row":6,"life":null},"burn":{"row":7,"life":null}}};</script><script>const BATTLE_IDLE={"uri":"./assets/1c22676c4159c57cc2bdd2cc.webp","cells":{"0:0:1":0,"0:1:1":1,"1:0:1":2,"1:1:1":3,"2:0:1":4,"2:1:1":5,"3:0:1":6,"3:1:1":7,"7:0:1":8,"7:0:2":9,"7:1:1":10,"7:1:2":11,"7:2:1":12,"7:2:2":13,"7:3:1":14,"7:3:2":15,"1-archer:0:1":16,"1-archer:1:1":17,"1-cavalry:0:1":18,"1-cavalry:1:1":19,"1-monk:0:1":20,"1-monk:1:1":21,"1-warrior:0:1":22,"1-warrior:1:1":23,"2-archer:0:1":24,"2-archer:1:1":25,"2-cavalry:0:1":26,"2-cavalry:1:1":27,"2-monk:0:1":28,"2-monk:1:1":29,"2-warrior:0:1":30,"2-warrior:1:1":31,"3-archer:0:1":32,"3-archer:1:1":33,"3-cavalry:0:1":34,"3-cavalry:1:1":35,"3-monk:0:1":36,"3-monk:1:1":37,"3-warrior:0:1":38,"3-warrior:1:1":39}};</script><script>const battleIdleArt=new Image();
+<div id="curtain"></div></main></div><script>bootProgress(5,"전투 준비 중");</script><script>const spellEffects={"width":128,"height":144,"count":24,"anchor":[64,101],"entries":{"fire":{"row":0,"life":0.76},"thunder":{"row":1,"life":0.78},"stars":{"row":2,"life":0.91},"bolt":{"row":3,"life":0.72},"enchant":{"row":4,"life":0.9},"wave":{"row":5,"life":0.88},"cast":{"row":6,"life":null},"burn":{"row":7,"life":null}}};</script><script>const BATTLE_IDLE={"uri":"./assets/7fb5aaf02c87ef939f8952cc.webp","cells":{"0:0:1":0,"0:1:1":1,"1:0:1":2,"1:1:1":3,"2:0:1":4,"2:1:1":5,"3:0:1":6,"3:1:1":7,"7:0:1":8,"7:0:2":9,"7:1:1":10,"7:1:2":11,"7:2:1":12,"7:2:2":13,"7:3:1":14,"7:3:2":15,"1-archer:0:1":16,"1-archer:1:1":17,"1-cavalry:0:1":18,"1-cavalry:1:1":19,"1-monk:0:1":20,"1-monk:1:1":21,"1-warrior:0:1":22,"1-warrior:1:1":23,"2-archer:0:1":24,"2-archer:1:1":25,"2-cavalry:0:1":26,"2-cavalry:1:1":27,"2-monk:0:1":28,"2-monk:1:1":29,"2-warrior:0:1":30,"2-warrior:1:1":31,"3-archer:0:1":32,"3-archer:1:1":33,"3-cavalry:0:1":34,"3-cavalry:1:1":35,"3-monk:0:1":36,"3-monk:1:1":37,"3-warrior:0:1":38,"3-warrior:1:1":39}};</script><script>const battleIdleArt=new Image();
 battleIdleArt.src=BATTLE_IDLE.uri;
 const idleReduced=matchMedia("(prefers-reduced-motion: reduce)");
 function battleIdleFrame(u,time){
@@ -1877,7 +1881,7 @@ const stonework=terrain();
 </script><script>const ENEMY_ART={"aden":"./assets/5fc047793dd411ec8491bed9.webp","bran":"./assets/452f7686b2edbe43d33f1f5e.webp","caron":"./assets/6f4869b9335897b4e323c575.webp","council-bow":"./assets/30ed4f7cc13ab66dc5ea551c.webp","council-captain":"./assets/549d268a24d26a398399aa64.webp","council-guard":"./assets/22225862107c3dcc83dc2a0b.webp","crossbow":"./assets/4311b989b874bd864e495d6a.webp","deron":"./assets/7fa468814a5e856c001b330e.webp","dor":"./assets/5c209010b8f3e1e60753883e.webp","drone":"./assets/a405f8df173eb8a6d8b66e5f.webp","echo":"./assets/70d2e81b7d534df4d16434ce.webp","frost":"./assets/437bb1007b53c0fc3ae55edb.webp","gate-captain":"./assets/e1dcedda65bdc9a02847545e.webp","gate-guard":"./assets/3ccb42a0e438f131b4a4ce21.webp","gorn":"./assets/4f2e40ac6339befca1e3a4de.webp","irsa":"./assets/3a61cd408f156a294dc6a765.webp","jailer":"./assets/272387d95f8549621ea2ac23.webp","luke":"./assets/32481d87a8a817686ea51f6f.webp","mender":"./assets/4d8df79e106eadea8646bf86.webp","mero":"./assets/1b3e782a44ce4642d0f36005.webp","mor":"./assets/ac9ec97c64192136dfe01e7d.webp","orten":"./assets/6d8ac47e4b5cf86599cac32e.webp","outpost-hook":"./assets/5049b990b5eb675c504ea716.webp","outpost-marked":"./assets/39ec368f5bd75882e0a7ebfd.webp","outpost-sentry":"./assets/5154c306880445cc5111589b.webp","outpost-shield":"./assets/b745a33dbef54901731ddcc9.webp","plate":"./assets/88e14015b25ba7e88d9edc0b.webp","prism":"./assets/31f7bc86bc1eee8ec319e201.webp","radan":"./assets/e047ace2e10c7208c2da5fe3.webp","raider":"./assets/352b43c567efb2e49d0833ed.webp","rampart":"./assets/b4b58e21d0b7291a2b214a1a.webp","recovery":"./assets/19fb784efab3f6589376b25f.webp","revan":"./assets/94f2fdd7ddc4877997c4d4cd.webp","rex":"./assets/35a0bac4178b3f40e2772724.webp","roke":"./assets/5d77f46ec516e6c6b06ea6f9.webp","seth":"./assets/bd81c6e11aa6d694ebe10f02.webp","silva":"./assets/1e6151f78fb7618d3d48b2d0.webp","sprayer":"./assets/4c71ef0b0701cf21335e1137.webp","tracker":"./assets/91416a94362a05035c7dfe38.webp","vern":"./assets/2e31bb02808fb4c89197b9e5.webp","vitra":"./assets/6faf9eaf565fda113c452824.webp","warder":"./assets/14f8df22a05c02d02ef32564.webp","yujin-echo":"./assets/1f1fb7de50f308f9d492db7d.webp"};"use strict";
 // Authored at 1:2 resolution. Frames are blitted at integer scale without interpolation.
 const Pixels=(()=>{
- const urls=["./assets/ecee0af54f4151b0c4dc277e.webp","./assets/e180025614dfa672e262dcf7.webp","./assets/2aba94b68c03542902f50a31.webp","./assets/6cd6870e009eda943870b3e8.webp","./assets/51824004f853abfb68600bcf.webp","./assets/a0c5115c0a88aa4cb45751af.webp","./assets/e8848f2f9af676ed8c6d5e76.webp","./assets/d5e80eceab38c838fbf5c340.webp","./assets/dcc5477284cbc8c416b165d8.webp","./assets/7deb7d61022880ad6731986e.png","./assets/a7e9ea39b46cd609c2defd76.webp"];
+ const urls=["./assets/a358d27232353e58f80b34a7.webp","./assets/40c49fefd6f5bd7b7c658189.webp","./assets/46b9002836618dc7eb814460.webp","./assets/7d19ca120e1b1b02cb187c49.webp","./assets/4ec53f76dc2a0cd749299f06.webp","./assets/b123468f415f1938868ed3e6.webp","./assets/530cf5568180f1d63c83bc22.webp","./assets/5b66aeb4317849340abc73d3.webp","./assets/dcc5477284cbc8c416b165d8.webp","./assets/7deb7d61022880ad6731986e.png","./assets/25d2daf966024d89f81c32fa.webp"];
  const sheets=urls.map(src=>{const image=new Image();image.src=src;return image});
  const enemies=new Map();
  const enemyCacheLimit=8;
@@ -2064,7 +2068,7 @@ function showWheel(u){
 }
 
 
-</script><script>bootProgress(15,"그림 불러오는 중");const titleArt=new Image();titleArt.src="./assets/1974df5619ffaaebb51eb932.webp";const portraits=["./assets/09b262b1ae2ad595318e59c9.webp","./assets/5e49fa710a490ebd95e2c7ab.webp","./assets/8a63f1768d2ec8fbd9245860.webp","./assets/86d0cd8de1556506bf7c6b6e.webp"];const COUNCIL_SPRITE=10;const SCENE_GUESTS={"4":{"name":"소라","portrait":"./assets/bbbb38321cfadc8a5550d405.webp"},"5":{"name":"미카","portrait":"./assets/d3b9e89401765f522159d930.webp"},"6":{"name":"카이","portrait":"./assets/afdaefd04dd57405618bb9ad.webp"},"10":{"name":"엘레나","portrait":"./assets/0e6b8db18e660b9187812123.webp","sprite":"./assets/194bd2136a062a0102e9e754.webp"},"11":{"name":"렉스"}};const checkpointBannerUri="./assets/71188ca6569e7f60fa3b8ec4.png";const cutinArt=["./assets/ff7bce44a7aab19456a10554.webp","./assets/347dbf4341150846e7e16d02.webp","./assets/e998c4e15c69103a80e6224a.webp","./assets/356069e0309e94f81791be21.webp"];const JOB_SHEETS={"1-archer":"./assets/96720b52105d5187416c1c07.webp","1-cavalry":"./assets/0c329eaecd144a62c6d96e74.webp","1-monk":"./assets/09b12a6ab9d4bbdee9c110e7.webp","1-warrior":"./assets/2ed16401113fbe33f7c77c96.webp","2-archer":"./assets/6bfb31722e8e50b0d57d593a.webp","2-cavalry":"./assets/de4f0aff1a51faf3bf487c32.webp","2-monk":"./assets/c7533fe6a4a093a0e670eeb6.webp","2-warrior":"./assets/c881405e03f1c2bc70ed92d3.webp","3-archer":"./assets/3838423d358e4825b4778a93.webp","3-cavalry":"./assets/a6e2a710ee6b7fec60396eb3.webp","3-monk":"./assets/29a808ca2b24788ab64b8ca2.webp","3-warrior":"./assets/268459d534812b6cbf557d6a.webp"};const MAP_LAYOUTS={"12": {"levels": {"150": 2, "151": 1, "177": 2, "178": 2, "179": 2, "180": 1, "204": 2, "205": 2, "206": 2, "207": 2, "208": 2, "231": 2, "232": 2, "233": 2, "234": 2, "235": 2, "258": 2, "259": 2, "260": 2, "285": 2, "286": 2, "287": 2, "288": 2, "313": 1, "314": 2, "315": 2, "316": 2, "342": 1, "343": 2}, "blocked": [159, 183, 185, 186, 187, 188, 213, 214, 215, 216, 241, 242, 243, 261, 262, 266, 267, 269, 270, 289, 290, 291, 292, 294, 295, 297, 300, 318, 319, 320, 321, 322, 323, 331, 346, 347, 348, 349, 350, 351, 375, 376, 377, 378, 400, 402, 403, 404, 405, 409, 413, 430, 431, 432, 454, 456, 458, 459, 483, 484, 486, 490, 510, 511, 512, 537, 538, 539, 540, 550, 566, 567, 626, 629, 632], "water": [159, 186, 187, 213, 214, 241, 261, 262, 267, 289, 290, 291, 292, 294, 295, 318, 319, 320, 321, 322, 346, 347, 348, 349, 375, 376, 402, 403, 430, 456, 483, 484, 510, 511, 537, 538], "starts": [[9, 12], [12, 9], [9, 13], [13, 9], [17, 16], [12, 19], [19, 12], [16, 19]], "trees": [[660, 949], [1990, 918], [2130, 980], [520, 1259], [730, 1352], [1570, 1228], [2060, 1197], [2200, 1321], [1290, 1414], [940, 1445]]}, "13": {"levels": {}, "blocked": [155, 241, 244, 320, 328, 329, 330, 341, 346, 347, 348, 349, 353, 373, 374, 375, 376, 401, 413, 426, 427, 428, 429, 457, 466, 483, 517, 568, 574], "water": [], "starts": [[14, 17], [14, 19], [16, 17], [15, 18], [6, 18], [18, 6], [13, 9], [17, 10]], "trees": [[730, 918], [2060, 887], [520, 1135], [2200, 1135], [940, 1321], [1850, 1352]]}, "14": {"levels": {}, "blocked": [127, 130, 153, 157, 158, 185, 207, 238, 239, 265, 266, 273, 292, 293, 298, 299, 323, 346, 370, 373, 374, 383, 384, 387, 396, 400, 401, 411, 427, 428, 431, 432, 451, 454, 455, 481, 482, 508, 509, 514, 515, 542, 545, 548, 549, 599, 600, 626, 628], "water": [], "starts": [[8, 8], [6, 11], [12, 6], [9, 9], [13, 13], [12, 17], [17, 13], [18, 9]], "trees": [[520, 1259], [2200, 1197], [2060, 1383], [450, 856], [660, 825], [870, 856], [1920, 825], [2130, 856]]}, "15": {"levels": {}, "blocked": [155, 215, 237, 238, 266, 267, 295, 296, 321, 330, 333, 342, 346, 353, 354, 357, 360, 361, 362, 372, 382, 383, 387, 388, 389, 390, 400, 401, 411, 412, 414, 415, 416, 417, 425, 429, 430, 440, 441, 442, 443, 444, 458, 468, 469, 470, 471, 488, 495, 496, 497, 498, 516, 517, 522, 523, 524, 525, 539, 545, 546, 549, 550, 551, 552, 574, 575, 576, 577, 578, 579, 598, 603, 604, 605, 606, 629, 630, 631, 632, 633, 657, 658, 659, 660, 684, 685, 686, 687, 711, 712, 713, 714, 740, 741], "water": [], "starts": [[9, 9], [9, 11], [11, 9], [10, 10], [17, 17], [15, 18], [18, 15], [15, 15]], "trees": [[660, 887], [2060, 887], [520, 1073], [2200, 1073], [590, 1228], [2130, 1290]]}};const stageArtUris=["","./assets/59afcb38b45a5393c6d6ef83.webp","./assets/d7cd0f803507676efbb7c635.webp","./assets/98431f06d4ee95f4d3d354d8.webp","./assets/01f28193be0768274ed3f0d4.webp","./assets/417e7634c82c1f6d23915b62.webp","./assets/a1e283d4d8a1c009d4186c75.webp","./assets/64f1de6b5e12eec63c3debbb.webp","./assets/8ad03b8b2c4852970e2b98c8.webp","./assets/ae415f09e85baf86d981593a.webp","./assets/a7e94017608ebe233bd1b0ed.webp","./assets/4f7d87767f048147d6a458c0.webp","./assets/65dafb387a1ae6d9732f73fc.webp","./assets/9ec6169ecfedde2e4b128117.webp","./assets/323298fe00c5f39e0c5eaaea.webp","./assets/60ddbd65be0a00dce1d96b3b.webp","./assets/58f43cc12759effc71c59226.webp","./assets/5c0997d4a70ef37ef15bef8c.webp","./assets/b3cc6221b5dbc98e772fe425.webp","./assets/ed9723cb12bfe2e8205b19db.webp","./assets/5ab3cd0d0ac67840f4ba694f.webp","./assets/cfbf43ef976806bc9d40d81f.webp","./assets/777d02e4f818259ab8c6ac8d.webp","./assets/c0521627b18d11c703df51b5.webp","./assets/165522c67140dc60f10779be.webp","./assets/18e8116a3458dd6b7d1683ea.webp","./assets/92544d45b7c47b6f67767c9c.webp","./assets/9f7969e65319c2bc90aef520.webp","./assets/948b86a4ce3ccf7f61a31318.webp","./assets/9bcb823add482974f9028010.webp","./assets/adfa8892e7dc929f65f39c65.webp"];const sceneArtUris=["","","","",""];const detailArt=new Image();detailArt.src="./assets/8b05bbd646dc15248ba42c66.webp";const fieldArt=new Image();fieldArt.src="./assets/4859f337eef2046385675aea.webp";</script><script>"use strict";
+</script><script>bootProgress(15,"그림 불러오는 중");const titleArt=new Image();titleArt.src="./assets/1974df5619ffaaebb51eb932.webp";const portraits=["./assets/09b262b1ae2ad595318e59c9.webp","./assets/5e49fa710a490ebd95e2c7ab.webp","./assets/8a63f1768d2ec8fbd9245860.webp","./assets/86d0cd8de1556506bf7c6b6e.webp"];const COUNCIL_SPRITE=10;const SCENE_GUESTS={"4":{"name":"소라","portrait":"./assets/bbbb38321cfadc8a5550d405.webp"},"5":{"name":"미카","portrait":"./assets/d3b9e89401765f522159d930.webp"},"6":{"name":"카이","portrait":"./assets/afdaefd04dd57405618bb9ad.webp"},"10":{"name":"엘레나","portrait":"./assets/0e6b8db18e660b9187812123.webp","sprite":"./assets/194bd2136a062a0102e9e754.webp"},"11":{"name":"렉스"}};const checkpointBannerUri="./assets/71188ca6569e7f60fa3b8ec4.png";const cutinArt=["./assets/ff7bce44a7aab19456a10554.webp","./assets/347dbf4341150846e7e16d02.webp","./assets/e998c4e15c69103a80e6224a.webp","./assets/356069e0309e94f81791be21.webp"];const JOB_SHEETS={"1-archer":"./assets/6a396293963f721cf5cfc2f8.webp","1-cavalry":"./assets/eb1534d01bedcf2d18de23a3.webp","1-monk":"./assets/729b88204a789adf73c7181c.webp","1-warrior":"./assets/fc06410435c906b031f6e4ab.webp","2-archer":"./assets/27ae3394ed44ee675449783a.webp","2-cavalry":"./assets/7df57c581c5cf6972dfc3fd5.webp","2-monk":"./assets/643453c1a73ab878cf843986.webp","2-warrior":"./assets/9f12f7563cc740261e62b7b3.webp","3-archer":"./assets/8da6e4b266be1313f39313bd.webp","3-cavalry":"./assets/e11eb9f8d838d7c9fe3d46e5.webp","3-monk":"./assets/ee22b7c5d381e47fa3a5a7a9.webp","3-warrior":"./assets/716efd06333e77e2d5a2d272.webp"};const MAP_LAYOUTS={"12": {"levels": {"150": 2, "151": 1, "177": 2, "178": 2, "179": 2, "180": 1, "204": 2, "205": 2, "206": 2, "207": 2, "208": 2, "231": 2, "232": 2, "233": 2, "234": 2, "235": 2, "258": 2, "259": 2, "260": 2, "285": 2, "286": 2, "287": 2, "288": 2, "313": 1, "314": 2, "315": 2, "316": 2, "342": 1, "343": 2}, "blocked": [159, 183, 185, 186, 187, 188, 213, 214, 215, 216, 241, 242, 243, 261, 262, 266, 267, 269, 270, 289, 290, 291, 292, 294, 295, 297, 300, 318, 319, 320, 321, 322, 323, 331, 346, 347, 348, 349, 350, 351, 375, 376, 377, 378, 400, 402, 403, 404, 405, 409, 413, 430, 431, 432, 454, 456, 458, 459, 483, 484, 486, 490, 510, 511, 512, 537, 538, 539, 540, 550, 566, 567, 626, 629, 632], "water": [159, 186, 187, 213, 214, 241, 261, 262, 267, 289, 290, 291, 292, 294, 295, 318, 319, 320, 321, 322, 346, 347, 348, 349, 375, 376, 402, 403, 430, 456, 483, 484, 510, 511, 537, 538], "starts": [[9, 12], [12, 9], [9, 13], [13, 9], [17, 16], [12, 19], [19, 12], [16, 19]], "trees": [[660, 949], [1990, 918], [2130, 980], [520, 1259], [730, 1352], [1570, 1228], [2060, 1197], [2200, 1321], [1290, 1414], [940, 1445]]}, "13": {"levels": {}, "blocked": [155, 241, 244, 320, 328, 329, 330, 341, 346, 347, 348, 349, 353, 373, 374, 375, 376, 401, 413, 426, 427, 428, 429, 457, 466, 483, 517, 568, 574], "water": [], "starts": [[14, 17], [14, 19], [16, 17], [15, 18], [6, 18], [18, 6], [13, 9], [17, 10]], "trees": [[730, 918], [2060, 887], [520, 1135], [2200, 1135], [940, 1321], [1850, 1352]]}, "14": {"levels": {}, "blocked": [127, 130, 153, 157, 158, 185, 207, 238, 239, 265, 266, 273, 292, 293, 298, 299, 323, 346, 370, 373, 374, 383, 384, 387, 396, 400, 401, 411, 427, 428, 431, 432, 451, 454, 455, 481, 482, 508, 509, 514, 515, 542, 545, 548, 549, 599, 600, 626, 628], "water": [], "starts": [[8, 8], [6, 11], [12, 6], [9, 9], [13, 13], [12, 17], [17, 13], [18, 9]], "trees": [[520, 1259], [2200, 1197], [2060, 1383], [450, 856], [660, 825], [870, 856], [1920, 825], [2130, 856]]}, "15": {"levels": {}, "blocked": [155, 215, 237, 238, 266, 267, 295, 296, 321, 330, 333, 342, 346, 353, 354, 357, 360, 361, 362, 372, 382, 383, 387, 388, 389, 390, 400, 401, 411, 412, 414, 415, 416, 417, 425, 429, 430, 440, 441, 442, 443, 444, 458, 468, 469, 470, 471, 488, 495, 496, 497, 498, 516, 517, 522, 523, 524, 525, 539, 545, 546, 549, 550, 551, 552, 574, 575, 576, 577, 578, 579, 598, 603, 604, 605, 606, 629, 630, 631, 632, 633, 657, 658, 659, 660, 684, 685, 686, 687, 711, 712, 713, 714, 740, 741], "water": [], "starts": [[9, 9], [9, 11], [11, 9], [10, 10], [17, 17], [15, 18], [18, 15], [15, 15]], "trees": [[660, 887], [2060, 887], [520, 1073], [2200, 1073], [590, 1228], [2130, 1290]]}};const stageArtUris=["","./assets/59afcb38b45a5393c6d6ef83.webp","./assets/d7cd0f803507676efbb7c635.webp","./assets/98431f06d4ee95f4d3d354d8.webp","./assets/01f28193be0768274ed3f0d4.webp","./assets/417e7634c82c1f6d23915b62.webp","./assets/a1e283d4d8a1c009d4186c75.webp","./assets/64f1de6b5e12eec63c3debbb.webp","./assets/8ad03b8b2c4852970e2b98c8.webp","./assets/ae415f09e85baf86d981593a.webp","./assets/a7e94017608ebe233bd1b0ed.webp","./assets/4f7d87767f048147d6a458c0.webp","./assets/65dafb387a1ae6d9732f73fc.webp","./assets/9ec6169ecfedde2e4b128117.webp","./assets/323298fe00c5f39e0c5eaaea.webp","./assets/60ddbd65be0a00dce1d96b3b.webp","./assets/58f43cc12759effc71c59226.webp","./assets/5c0997d4a70ef37ef15bef8c.webp","./assets/b3cc6221b5dbc98e772fe425.webp","./assets/ed9723cb12bfe2e8205b19db.webp","./assets/5ab3cd0d0ac67840f4ba694f.webp","./assets/cfbf43ef976806bc9d40d81f.webp","./assets/777d02e4f818259ab8c6ac8d.webp","./assets/c0521627b18d11c703df51b5.webp","./assets/165522c67140dc60f10779be.webp","./assets/18e8116a3458dd6b7d1683ea.webp","./assets/92544d45b7c47b6f67767c9c.webp","./assets/9f7969e65319c2bc90aef520.webp","./assets/948b86a4ce3ccf7f61a31318.webp","./assets/9bcb823add482974f9028010.webp","./assets/adfa8892e7dc929f65f39c65.webp"];const sceneArtUris=["","","","",""];const detailArt=new Image();detailArt.src="./assets/8b05bbd646dc15248ba42c66.webp";const fieldArt=new Image();fieldArt.src="./assets/4859f337eef2046385675aea.webp";</script><script>"use strict";
 const $=s=>document.querySelector(s),canvas=$("#battle"),ctx=canvas.getContext("2d"),modal=$("#modal");
 resize();
 const sprites=Array.from({length:8},(_,i)=>{
@@ -3698,7 +3702,7 @@ function autoStep(){
   const rule=stageNow().rule;
   if(rule.type==="evacuate"&&autoEvacuate(game.units[0],rule.exits))return;
   if(autoFleePlow())return;
-  const capture=autoSwitches(rule)??autoPosts()??escapeDuty(rule)??game.siege?.raidShield?.nodes??(rule.type==="objectives"&&!guardsLeft(rule).length||rule.type==="siege"&&siegeState().phase==="secure"?(rule.replicas?rule.nodes.slice(0,1):rule.nodes):
+  const capture=autoSwitches(rule)??autoPosts()??escapeDuty(rule)??game.siege?.raidShield?.nodes??(rule.type==="objectives"&&!rule.sync?rule.nodes.filter(n=>!guardsLeft(rule).includes(n)):rule.type==="objectives"&&!guardsLeft(rule).length||rule.type==="siege"&&siegeState().phase==="secure"?(rule.replicas?rule.nodes.slice(0,1):rule.nodes):
     rule.type==="escort"&&!game.fixtures.open?rule.levers:null);
   if(rule.type==="siege"&&siegeDanger(game).length&&autoEscapePulse())return;
   if(capture&&(autoBridges(capture)||autoObjectives(capture)))return;
@@ -3887,7 +3891,7 @@ const DIFFICULTIES={
 };
 const DIFFICULTY_ORDER=["story","normal","hard"];
 const STAGE_EDGE={
-  "1–2":.9,"1–4":.85,"1–5":.75,"2–1":1.6,"2–2":1.15,"2–3":1.35,"2–4":1.4,"3–1":1.4,"3–2":1.3,"3–3":1.4,"3–4":1.3,
+  "1–2":.9,"1–4":.85,"1–5":.75,"2–1":.85,"2–2":1.15,"2–3":1.35,"2–4":1.4,"3–1":1.4,"3–2":1.3,"3–3":1.4,"3–4":1.3,
   "4–1":1.5,"4–2":1.25,"4–3":1.7,"5–1":1.2,"5–2":1.1,"5–3":1.05,"6–1":1.6,"6–2":1.4,"6–3":1.8,"6–4":1.2,
   "7–1":1.7,"7–2":1.5,"7–3":1.9,"7–4":1.15,"8–1":1.5,"8–2":.95,"8–3":.85
 };
@@ -3919,7 +3923,7 @@ function pickDifficulty(done,back=null){
 }
 // S 평가 기준 시간(초). 버티기 전투는 버티는 시간이 곧 기준이다.
 const STAGE_PAR={
-  "1–1":45,"1–2":80,"1–4":100,"1–5":140,"2–1":45,"2–2":100,"2–3":170,"2–4":150,"3–1":80,"3–3":120,"3–4":80,"4–1":90,"4–2":130,
+  "1–1":45,"1–2":80,"1–4":100,"1–5":140,"2–1":100,"2–2":100,"2–3":170,"2–4":150,"3–1":80,"3–3":120,"3–4":80,"4–1":90,"4–2":130,
   "4–3":90,"4–4":110,"5–1":140,"5–2":70,"6–1":140,"6–2":150,"6–3":140,"6–4":120,"7–2":160,"7–3":110,"7–4":130,"8–1":160,"8–2":140,"8–3":170
 };
 const stagePar=(s=stageNow())=>s.rule.type==="survive"?s.rule.time+1:STAGE_PAR[s.id]??90;
@@ -4025,13 +4029,18 @@ const floats=[];
 function floatText(u,text,color,size=20,rise=40,dur=1.1,dy=0){
   floats.push({u,g:game,text,color,size,rise,dur,dy,start:clock});
 }
+// 바닥 이름표는 물건과 사람에 가리지 않게 맨 나중에 그린다
+const lateTags=[];
+function lateTag(...t){lateTags.push(t)}
 function drawFloats(){
+  for(const t of lateTags.splice(0))tag(...t);
   for(let k=floats.length-1;k>=0;k--){const f=floats[k];if(f.g!==game||clock-f.start>f.dur)floats.splice(k,1)}
   if(!floats.length)return;
   ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
   for(const f of floats){
     const t=(clock-f.start)/f.dur,q=project(pos(f.u));
-    const y=q.y-150-f.dy-f.rise*Math.sqrt(t),x=q.x;
+    const over=bubbles.some(b=>b.u===f.u&&b.g===game)?58:0;   // 말풍선 위로 비켜 띄운다
+    const y=q.y-150-over-f.dy-f.rise*Math.sqrt(t),x=q.x;
     ctx.globalAlpha=clamp(Math.min(t/.08,(1-t)/.3));
     ctx.font="800 "+f.size+"px Pre, sans-serif";
     ctx.lineWidth=5;ctx.strokeStyle="#16203f";ctx.strokeText(f.text,x,y);
@@ -4045,7 +4054,10 @@ function gainExp(i,n,why){
   if(!tally||tally.done||i>3||n<=0)return;
   const u=game.units[i];if(!u.hp)return;
   if(townGear("candy"))n=Math.round(n*1.2);
-  const p=party[u.member],previousLv=p.lv;p.exp+=n;tally.exp[i]+=n;
+  // 뒤처진 동료는 레벨 차이만큼 더 빨리 배운다 (한 단계당 20%, 최대 60%)
+  const p=party[u.member],lag=Math.max(...game.units.slice(0,4).map(q=>party[q.member].lv))-p.lv;
+  if(lag>1)n=Math.round(n*(1+Math.min(.6,.2*(lag-1))));
+  const previousLv=p.lv;p.exp+=n;tally.exp[i]+=n;
   floatText(u,"EXP +"+n,"#9ff7c9",17,34,.9,why==="kill"?22:0);
   while(p.exp>=expNeed(p.lv)){
     p.exp-=expNeed(p.lv);p.lv++;
@@ -4074,9 +4086,20 @@ function progressFx(type,u,a){
 }
 
 // 패배 창: 이 전투의 공략 한 줄, 그동안 쌓은 경험치로 할 수 있는 준비, 재도전
+// 진 이유. 지키던 것을 잃은 전투는 그때 띄운 알림을 그대로 쓴다.
+function defeatReason(){
+  const r=stageNow().rule??{},left=game.units.filter(u=>!u.team&&u.hp).length;
+  if(!left)return "모두 쓰러졌어요.";
+  if(r.type==="evacuate"&&!game.units[0].hp)return "세라가 쓰러졌어요.";
+  if(r.keep!=null&&!game.units[r.keep]?.hp)return "지켜야 할 동료가 쓰러졌어요.";
+  if(r.sync&&left<r.nodes.length)return `${left}명만 남아 노드 ${r.nodes.length}곳을 채울 수 없었어요.`;
+  if(game.clock>=(r.time??LIMIT))return "제한 시간이 다 됐어요.";
+  return $("#toast").textContent.trim();
+}
 function defeatHint(){
   const s=stageNow(),tip=s.plan||s.limit||"";
-  return `<p class="defeatHint"><b>승리 조건</b> ${s.win}${tip&&tip!==s.win?"<br>"+tip:""}</p><p>대장전에서는 자동을 끄고 직접 지휘해 보세요. 적을 길게 눌렀다 떼면 더 세게 때려요.<br>쌓은 경험치는 그대로 남아요.</p>`;
+  const why=defeatReason();
+  return `<p class="defeatHint">${why?`<b>진 이유</b> ${why}<br>`:""}<b>승리 조건</b> ${s.win}${tip&&tip!==s.win?"<br>"+tip:""}</p><p>대장전에서는 자동을 끄고 직접 지휘해 보세요. 적을 길게 눌렀다 떼면 더 세게 때려요.<br>쌓은 경험치는 그대로 남아요.</p>`;
 }
 function defeatChoices(add){
   if(availableRecruits().some(canPromote))add("전직하고 재도전",()=>promoteFlow(deploy));
@@ -4312,7 +4335,7 @@ function drawObjectiveTiles(r=stageNow().rule){
     const done=game.secured?.has(node),since=game.securing?.get(node);
     const b=project(node),color=done?"#91ffd6":"#ffe4a0";
     tile(node,done?"#27b58245":"#e7ae4549",color,2.8);
-    tag(done?"확보 완료":node.guard!=null&&game.units[node.guard].hp?node.label+" · 잠김":node.label,b.x,b.y+(node.prop?21:-17),color);
+    lateTag(done?"확보 완료":node.guard!=null&&game.units[node.guard].hp?node.label+" · 잠김":node.label,b.x,b.y+21,color);
     if(since!=null&&r.hold>0){
       const progress=clamp((game.clock-since)/r.hold);
       ctx.fillStyle="#0a1929";ctx.fillRect(b.x-29,b.y-3,58,6);
@@ -5822,13 +5845,13 @@ function emitRaidSkill(boss,strike){
   const sample=visible.filter((q,i)=>i%step===0&&!hit.some(p=>same(p,q)));
   emitEnemySkill(strike.fx.id,[...hit,...sample],boss.dir);
 }
-const ACT2_MAPS={"relay":{"file":"stage21","accent":"#c9a86a","side":"#5a4a63","swatch":3,"floor":[[7,20,7,20,0],[11,15,11,15,2],[16,16,12,13,1],[12,13,16,16,1],[10,10,12,13,1]],"voids":[[7,8,7,9],[9,9,7,7],[19,20,14,16],[14,16,19,20],[7,7,20,20],[20,20,7,7]],"starts":[[19,19],[17,18],[18,17],[17,16],[12,13],[15,11],[8,16],[16,8],[13,16]],"tower":[11,11],"flags":[["flagFoe",15,15],["flagAlly",20,19]],"crates":[[17,14],[14,17],[10,18],[18,10]]},"rail":{"file":"stage22","accent":"#a9b4c4","side":"#4a4f63","swatch":0,"floorArt":"steel","floor":[[2,25,11,15,0],[8,16,7,9,2],[9,10,10,10,1],[15,16,10,10,1],[13,18,17,19,0],[14,14,16,16,0],[17,17,16,16,0]],"voids":[[7,7,11,11],[20,21,15,15],[21,22,11,11]],"track":[13,2,25],"starts":[[2,13],[4,12],[4,14],[3,11],[23,13],[15,12],[12,8],[17,14]],"flags":[["flagGoal",25,11],["flagGoal",25,15],["flagFoe",16,7]],"crates":[[6,11],[6,12],[11,14],[11,15],[19,11],[19,12],[22,14],[22,15],[16,18]],"wagon":{"y":13,"min":7,"max":18,"length":3,"start":8,"step":4,"every":9}},"depot":{"file":"stage23","accent":"#c48a55","side":"#5b3d2c","swatch":2,"floorArt":"planks","floor":[[6,20,9,12,0],[17,20,13,16,0],[6,20,17,20,0],[10,11,13,16,0],[17,20,9,12,2],[16,16,10,11,1],[18,19,13,13,1]],"voids":[[6,6,20,20]],"starts":[[7,11],[9,10],[9,12],[8,9],[12,19],[14,10],[19,11],[18,17]],"flags":[["flagGoal",6,9],["flagGoal",6,12],["flagFoe",20,9]],"crates":[[10,14],[11,14],[10,15],[11,15],[13,9],[13,12],[14,18],[14,19],[9,17]]},"haven":{"file":"stage24","accent":"#7fae93","side":"#3f5a50","swatch":1,"floorArt":"brick","water":true,"floor":[[5,12,9,19,0],[15,22,9,19,0],[13,14,14,15,0],[11,16,9,10,2],[11,12,11,11,1],[15,16,11,11,1]],"voids":[[5,6,9,10],[5,5,19,19],[21,22,9,10],[21,22,18,19]],"starts":[[8,13],[10,12],[10,16],[8,17],[18,14],[16,13],[14,10],[17,16]],"flags":[["flagGoal",22,13],["flagGoal",22,16],["flagFoe",16,9]],"crates":[[12,13],[15,16],[19,12],[7,11]],"gate":[[13,14],[14,14],[13,15],[14,15]]},"farm":{"file":"stage31","accent":"#9fc3cf","side":"#3f5566","swatch":1,"floorArt":"frost","floor":[[7,20,7,20,0],[11,16,7,8,2],[11,12,9,9,1],[15,16,9,9,1]],"voids":[[7,8,7,8],[19,20,19,20],[7,7,19,20],[8,8,20,20],[19,20,7,7],[20,20,8,8]],"ice":[[11,16,11,16]],"starts":[[10,14],[10,17],[12,18],[9,12],[18,11],[16,10],[18,15],[14,8],[16,18]],"flags":[["flagAlly",8,14],["flagFoe",19,9]],"crates":[[9,10],[14,18],[18,13],[13,10]]},"supply":{"file":"stage32","accent":"#a9b8c9","side":"#46505f","swatch":0,"floorArt":"yard","floor":[[7,13,7,13,2],[14,14,8,9,1],[8,9,14,14,1],[15,20,6,11,0],[6,11,15,20,0]],"voids":[[20,20,6,6],[6,6,20,20]],"starts":[[10,10],[12,9],[9,12],[11,11],[18,9],[17,7],[8,17],[10,18],[17,10]],"flags":[["flagAlly",7,10],["flagFoe",20,9],["flagFoe",9,20]],"crates":[[16,8],[8,16],[19,11],[11,19]],"gates":[[[14,8],[14,9]],[[8,14],[9,14]]]},"archive":{"file":"stage33","accent":"#a89fc4","side":"#403a58","swatch":3,"floorArt":"planks","floor":[[6,11,15,20,0],[14,19,15,20,0],[6,11,7,12,0],[14,20,6,12,0],[17,20,7,10,2],[16,16,8,9,1],[12,13,17,18,0],[8,9,13,14,0],[16,17,13,14,0],[12,13,9,10,0]],"voids":[[20,20,6,6],[6,6,20,20]],"starts":[[8,18],[10,17],[9,16],[8,16],[18,9],[9,8],[15,7],[17,17],[18,19]],"flags":[["flagAlly",6,18],["flagFoe",20,7]],"crates":[[7,10],[10,11],[15,16],[16,19],[14,12],[19,12],[11,15]],"gates":[[[12,9],[12,10]],[[16,13],[17,13]]]},"tunnel":{"file":"stage34","accent":"#9aa9b5","side":"#38434d","swatch":0,"floorArt":"steel","floorTint":0.34,"floor":[[15,24,18,22,0],[15,19,9,17,0],[5,14,9,13,0],[5,9,4,8,0],[11,14,7,7,2],[12,13,8,8,1],[20,22,13,15,0]],"voids":[[24,24,22,22],[19,19,9,9],[5,5,13,13]],"ice":[[16,18,13,15],[9,11,10,12]],"starts":[[18,19],[19,21],[17,20],[20,19],[7,7],[16,11],[10,10],[13,7],[8,11]],"flags":[["flagGoal",5,4],["flagGoal",9,4],["flagFoe",11,7]],"crates":[[15,16],[18,17],[14,12],[13,9],[6,9],[21,14],[8,6]]},"buffer":{"file":"stage41","accent":"#c2ab82","side":"#5c4c3a","swatch":2,"floorArt":"sand","floorTint":0.06,"floor":[[5,5,14,14,0],[6,6,13,13,0],[7,7,12,12,0],[8,8,11,11,0],[9,9,10,10,0],[10,10,9,9,0],[11,11,8,8,0],[12,12,7,7,0],[13,13,6,6,0],[14,14,5,5,0],[4,4,16,16,0],[5,5,15,15,0],[6,6,14,14,0],[7,7,13,13,0],[8,8,12,12,0],[9,9,11,11,0],[10,10,10,10,0],[11,11,9,9,0],[12,12,8,8,0],[13,13,7,7,0],[14,14,6,6,0],[15,15,5,5,0],[16,16,4,4,0],[5,5,16,16,0],[6,6,15,15,0],[7,7,14,14,0],[8,8,13,13,0],[9,9,12,12,0],[10,10,11,11,0],[11,11,10,10,0],[12,12,9,9,0],[13,13,8,8,0],[14,14,7,7,0],[15,15,6,6,0],[16,16,5,5,0],[5,5,17,17,0],[6,6,16,16,0],[7,7,15,15,0],[8,8,14,14,0],[9,9,13,13,0],[10,10,12,12,0],[11,11,11,11,0],[12,12,10,10,0],[13,13,9,9,0],[14,14,8,8,0],[15,15,7,7,0],[16,16,6,6,0],[17,17,5,5,0],[6,6,17,17,0],[7,7,16,16,0],[8,8,15,15,0],[9,9,14,14,0],[10,10,13,13,0],[11,11,12,12,0],[12,12,11,11,0],[13,13,10,10,0],[14,14,9,9,0],[15,15,8,8,0],[16,16,7,7,0],[17,17,6,6,0],[6,6,18,18,0],[7,7,17,17,0],[8,8,16,16,0],[9,9,15,15,0],[11,11,13,13,0],[12,12,12,12,0],[13,13,11,11,0],[15,15,9,9,0],[16,16,8,8,0],[17,17,7,7,0],[18,18,6,6,0],[7,7,18,18,0],[8,8,17,17,0],[9,9,16,16,0],[12,12,13,13,0],[13,13,12,12,0],[16,16,9,9,0],[17,17,8,8,0],[18,18,7,7,0],[7,7,19,19,0],[8,8,18,18,0],[9,9,17,17,0],[10,10,16,16,0],[12,12,14,14,0],[13,13,13,13,0],[14,14,12,12,0],[16,16,10,10,0],[17,17,9,9,0],[18,18,8,8,0],[19,19,7,7,0],[8,8,19,19,0],[9,9,18,18,0],[10,10,17,17,0],[11,11,16,16,0],[12,12,15,15,0],[13,13,14,14,0],[14,14,13,13,0],[15,15,12,12,0],[16,16,11,11,0],[17,17,10,10,0],[18,18,9,9,0],[19,19,8,8,0],[8,8,20,20,0],[9,9,19,19,0],[10,10,18,18,0],[11,11,17,17,0],[12,12,16,16,0],[13,13,15,15,0],[14,14,14,14,0],[15,15,13,13,0],[16,16,12,12,0],[17,17,11,11,0],[18,18,10,10,0],[19,19,9,9,0],[20,20,8,8,0],[9,9,20,20,0],[10,10,19,19,0],[11,11,18,18,0],[12,12,17,17,0],[13,13,16,16,0],[14,14,15,15,0],[15,15,14,14,0],[16,16,13,13,0],[17,17,12,12,0],[18,18,11,11,0],[19,19,10,10,0],[20,20,9,9,0],[9,9,21,21,0],[10,10,20,20,0],[11,11,19,19,0],[12,12,18,18,0],[13,13,17,17,0],[14,14,16,16,0],[15,15,15,15,0],[16,16,14,14,0],[17,17,13,13,0],[18,18,12,12,0],[19,19,11,11,0],[20,20,10,10,0],[21,21,9,9,0],[11,11,20,20,0],[12,12,19,19,0],[13,13,18,18,0],[14,14,17,17,0],[15,15,16,16,0],[16,16,15,15,0],[17,17,14,14,0],[18,18,13,13,0],[19,19,12,12,0],[20,20,11,11,0]],"voids":[],"starts":[[14,14],[12,16],[16,12],[15,14],[11,11],[9,14],[14,9],[10,12],[12,10]],"flags":[],"crates":[[13,14],[10,17],[17,10],[11,12]]},"fort":{"file":"stage42","accent":"#a7a59a","side":"#4b4a4c","swatch":0,"floor":[[8,21,15,21,0],[8,13,13,14,2],[16,21,13,14,2],[14,15,11,14,0],[8,9,15,15,1],[20,21,15,15,1],[9,20,5,10,0],[13,16,5,6,1]],"voids":[[8,8,21,21],[21,21,21,21],[9,9,5,5],[20,20,5,5]],"starts":[[14,20],[13,19],[16,19],[15,20],[14,7],[11,14],[18,14],[15,9],[20,13]],"flags":[["flagAlly",10,20],["flagAlly",19,20],["flagCouncil",13,5],["flagCouncil",16,5]],"crates":[[12,17],[17,17],[14,16],[11,8],[18,8],[10,16],[19,16]],"gates":[[[14,13],[15,13]]]},"square":{"file":"stage43","accent":"#b09a94","side":"#54434a","swatch":3,"floorArt":"marble","floor":[[9,18,10,19,0],[5,8,14,20,0],[5,6,15,19,1],[14,21,6,9,0],[17,21,5,7,2],[16,16,6,7,1],[9,12,6,9,0],[17,21,16,20,0]],"voids":[[13,14,14,15],[5,5,20,20],[9,9,6,6],[21,21,20,20],[21,21,5,5]],"starts":[[18,18],[17,17],[19,17],[17,19],[10,15],[18,8],[8,17],[15,8],[17,11],[12,8]],"flags":[["flagCouncil",5,17],["flagFoe",20,6],["flagAlly",20,19]],"crates":[[9,13],[16,13],[11,12],[8,15],[15,18]]},"alley":{"file":"stage44","accent":"#8f9bb0","side":"#3a4150","swatch":1,"floorArt":"cobble","floor":[[7,20,7,8,0],[7,20,13,14,0],[7,20,19,20,0],[7,8,7,20,0],[13,14,7,20,0],[19,20,7,20,0],[13,14,13,14,1],[13,14,6,6,0],[6,6,13,14,0],[21,21,7,8,0]],"voids":[[20,20,20,20],[7,7,7,7]],"starts":[[19,17],[20,16],[17,19],[16,20],[13,9],[13,12],[10,13],[17,8],[8,10]],"flags":[],"crates":[[19,11],[14,17],[10,20],[7,17]],"live":[[[15,18,13,14]],[[13,14,9,12]],[[9,12,13,14]],[[13,14,15,18]]],"gates":[[[13,6],[14,6]],[[6,13],[6,14]],[[21,7],[21,8]]]},"prison":{"file":"stage51","accent":"#a99a92","side":"#40383a","swatch":0,"floorArt":"yard","floor":[[10,17,10,17,0],[4,9,11,16,0],[11,16,4,9,0],[18,22,11,16,0],[11,16,18,22,0],[12,15,12,15,1]],"voids":[[10,10,10,10],[17,17,17,17],[4,4,11,11],[4,4,16,16],[11,11,4,4],[16,16,4,4],[11,11,22,22],[16,16,22,22]],"starts":[[20,14],[19,12],[19,15],[21,13],[13,13],[7,14],[14,7],[14,19],[16,11],[21,12]],"flags":[["flagFoe",10,17],["flagFoe",17,10]],"crates":[[8,12],[12,8],[12,20],[18,16],[10,14],[14,10]]},"bunker":{"file":"stage52","accent":"#93a6a4","side":"#2f3d42","swatch":1,"floorArt":"steel","floor":[[7,18,13,19,0],[4,15,6,10,2],[16,18,6,11,2],[17,18,12,12,1],[7,8,11,12,0]],"voids":[[7,7,19,19],[18,18,19,19],[4,4,6,6],[18,18,6,6],[12,13,16,17],[10,11,8,8]],"lift":{"box":[7,8,11,12],"high":2},"starts":[[16,16],[15,18],[17,17],[16,18],[5,8],[9,9],[13,14],[8,15],[17,9]],"flags":[["flagAlly",13,19],["flagFoe",15,6]],"crates":[[14,17],[11,15],[14,10],[6,10],[17,14]]},"refuge":{"file":"stage53","accent":"#b3a58a","side":"#4d4638","swatch":2,"floorArt":"brick","floorTint":0.5,"floor":[[13,20,13,20,0],[4,12,14,19,0],[14,19,4,12,0],[8,12,8,12,2],[8,12,13,13,1],[13,13,8,12,1],[21,22,15,18,0]],"voids":[[13,13,20,20],[20,20,13,13],[20,20,20,20],[4,4,14,14],[4,4,19,19],[14,14,4,4],[19,19,4,4],[8,8,8,8]],"starts":[[16,17],[14,18],[18,14],[18,18],[7,18],[16,6],[6,15],[18,7],[15,8]],"flags":[["flagAlly",22,15],["flagAlly",22,18]],"crates":[[10,18],[18,10],[11,11]]},"rampart":{"file":"stage61","accent":"#b09a80","side":"#46403c","swatch":0,"floor":[[4,23,8,17,0],[4,23,4,7,2],[5,7,8,8,1],[20,22,8,8,1],[10,17,18,21,0]],"voids":[[4,4,4,4],[23,23,4,4],[4,4,16,17],[23,23,16,17],[5,5,17,17],[22,22,17,17],[10,10,21,21],[17,17,21,21]],"starts":[[13,20],[12,19],[15,19],[14,18],[12,11],[8,6],[19,12],[19,6]],"flags":[["flagFoe",10,5],["flagFoe",17,5]],"covers":[[9,13],[10,16],[16,12],[17,15]],"turrets":[{"at":[9,7],"lanes":[9,10]},{"at":[17,7],"lanes":[16,17]}],"crates":[[13,15],[6,14],[21,14],[13,10]]},"gallery":{"file":"stage62","accent":"#8fa6b4","side":"#2f3c4a","swatch":1,"floorArt":"marble","floorTint":0.42,"floor":[[5,20,5,20,0],[21,23,11,16,0]],"voids":[[9,16,9,16],[23,23,11,11],[23,23,16,16]],"starts":[[22,14],[21,12],[21,15],[20,13],[12,18],[8,14],[13,7],[18,8]],"flags":[["flagFoe",5,9],["flagFoe",9,5]],"mirrors":[[6,6,0],[19,19,0],[19,6,1],[6,19,1]],"crates":[[17,17],[11,20],[8,11],[11,8],[20,9]]},"heavygate":{"file":"stage63","accent":"#a88f7c","side":"#423632","swatch":2,"floorArt":"steel","floorTint":0.36,"floor":[[4,11,6,20,0],[13,22,8,20,0],[12,12,13,14,0],[4,7,6,8,2],[4,7,9,9,1],[8,8,6,8,1],[18,21,8,9,2],[18,21,10,10,1]],"voids":[[4,4,6,6],[4,4,20,20],[22,22,8,8],[22,22,20,20],[11,11,6,6],[11,11,20,20]],"starts":[[20,14],[19,12],[19,16],[21,15],[14,12],[14,15],[16,19],[19,9]],"gates":[[[12,13],[12,14]]],"flags":[["flagFoe",13,11],["flagFoe",13,16]],"crates":[[16,11],[17,16],[8,17],[9,11],[15,18]]},"phantom":{"file":"stage64","accent":"#a99cc0","side":"#3a3350","swatch":1,"floorArt":"dream","floor":[[15,21,15,21,0],[5,10,17,22,0],[17,22,5,10,0],[6,13,6,13,0],[13,15,14,14,0],[14,14,13,15,0]],"voids":[[21,21,21,21],[5,5,22,22],[22,22,5,5],[6,6,6,6],[5,5,17,17],[17,17,5,5]],"bridges":[[[11,14,18,19],[18,19,11,14]],[[7,8,14,16],[14,16,7,8]]],"starts":[[19,19],[17,18],[18,17],[20,18],[8,19],[19,8],[10,12],[12,10]],"flags":[],"crates":[[16,16],[9,21],[21,9],[8,11],[11,8]]},"servers":{"file":"stage71","accent":"#8fb0b8","side":"#2b3b46","swatch":1,"floorArt":"server","floorTint":0.08,"floor":[[5,10,5,22,0],[17,22,5,22,0],[11,16,11,16,0],[5,10,5,7,1],[5,10,20,22,1],[17,22,5,7,1],[17,22,20,22,1]],"voids":[[5,5,5,5],[22,22,5,5],[5,5,22,22],[22,22,22,22],[13,14,13,14],[5,5,13,14],[22,22,13,14]],"starts":[[12,12],[11,15],[15,12],[15,15],[6,12],[21,12],[6,15],[21,15],[13,11]],"flags":[],"crates":[[8,10],[19,17],[9,17],[18,10]]},"vats":{"file":"stage72","accent":"#93b39a","side":"#2f4338","swatch":3,"floorArt":"lab","floor":[[8,19,8,19,0],[3,7,12,16,0],[12,16,3,7,0],[5,7,5,7,0],[8,8,6,7,0],[6,7,8,8,0],[18,22,18,22,0]],"voids":[[12,14,12,14],[19,19,8,8],[8,8,19,19],[22,22,22,22],[3,3,12,12],[3,3,16,16],[12,12,3,3],[16,16,3,3]],"starts":[[20,20],[18,19],[19,18],[21,19],[16,11],[11,16],[10,10],[17,15]],"flags":[],"crates":[[16,17],[10,13],[13,10],[17,10],[10,17]]},"witness":{"file":"stage73","accent":"#a79cc0","side":"#3a3350","swatch":2,"floorArt":"marble","floorTint":0.32,"floor":[[6,15,6,15,0],[9,14,17,22,0],[17,22,9,14,0],[11,12,16,16,0],[16,16,11,12,0],[6,9,6,9,1],[10,10,8,9,0],[6,8,6,8,2]],"voids":[[14,15,14,15],[6,6,15,15],[15,15,6,6],[9,9,22,22],[22,22,9,9],[14,14,22,22],[22,22,14,14]],"starts":[[11,21],[13,20],[21,11],[20,13],[10,18],[18,10],[13,18],[18,13],[8,12],[12,8]],"gates":[[[11,16],[12,16]],[[16,11],[16,12]]],"flags":[["flagFoe",10,6],["flagFoe",6,10]],"crates":[[12,13],[13,11],[10,20],[20,10]]},"marshal":{"file":"stage74","accent":"#c0a67e","side":"#4a3d30","swatch":0,"floorArt":"obsidian","floorTint":0.1,"floor":[[6,21,6,21,0],[6,11,6,11,1]],"voids":[[6,6,6,6],[18,21,6,6],[6,6,18,21],[21,21,7,7],[7,7,21,21],[20,21,21,21],[21,21,20,20],[6,6,11,11],[11,11,6,6],[11,11,11,11]],"starts":[[18,18],[16,19],[19,16],[19,19],[13,9],[9,13],[15,11],[11,15]],"pillars":[[9,15],[15,9],[14,14],[12,17],[17,12]],"flags":[["flagFoe",12,7],["flagFoe",7,12]],"crates":[[17,16],[16,17]]},"barrier":{"file":"stage81","accent":"#8fa9c4","side":"#2c3a4e","swatch":1,"floorArt":"lab","floorTint":0.55,"floor":[[13,20,14,21,0],[17,20,3,13,0],[3,12,16,19,0],[8,14,7,11,0],[13,14,12,13,0],[3,5,16,19,1],[8,9,7,11,1],[17,20,3,4,1]],"voids":[[20,20,21,21],[13,13,21,21],[3,3,16,16],[3,3,19,19],[8,8,11,11],[8,8,7,7]],"ice":[[7,11,16,19]],"starts":[[17,19],[15,18],[18,17],[16,20],[18,7],[5,17],[10,9],[19,12],[10,18],[13,9]],"gates":[[[13,12],[14,12]]],"covers":[[18,10],[19,8]],"turrets":[{"at":[18,3],"lanes":[18,19]}],"flags":[["flagFoe",20,5],["flagFoe",12,7]],"crates":[[14,16],[11,10],[15,15]]},"heart":{"file":"stage82","accent":"#b99cc8","side":"#3d2c4c","swatch":3,"floorArt":"dream","floor":[[8,18,8,18,0],[3,7,10,16,1],[10,16,3,7,1],[19,23,10,16,1],[10,16,19,23,1]],"voids":[[8,8,8,8],[18,18,8,8],[8,8,18,18],[3,3,10,10],[3,3,16,16],[10,10,3,3],[16,16,3,3],[23,23,10,10],[23,23,16,16],[10,10,23,23],[16,16,23,23]],"zones":[[3,9,10,16],[10,16,3,9],[17,23,10,16],[10,16,17,23]],"starts":[[17,17],[15,18],[18,15],[16,16],[7,12],[12,7],[9,15],[15,9]],"flags":[],"crates":[[9,17],[17,9]]},"summit":{"file":"stage83","accent":"#c49a92","side":"#4a2e30","swatch":2,"floorArt":"obsidian","floorTint":0.2,"floor":[[5,22,5,22,0],[5,7,5,7,1],[20,22,5,7,1],[5,7,20,22,1],[20,22,20,22,1]],"voids":[[12,15,5,6],[5,6,12,15],[12,15,21,22],[21,22,12,15]],"starts":[[18,18],[16,19],[19,16],[17,17],[13,10],[10,13],[8,15],[15,8]],"flags":[],"crates":[[14,18],[18,14]]}};const FIXTURE_CELLS={"tower": [0, 0, 104, 303, 52.0, 278.9], "vatOpen": [108, 0, 131, 222, 55, 196.5], "vatFull": [243, 0, 110, 221, 55.0, 195.5], "doorShut": [357, 0, 148, 216, 74.0, 182.5], "doorOpen": [509, 0, 148, 216, 74.0, 182.5], "serverOn": [661, 0, 112, 198, 56.0, 172.1], "serverOff": [777, 0, 112, 197, 56.0, 171.1], "column": [893, 0, 92, 195, 46.0, 173.5], "columnCracked": [0, 307, 92, 194, 46.0, 172.5], "gateShut": [96, 307, 208, 191, 104.0, 142.3], "gateOpen": [308, 307, 208, 191, 104.0, 142.3], "flagNone": [520, 307, 76, 180, 24.0, 173], "wagon": [600, 307, 282, 164, 141.0, 114.8], "mirrorSide": [886, 307, 63, 159, 31.5, 143.1], "mirrorFront": [0, 505, 82, 158, 41.0, 141.4], "cageShut": [86, 505, 138, 155, 69.0, 122.4], "cageOpen": [228, 505, 151, 155, 69, 122.4], "pillar": [383, 505, 92, 154, 46.0, 133.4], "lift": [479, 505, 286, 146, 143.0, 77.0], "cover": [769, 505, 128, 144, 64.0, 115.4], "consoleOff": [901, 505, 104, 134, 52.0, 110.7], "consoleOn": [0, 667, 104, 134, 52.0, 110.7], "leverOff": [108, 667, 104, 127, 52.0, 102.0], "generatorOff": [216, 667, 140, 126, 70.0, 93.9], "generatorOn": [360, 667, 140, 126, 70.0, 93.9], "turretOff": [504, 667, 122, 124, 65.0, 94], "turretOn": [630, 667, 128, 120, 76.0, 95], "folk10": [762, 667, 64, 120, 32.0, 116], "folk11": [830, 667, 64, 120, 32.0, 116], "flagGoal": [898, 667, 76, 119, 14.5, 112], "folk20": [0, 805, 65, 119, 32.5, 115], "folk21": [69, 805, 64, 119, 32.0, 115], "flagFoe": [137, 805, 76, 118, 14.5, 111], "crate": [217, 805, 112, 116, 56.0, 90.1], "crate6": [333, 805, 114, 116, 57.0, 89.6], "flagCouncil": [451, 805, 76, 114, 15.5, 107], "folk00": [531, 805, 55, 114, 27.5, 110], "crate5": [590, 805, 112, 113, 56.0, 87.5], "crate8": [706, 805, 114, 111, 57.0, 86.0], "folk01": [824, 805, 60, 111, 30.0, 107], "crate3": [888, 805, 114, 110, 57.0, 83.6], "crate7": [0, 928, 116, 110, 58.0, 84.1], "flagAlly": [120, 928, 76, 104, 13.0, 97], "folk30": [200, 928, 52, 103, 26.0, 99], "folk31": [256, 928, 52, 103, 26.0, 99], "leverOn": [312, 928, 104, 98, 52.0, 73.0], "barrierBroken": [420, 928, 136, 98, 68.0, 73.9], "barrier": [560, 928, 132, 96, 66.0, 71.9], "crate4": [696, 928, 118, 94, 59.0, 67.2], "rubble1": [818, 928, 122, 90, 61.0, 65.0], "rubble0": [0, 1042, 122, 89, 61.0, 64.0], "chest": [126, 1042, 78, 84, 39.0, 65.6], "patient": [208, 1042, 128, 78, 64.0, 46.8]};const FIXTURE_ART="./assets/43d83d751691360426e5f497.webp";// 전장 장치: 부서지는 상자, 레버와 수문, 선로 위 화물차, 들고 나르는 기록함, 호위할 주민, 깃발.
+const ACT2_MAPS={"relay":{"file":"stage21","accent":"#c9a86a","side":"#5a4a63","swatch":3,"floor":[[7,20,7,20,0],[11,15,11,15,2],[16,16,12,13,1],[12,13,16,16,1],[10,10,12,13,1]],"voids":[[7,8,7,9],[9,9,7,7],[19,20,14,16],[14,16,19,20],[7,7,20,20],[20,20,7,7]],"starts":[[19,19],[17,18],[18,17],[17,16],[12,13],[15,11],[8,16],[16,8],[13,16]],"tower":[11,11],"flags":[["flagFoe",15,15],["flagAlly",20,19]],"crates":[[17,14],[14,17],[10,18],[18,10]]},"rail":{"file":"stage22","accent":"#a9b4c4","side":"#4a4f63","swatch":0,"floorArt":"steel","floor":[[2,25,11,15,0],[8,16,7,9,2],[9,10,10,10,1],[15,16,10,10,1],[13,18,17,19,0],[14,14,16,16,0],[17,17,16,16,0]],"voids":[[7,7,11,11],[20,21,15,15],[21,22,11,11]],"track":[13,2,25],"starts":[[2,13],[4,12],[4,14],[3,11],[23,13],[15,12],[12,8],[17,14]],"flags":[["flagGoal",25,11],["flagGoal",25,15],["flagFoe",16,7]],"crates":[[6,11],[6,12],[11,14],[11,15],[19,11],[19,12],[22,14],[22,15],[16,18]],"wagon":{"y":13,"min":7,"max":18,"length":3,"start":8,"step":4,"every":9}},"depot":{"file":"stage23","accent":"#c48a55","side":"#5b3d2c","swatch":2,"floorArt":"planks","floor":[[6,20,9,12,0],[17,20,13,16,0],[6,20,17,20,0],[10,11,13,16,0],[17,20,9,12,2],[16,16,10,11,1],[18,19,13,13,1]],"voids":[[6,6,20,20]],"starts":[[7,11],[9,10],[9,12],[8,9],[12,19],[14,10],[19,11],[18,17]],"flags":[["flagGoal",6,9],["flagGoal",6,12],["flagFoe",20,9]],"crates":[[10,14],[11,14],[10,15],[11,15],[13,9],[13,12],[14,18],[14,19],[9,17]]},"haven":{"file":"stage24","accent":"#7fae93","side":"#3f5a50","swatch":1,"floorArt":"brick","water":true,"floor":[[5,12,9,19,0],[15,22,9,19,0],[13,14,14,15,0],[11,16,9,10,2],[11,12,11,11,1],[15,16,11,11,1]],"voids":[[5,6,9,10],[5,5,19,19],[21,22,9,10],[21,22,18,19]],"starts":[[8,13],[10,12],[10,16],[8,17],[18,14],[16,13],[14,10],[17,16]],"flags":[["flagGoal",22,13],["flagGoal",22,16],["flagFoe",16,9]],"crates":[[12,13],[15,16],[19,12],[7,11]],"gate":[[13,14],[14,14],[13,15],[14,15]]},"farm":{"file":"stage31","accent":"#9fc3cf","side":"#3f5566","swatch":1,"floorArt":"frost","floor":[[7,20,7,20,0],[11,16,7,8,2],[11,12,9,9,1],[15,16,9,9,1]],"voids":[[7,8,7,8],[19,20,19,20],[7,7,19,20],[8,8,20,20],[19,20,7,7],[20,20,8,8]],"ice":[[11,16,11,16]],"starts":[[10,14],[10,17],[12,18],[9,12],[18,11],[16,10],[18,15],[14,8],[16,18]],"flags":[["flagAlly",8,14],["flagFoe",19,9]],"crates":[[9,10],[14,18],[18,13],[13,10]]},"supply":{"file":"stage32","accent":"#a9b8c9","side":"#46505f","swatch":0,"floorArt":"yard","floor":[[7,13,7,13,2],[14,14,8,9,1],[8,9,14,14,1],[15,20,6,11,0],[6,11,15,20,0]],"voids":[[20,20,6,6],[6,6,20,20]],"starts":[[10,10],[12,9],[9,12],[11,11],[18,9],[17,7],[8,17],[10,18],[17,10]],"flags":[["flagAlly",7,10],["flagFoe",20,9],["flagFoe",9,20]],"crates":[[16,8],[8,16],[19,11],[11,19]],"gates":[[[14,8],[14,9]],[[8,14],[9,14]]]},"archive":{"file":"stage33","accent":"#a89fc4","side":"#403a58","swatch":3,"floorArt":"planks","floor":[[6,11,15,20,0],[14,19,15,20,0],[6,11,7,12,0],[14,20,6,12,0],[17,20,7,10,2],[16,16,8,9,1],[12,13,17,18,0],[8,9,13,14,0],[16,17,13,14,0],[12,13,9,10,0]],"voids":[[20,20,6,6],[6,6,20,20]],"starts":[[8,18],[10,17],[9,16],[8,16],[18,9],[9,8],[15,7],[17,17],[18,19]],"flags":[["flagAlly",6,18],["flagFoe",20,7]],"crates":[[7,10],[10,11],[15,16],[16,19],[14,12],[19,12],[11,15]],"gates":[[[12,9],[12,10]],[[16,13],[17,13]]]},"tunnel":{"file":"stage34","accent":"#9aa9b5","side":"#38434d","swatch":0,"floorArt":"steel","floorTint":0.34,"floor":[[15,24,18,22,0],[15,19,9,17,0],[5,14,9,13,0],[5,9,4,8,0],[11,14,7,7,2],[12,13,8,8,1],[20,22,13,15,0]],"voids":[[24,24,22,22],[19,19,9,9],[5,5,13,13]],"ice":[[16,18,13,15],[9,11,10,12]],"starts":[[18,19],[19,21],[17,20],[20,19],[7,7],[16,11],[10,10],[13,7],[8,11]],"flags":[["flagGoal",5,4],["flagGoal",9,4],["flagFoe",11,7]],"crates":[[15,16],[18,17],[14,12],[13,9],[6,9],[21,14],[8,6]]},"buffer":{"file":"stage41","accent":"#c2ab82","side":"#5c4c3a","swatch":2,"floorArt":"sand","floorTint":0.06,"floor":[[5,5,14,14,0],[6,6,13,13,0],[7,7,12,12,0],[8,8,11,11,0],[9,9,10,10,0],[10,10,9,9,0],[11,11,8,8,0],[12,12,7,7,0],[13,13,6,6,0],[14,14,5,5,0],[4,4,16,16,0],[5,5,15,15,0],[6,6,14,14,0],[7,7,13,13,0],[8,8,12,12,0],[9,9,11,11,0],[10,10,10,10,0],[11,11,9,9,0],[12,12,8,8,0],[13,13,7,7,0],[14,14,6,6,0],[15,15,5,5,0],[16,16,4,4,0],[5,5,16,16,0],[6,6,15,15,0],[7,7,14,14,0],[8,8,13,13,0],[9,9,12,12,0],[10,10,11,11,0],[11,11,10,10,0],[12,12,9,9,0],[13,13,8,8,0],[14,14,7,7,0],[15,15,6,6,0],[16,16,5,5,0],[5,5,17,17,0],[6,6,16,16,0],[7,7,15,15,0],[8,8,14,14,0],[9,9,13,13,0],[10,10,12,12,0],[11,11,11,11,0],[12,12,10,10,0],[13,13,9,9,0],[14,14,8,8,0],[15,15,7,7,0],[16,16,6,6,0],[17,17,5,5,0],[6,6,17,17,0],[7,7,16,16,0],[8,8,15,15,0],[9,9,14,14,0],[10,10,13,13,0],[11,11,12,12,0],[12,12,11,11,0],[13,13,10,10,0],[14,14,9,9,0],[15,15,8,8,0],[16,16,7,7,0],[17,17,6,6,0],[6,6,18,18,0],[7,7,17,17,0],[8,8,16,16,0],[9,9,15,15,0],[11,11,13,13,0],[12,12,12,12,0],[13,13,11,11,0],[15,15,9,9,0],[16,16,8,8,0],[17,17,7,7,0],[18,18,6,6,0],[7,7,18,18,0],[8,8,17,17,0],[9,9,16,16,0],[12,12,13,13,0],[13,13,12,12,0],[16,16,9,9,0],[17,17,8,8,0],[18,18,7,7,0],[7,7,19,19,0],[8,8,18,18,0],[9,9,17,17,0],[10,10,16,16,0],[12,12,14,14,0],[13,13,13,13,0],[14,14,12,12,0],[16,16,10,10,0],[17,17,9,9,0],[18,18,8,8,0],[19,19,7,7,0],[8,8,19,19,0],[9,9,18,18,0],[10,10,17,17,0],[11,11,16,16,0],[12,12,15,15,0],[13,13,14,14,0],[14,14,13,13,0],[15,15,12,12,0],[16,16,11,11,0],[17,17,10,10,0],[18,18,9,9,0],[19,19,8,8,0],[8,8,20,20,0],[9,9,19,19,0],[10,10,18,18,0],[11,11,17,17,0],[12,12,16,16,0],[13,13,15,15,0],[14,14,14,14,0],[15,15,13,13,0],[16,16,12,12,0],[17,17,11,11,0],[18,18,10,10,0],[19,19,9,9,0],[20,20,8,8,0],[9,9,20,20,0],[10,10,19,19,0],[11,11,18,18,0],[12,12,17,17,0],[13,13,16,16,0],[14,14,15,15,0],[15,15,14,14,0],[16,16,13,13,0],[17,17,12,12,0],[18,18,11,11,0],[19,19,10,10,0],[20,20,9,9,0],[9,9,21,21,0],[10,10,20,20,0],[11,11,19,19,0],[12,12,18,18,0],[13,13,17,17,0],[14,14,16,16,0],[15,15,15,15,0],[16,16,14,14,0],[17,17,13,13,0],[18,18,12,12,0],[19,19,11,11,0],[20,20,10,10,0],[21,21,9,9,0],[11,11,20,20,0],[12,12,19,19,0],[13,13,18,18,0],[14,14,17,17,0],[15,15,16,16,0],[16,16,15,15,0],[17,17,14,14,0],[18,18,13,13,0],[19,19,12,12,0],[20,20,11,11,0]],"voids":[],"starts":[[14,14],[12,16],[16,12],[15,14],[11,11],[9,14],[14,9],[10,12],[12,10]],"flags":[],"crates":[[13,14],[10,17],[17,10],[11,12]]},"fort":{"file":"stage42","accent":"#a7a59a","side":"#4b4a4c","swatch":0,"floor":[[8,21,15,21,0],[8,13,13,14,2],[16,21,13,14,2],[14,15,11,14,0],[8,9,15,15,1],[20,21,15,15,1],[9,20,5,10,0],[13,16,5,6,1]],"voids":[[8,8,21,21],[21,21,21,21],[9,9,5,5],[20,20,5,5]],"starts":[[14,20],[13,19],[16,19],[15,20],[14,7],[11,14],[18,14],[15,9],[20,13]],"flags":[["flagAlly",10,20],["flagAlly",19,20],["flagCouncil",13,5],["flagCouncil",16,5]],"crates":[[12,17],[17,17],[14,16],[11,8],[18,8],[10,16],[19,16]],"gates":[[[14,13],[15,13]]]},"square":{"file":"stage43","accent":"#b09a94","side":"#54434a","swatch":3,"floorArt":"marble","floor":[[9,18,10,19,0],[5,8,14,20,0],[5,6,15,19,1],[14,21,6,9,0],[17,21,5,7,2],[16,16,6,7,1],[9,12,6,9,0],[17,21,16,20,0]],"voids":[[13,14,14,15],[5,5,20,20],[9,9,6,6],[21,21,20,20],[21,21,5,5]],"starts":[[18,18],[17,17],[19,17],[17,19],[10,15],[18,8],[8,17],[15,8],[17,11],[12,8]],"flags":[["flagCouncil",5,17],["flagFoe",20,6],["flagAlly",20,19]],"crates":[[9,13],[16,13],[11,12],[8,15],[15,18]]},"alley":{"file":"stage44","accent":"#8f9bb0","side":"#3a4150","swatch":1,"floorArt":"cobble","floor":[[7,20,7,8,0],[7,20,13,14,0],[7,20,19,20,0],[7,8,7,20,0],[13,14,7,20,0],[19,20,7,20,0],[13,14,13,14,1],[13,14,6,6,0],[6,6,13,14,0],[21,21,7,8,0]],"voids":[[20,20,20,20],[7,7,7,7]],"starts":[[19,17],[20,16],[17,19],[16,20],[13,9],[13,12],[10,13],[17,8],[8,10]],"flags":[],"crates":[[19,11],[14,17],[10,20],[7,17]],"live":[[[15,18,13,14]],[[13,14,9,12]],[[9,12,13,14]],[[13,14,15,18]]],"gates":[[[13,6],[14,6]],[[6,13],[6,14]],[[21,7],[21,8]]]},"prison":{"file":"stage51","accent":"#a99a92","side":"#40383a","swatch":0,"floorArt":"yard","floor":[[10,17,10,17,0],[4,9,11,16,0],[11,16,4,9,0],[18,22,11,16,0],[11,16,18,22,0],[12,15,12,15,1]],"voids":[[10,10,10,10],[17,17,17,17],[4,4,11,11],[4,4,16,16],[11,11,4,4],[16,16,4,4],[11,11,22,22],[16,16,22,22]],"starts":[[20,14],[19,12],[19,15],[21,13],[13,13],[7,14],[14,7],[14,19],[16,11],[21,12]],"flags":[["flagFoe",10,17],["flagFoe",17,10]],"crates":[[8,12],[12,8],[12,20],[18,16],[10,14],[14,10]]},"bunker":{"file":"stage52","accent":"#93a6a4","side":"#2f3d42","swatch":1,"floorArt":"steel","floor":[[7,18,13,19,0],[4,15,6,10,2],[16,18,6,11,2],[17,18,12,12,1],[7,8,11,12,0]],"voids":[[7,7,19,19],[18,18,19,19],[4,4,6,6],[18,18,6,6],[12,13,16,17],[10,11,8,8]],"lift":{"box":[7,8,11,12],"high":2},"starts":[[16,16],[15,18],[17,17],[16,18],[5,8],[9,9],[13,14],[8,15],[17,9]],"flags":[["flagAlly",13,19],["flagFoe",15,6]],"crates":[[14,17],[11,15],[14,10],[6,10],[17,14]]},"refuge":{"file":"stage53","accent":"#b3a58a","side":"#4d4638","swatch":2,"floorArt":"brick","floorTint":0.5,"floor":[[13,20,13,20,0],[4,12,14,19,0],[14,19,4,12,0],[8,12,8,12,2],[8,12,13,13,1],[13,13,8,12,1],[21,22,15,18,0]],"voids":[[13,13,20,20],[20,20,13,13],[20,20,20,20],[4,4,14,14],[4,4,19,19],[14,14,4,4],[19,19,4,4],[8,8,8,8]],"starts":[[16,17],[14,18],[18,14],[18,18],[7,18],[16,6],[6,15],[18,7],[15,8]],"flags":[["flagAlly",22,15],["flagAlly",22,18]],"crates":[[10,18],[18,10],[11,11]]},"rampart":{"file":"stage61","accent":"#b09a80","side":"#46403c","swatch":0,"floor":[[4,23,8,17,0],[4,23,4,7,2],[5,7,8,8,1],[20,22,8,8,1],[10,17,18,21,0]],"voids":[[4,4,4,4],[23,23,4,4],[4,4,16,17],[23,23,16,17],[5,5,17,17],[22,22,17,17],[10,10,21,21],[17,17,21,21]],"starts":[[13,20],[12,19],[15,19],[14,18],[12,11],[8,6],[19,12],[19,6]],"flags":[["flagFoe",10,5],["flagFoe",17,5]],"covers":[[9,13],[10,16],[16,12],[17,15]],"turrets":[{"at":[9,7],"lanes":[9,10]},{"at":[17,7],"lanes":[16,17]}],"crates":[[13,15],[6,14],[21,14],[13,10]]},"gallery":{"file":"stage62","accent":"#8fa6b4","side":"#2f3c4a","swatch":1,"floorArt":"marble","floorTint":0.42,"floor":[[5,20,5,20,0],[21,23,11,16,0]],"voids":[[9,16,9,16],[23,23,11,11],[23,23,16,16]],"starts":[[22,14],[21,12],[21,15],[20,13],[12,18],[8,14],[13,7],[18,8]],"flags":[["flagFoe",5,9],["flagFoe",9,5]],"mirrors":[[6,6,0],[19,19,0],[19,6,1],[6,19,1]],"crates":[[17,17],[11,20],[8,11],[11,8],[20,9]]},"heavygate":{"file":"stage63","accent":"#a88f7c","side":"#423632","swatch":2,"floorArt":"steel","floorTint":0.36,"floor":[[4,11,6,20,0],[13,22,8,20,0],[12,12,13,14,0],[4,7,6,8,2],[4,7,9,9,1],[8,8,6,8,1],[18,21,8,9,2],[18,21,10,10,1]],"voids":[[4,4,6,6],[4,4,20,20],[22,22,8,8],[22,22,20,20],[11,11,6,6],[11,11,20,20]],"starts":[[20,14],[19,12],[19,16],[21,15],[14,12],[14,15],[16,19],[19,9]],"gates":[[[12,13],[12,14]]],"flags":[["flagFoe",13,11],["flagFoe",13,16]],"crates":[[16,11],[17,16],[8,17],[9,11],[15,18]]},"phantom":{"file":"stage64","accent":"#a99cc0","side":"#3a3350","swatch":1,"floorArt":"dream","floor":[[15,21,15,21,0],[5,10,17,22,0],[17,22,5,10,0],[6,13,6,13,0],[13,15,14,14,0],[14,14,13,15,0]],"voids":[[21,21,21,21],[5,5,22,22],[22,22,5,5],[6,6,6,6],[5,5,17,17],[17,17,5,5]],"bridges":[[[11,14,18,19],[18,19,11,14]],[[7,8,14,16],[14,16,7,8]]],"starts":[[19,19],[17,18],[18,17],[20,18],[8,19],[19,8],[10,12],[12,10]],"flags":[],"crates":[[16,16],[9,21],[21,9],[8,11],[11,8]]},"servers":{"file":"stage71","accent":"#8fb0b8","side":"#2b3b46","swatch":1,"floorArt":"server","floorTint":0.08,"floor":[[5,10,5,22,0],[17,22,5,22,0],[11,16,11,16,0],[5,10,5,7,1],[5,10,20,22,1],[17,22,5,7,1],[17,22,20,22,1]],"voids":[[5,5,5,5],[22,22,5,5],[5,5,22,22],[22,22,22,22],[13,14,13,14],[5,5,13,14],[22,22,13,14]],"starts":[[12,12],[11,15],[15,12],[15,15],[6,12],[21,12],[6,15],[21,15],[13,11]],"flags":[],"crates":[[8,10],[19,17],[9,17],[18,10]]},"vats":{"file":"stage72","accent":"#93b39a","side":"#2f4338","swatch":3,"floorArt":"lab","floor":[[8,19,8,19,0],[3,7,12,16,0],[12,16,3,7,0],[5,7,5,7,0],[8,8,6,7,0],[6,7,8,8,0],[18,22,18,22,0]],"voids":[[12,14,12,14],[19,19,8,8],[8,8,19,19],[22,22,22,22],[3,3,12,12],[3,3,16,16],[12,12,3,3],[16,16,3,3]],"starts":[[20,20],[18,19],[19,18],[21,19],[16,11],[11,16],[10,10],[17,15]],"flags":[],"crates":[[16,17],[10,13],[13,10],[17,10],[10,17]]},"witness":{"file":"stage73","accent":"#a79cc0","side":"#3a3350","swatch":2,"floorArt":"marble","floorTint":0.32,"floor":[[6,15,6,15,0],[9,14,17,22,0],[17,22,9,14,0],[11,12,16,16,0],[16,16,11,12,0],[6,9,6,9,1],[10,10,8,9,0],[6,8,6,8,2]],"voids":[[14,15,14,15],[6,6,15,15],[15,15,6,6],[9,9,22,22],[22,22,9,9],[14,14,22,22],[22,22,14,14]],"starts":[[11,21],[13,20],[21,11],[20,13],[10,18],[18,10],[13,18],[18,13],[8,12],[12,8]],"gates":[[[11,16],[12,16]],[[16,11],[16,12]]],"flags":[["flagFoe",10,6],["flagFoe",6,10]],"crates":[[12,13],[13,11],[10,20],[20,10]]},"marshal":{"file":"stage74","accent":"#c0a67e","side":"#4a3d30","swatch":0,"floorArt":"obsidian","floorTint":0.1,"floor":[[6,21,6,21,0],[6,11,6,11,1]],"voids":[[6,6,6,6],[18,21,6,6],[6,6,18,21],[21,21,7,7],[7,7,21,21],[20,21,21,21],[21,21,20,20],[6,6,11,11],[11,11,6,6],[11,11,11,11]],"starts":[[18,18],[16,19],[19,16],[19,19],[13,9],[9,13],[15,11],[11,15]],"pillars":[[9,15],[15,9],[14,14],[12,17],[17,12]],"flags":[["flagFoe",12,7],["flagFoe",7,12]],"crates":[[17,16],[16,17]]},"barrier":{"file":"stage81","accent":"#8fa9c4","side":"#2c3a4e","swatch":1,"floorArt":"lab","floorTint":0.55,"floor":[[13,20,14,21,0],[17,20,3,13,0],[3,12,16,19,0],[8,14,7,11,0],[13,14,12,13,0],[3,5,16,19,1],[8,9,7,11,1],[17,20,3,4,1]],"voids":[[20,20,21,21],[13,13,21,21],[3,3,16,16],[3,3,19,19],[8,8,11,11],[8,8,7,7]],"ice":[[7,11,16,19]],"starts":[[17,19],[15,18],[18,17],[16,20],[18,7],[5,17],[10,9],[19,12],[10,18],[13,9]],"gates":[[[13,12],[14,12]]],"covers":[[18,10],[19,8]],"turrets":[{"at":[18,3],"lanes":[18,19]}],"flags":[["flagFoe",20,5],["flagFoe",12,7]],"crates":[[14,16],[11,10],[15,15]]},"heart":{"file":"stage82","accent":"#b99cc8","side":"#3d2c4c","swatch":3,"floorArt":"dream","floor":[[8,18,8,18,0],[3,7,10,16,1],[10,16,3,7,1],[19,23,10,16,1],[10,16,19,23,1]],"voids":[[8,8,8,8],[18,18,8,8],[8,8,18,18],[3,3,10,10],[3,3,16,16],[10,10,3,3],[16,16,3,3],[23,23,10,10],[23,23,16,16],[10,10,23,23],[16,16,23,23]],"zones":[[3,9,10,16],[10,16,3,9],[17,23,10,16],[10,16,17,23]],"starts":[[17,17],[15,18],[18,15],[16,16],[7,12],[12,7],[9,15],[15,9]],"flags":[],"crates":[[9,17],[17,9]]},"summit":{"file":"stage83","accent":"#c49a92","side":"#4a2e30","swatch":2,"floorArt":"obsidian","floorTint":0.2,"floor":[[5,22,5,22,0],[5,7,5,7,1],[20,22,5,7,1],[5,7,20,22,1],[20,22,20,22,1]],"voids":[[12,15,5,6],[5,6,12,15],[12,15,21,22],[21,22,12,15]],"starts":[[18,18],[16,19],[19,16],[17,17],[13,10],[10,13],[8,15],[15,8]],"flags":[],"crates":[[14,18],[18,14]]}};const FIXTURE_CELLS={"tower": [0, 0, 104, 303, 52.0, 278.9], "vatOpen": [108, 0, 131, 222, 55, 196.5], "vatFull": [243, 0, 110, 221, 55.0, 195.5], "doorShut": [357, 0, 148, 216, 74.0, 182.5], "doorOpen": [509, 0, 148, 216, 74.0, 182.5], "serverOn": [661, 0, 112, 198, 56.0, 172.1], "serverOff": [777, 0, 112, 197, 56.0, 171.1], "column": [893, 0, 92, 195, 46.0, 173.5], "columnCracked": [0, 307, 92, 194, 46.0, 172.5], "gateShut": [96, 307, 208, 191, 104.0, 142.3], "gateOpen": [308, 307, 208, 191, 104.0, 142.3], "flagNone": [520, 307, 76, 180, 24.0, 173], "wagon": [600, 307, 282, 164, 141.0, 114.8], "mirrorSide": [886, 307, 63, 159, 31.5, 143.1], "mirrorFront": [0, 505, 82, 158, 41.0, 141.4], "cageShut": [86, 505, 138, 155, 69.0, 122.4], "cageOpen": [228, 505, 151, 155, 69, 122.4], "pillar": [383, 505, 92, 154, 46.0, 133.4], "lift": [479, 505, 286, 146, 143.0, 77.0], "cover": [769, 505, 128, 144, 64.0, 115.4], "consoleOff": [901, 505, 104, 134, 52.0, 110.7], "consoleOn": [0, 667, 104, 134, 52.0, 110.7], "leverOff": [108, 667, 104, 127, 52.0, 102.0], "generatorOff": [216, 667, 140, 126, 70.0, 93.9], "generatorOn": [360, 667, 140, 126, 70.0, 93.9], "turretOff": [504, 667, 122, 124, 65.0, 94], "turretOn": [630, 667, 128, 120, 76.0, 95], "folk10": [762, 667, 64, 120, 32.0, 116], "folk11": [830, 667, 64, 120, 32.0, 116], "flagGoal": [898, 667, 76, 119, 14.5, 112], "folk20": [0, 805, 65, 119, 32.5, 115], "folk21": [69, 805, 64, 119, 32.0, 115], "flagFoe": [137, 805, 76, 118, 14.5, 111], "crate": [217, 805, 112, 116, 56.0, 90.1], "crate6": [333, 805, 114, 116, 57.0, 89.6], "flagCouncil": [451, 805, 76, 114, 15.5, 107], "folk00": [531, 805, 55, 114, 27.5, 110], "crate5": [590, 805, 112, 113, 56.0, 87.5], "crate8": [706, 805, 114, 111, 57.0, 86.0], "folk01": [824, 805, 60, 111, 30.0, 107], "crate3": [888, 805, 114, 110, 57.0, 83.6], "crate7": [0, 928, 116, 110, 58.0, 84.1], "flagAlly": [120, 928, 76, 104, 13.0, 97], "folk30": [200, 928, 52, 103, 26.0, 99], "folk31": [256, 928, 52, 103, 26.0, 99], "leverOn": [312, 928, 104, 98, 52.0, 73.0], "barrierBroken": [420, 928, 136, 98, 68.0, 73.9], "barrier": [560, 928, 132, 96, 66.0, 71.9], "crate4": [696, 928, 118, 94, 59.0, 67.2], "rubble1": [818, 928, 122, 90, 61.0, 65.0], "rubble0": [0, 1042, 122, 89, 61.0, 64.0], "chest": [126, 1042, 78, 84, 39.0, 65.6], "patient": [208, 1042, 128, 78, 64.0, 46.8]};const FIXTURE_ART="./assets/43d83d751691360426e5f497.webp";const PATIENT_ART="./assets/1de80804ba1c7439a44cc7cb.webp";// 전장 장치: 부서지는 상자, 레버와 수문, 선로 위 화물차, 들고 나르는 기록함, 호위할 주민, 깃발.
 // 장치의 위치는 stage.layout.fixtures(칸 배치 JSON)와 stage.rule에 있고, 전투마다 새로 세운다.
 const wagonRules={warn:2.6,glide:1.15,damage:120};
 const folkRules={step:.66,fear:2};
 const fixtureSheet=new Image();fixtureSheet.src=FIXTURE_ART;
 // 환자는 다른 캐릭터와 머리 크기를 맞춘다. 침상 네 다리의 가운데가 칸 중심에 온다.
-const patientSheet=new Image();patientSheet.src="./assets/patients.webp";
+const patientSheet=new Image();patientSheet.src=PATIENT_ART;
 function paintPatient(c,item,x,y,k){
   const s=.46*k*(item.scale??1),n=Number(item.name.at(-1))||0;
   if(!patientSheet.naturalWidth||x+200*k<0||x-200*k>1600||y+90*k<0||y-140*k>900)return;
@@ -6422,6 +6445,7 @@ function advanceSwitches(f,r){
 const switchLit=(f,s)=>f.solved||!!s.done||(s.act==="open")===f.doors[s.door].open;
 // 자동 전투: 문이 여럿이면 가장 가까운 스위치 하나만, 문이 하나면 남은 스위치를 모두 맡는다.
 function autoSwitches(r){
+  if(r.switches?.some(s=>s.door!=null&&!game.fixtures?.doors?.[s.door]))return null; // 전장을 바꾸는 중
   if(r.cross){const left=r.switches.filter(s=>!s.done&&!game.fixtures.doors[s.door].open);return left.length?left:null}
   if(r.switches?.[0].keep)return r.switches.filter(s=>game.fixtures.doors[s.door].open);
   if(r.switches&&game.fixtures.doors.length===1)return game.fixtures.doors[0].open?null:r.switches.filter(s=>!s.done);
@@ -6568,7 +6592,7 @@ function drawHazardGround(f){
     const wait=s.act==="shut"&&!s.keep?Math.ceil((d.open?d.rest:d.until)-game.clock):0;
     const text=wait>0?(d.open?"충전 ":"잠김 ")+wait+"초":busy?"대기":s.label;
     const color=wait>0||busy?"#b9c6d6":"#ffe4a0";
-    tile(s,wait>0||busy?"#5d6f8438":"#e7ae4549",color,2.7);tag(text,b.x,b.y+13,color);
+    tile(s,wait>0||busy?"#5d6f8438":"#e7ae4549",color,2.7);lateTag(text,b.x,b.y+13,color);
     if(s.since!=null){
       ctx.fillStyle="#0a1929";ctx.fillRect(b.x-29,b.y-3,58,6);
       ctx.fillStyle=color;ctx.fillRect(b.x-28,b.y-2,56*clamp((game.clock-s.since)/s.hold),4);
@@ -6664,14 +6688,15 @@ function advanceLive(f,r){
   }
   tone(880,120,.18,"square",.04);
 }
+const runnerStay=r=>r.stay+(difficulty==="story"?22:0);   // 이야기 난이도는 퇴로를 막을 시간을 더 준다
 const liveWarn=f=>f.live&&f.live.next-game.clock<f.stage.rule.live.warn?f.live.groups[f.live.at]:null;
 // ── 달아나는 사람 ──
 const openDoors=f=>f.doors.filter(d=>d.open);
 function advanceRunner(f,r){
   const u=game.units[4],door=u.hp&&u.task?.type!=="move"&&openDoors(f).find(d=>d.cells.some(p=>same(p,u)));
   if(!door||game.clock<r.wait){f.leaving=null;return}
-  if(f.leaving==null){f.leaving=game.clock;notify(r.warn,2.4)}
-  if(game.clock-f.leaving>=r.stay){notify(r.lost,3);game.result="패배"}
+  if(f.leaving==null){f.leaving=game.clock;notify(r.warn.replace(r.stay+"초",runnerStay(r)+"초"),2.4)}
+  if(game.clock-f.leaving>=runnerStay(r)){notify(r.lost,3);game.result="패배"}
 }
 // 달아나는 적의 명령. 명령을 내렸으면 null, 아니면 남은 적 목록.
 function runAway(battle,foes){
@@ -7433,6 +7458,7 @@ function summitHud(f){
   const r=f.stage.rule;
   if(r.sync){
     const left=guardsLeft(r).length;
+    if(game.units.filter(u=>!u.team&&u.hp).length===r.nodes.length)return (left?"남은 수문장 "+left+"명 · ":"")+"한 명이라도 더 쓰러지면 져요";
     return left?"남은 수문장 "+left+"명 · 쓰러뜨리면 노드가 켜져요":"세 명이 세 노드에 동시에 서세요";
   }
   return "";
@@ -7441,7 +7467,7 @@ function summitIntel(f,p){
   if(f.zones.some(z=>z.cells.some(q=>same(p,q)))&&game.siege?.boss?.hp&&cooled(p))
     return "<b>냉각 구역</b><br>코어가 전면 방출을 쏠 때 여기만 안전해요. 한 번 쏘면 다음 구역으로 넘어가요.";
   const n=(f.stage.rule.nodes??[]).find(n=>n.guard!=null&&same(p,n));
-  return n?"<b>"+n.label+"</b><br>"+(game.units[n.guard].hp?game.units[n.guard].name+"을 쓰러뜨려야 켜져요.":"켜졌어요. 세 노드에 동시에 서야 해요."):"";
+  return n?"<b>"+n.label+"</b><br>"+(game.units[n.guard].hp?game.units[n.guard].name+"을(를) 쓰러뜨려야 켜져요.":f.stage.rule.sync?"켜졌어요. 세 노드에 동시에 서야 해요.":"잠금이 풀렸어요. 앞에 서면 켜져요."):"";
 }
 // 1막 장치: 내려오는 발판, 상자 바리케이드, 증원을 부르는 깃발, 수문 방류. 2막: 물러나는 수송대장.
 const valveBlast=420;
@@ -7547,17 +7573,17 @@ const relayStage={
   spellLesson:{id:2,hint:"모여 있는 적을 2 × 2칸 범위로 공격해요."},
   guest:{id:4,route:[[20,13],[20,13]]},
   foes:[
-    {name:"감청관 베른",max:2280,low:208,high:295,big:true},
+    {name:"감청관 베른",max:1750,low:208,high:295,big:true},
     {name:"감청반 집행관",max:1000,low:180,high:260},
     {name:"감청반 집행관",max:920,low:168,high:248},
     {name:"감청반 집행관",max:920,low:168,high:248},
     {name:"감청반 집행관",max:880,low:162,high:238}
   ],
-  rule:{type:"objectives",hold:3,time:180,jam:true,nodes:[
-    {x:13,y:11,label:"언덕 중계기",prop:[12,11]},{x:18,y:8,label:"동쪽 중계기",prop:[17,8]},
+  rule:{type:"objectives",hold:4,time:180,jam:true,nodes:[
+    {x:13,y:11,label:"언덕 중계기",prop:[12,11],guard:4},{x:18,y:8,label:"동쪽 중계기",prop:[17,8]},
     {x:8,y:18,label:"서쪽 중계기",prop:[7,18]}]},
-  win:"중계기 3대 켜기",lose:"아군 전멸 또는 제한 시간 초과",
-  limit:"중계기 앞에 3초 서 있으면 켜져요. 켤 때마다 전파가 튀어 4칸 안에 있는 적의 행동이 끊겨요.",
+  win:"베른을 쓰러뜨리고 중계기 3대 켜기",lose:"아군 전멸 또는 제한 시간 초과",
+  limit:"언덕 중계기는 베른이 잠가 뒀어요. 베른을 쓰러뜨려야 켤 수 있어요. 중계기 앞에 4초 서 있으면 켜지고, 켤 때마다 전파가 튀어 4칸 안에 있는 적의 행동이 끊겨요.",
   plan:"중계기는 언덕 위와 동쪽, 서쪽에 있어요. 언덕 위에서 아래를 공격하면 피해가 커져요.",
   winLines:["소라, 지금이야. 기록을 받아.","중계기가 살아 있어. 기록을 받을 수 있어!","불빛이 다시 돌아왔어요!","중계기 세 대, 전부 켜졌습니다."],
   before:[
@@ -7567,7 +7593,7 @@ const relayStage={
     [3,"집행관 다섯. 둘은 탑이 선 언덕 위에 있습니다."],
     [-1,"열람 권한을 회수한다. 비인가 사본은 전부 폐기한다.","감청관 베른"],
     [2,"제 손바닥 자국도 그 기록에 있으면 어떡하죠?"],
-    [-1,"중계기는 세 대예요. 언덕 위, 동쪽, 서쪽. 셋 다 켜야 기록이 넘어가요.","9구역 무전 · 소라"],
+    [-1,"중계기는 세 대예요. 언덕 위, 동쪽, 서쪽. 셋 다 켜야 기록이 넘어가요.\n언덕 위 중계기는 베른이 잠가 놨어요. 그 사람부터 떼어 내야 해요.","9구역 무전 · 소라"],
     [0,"그럼 같이 확인하자. 세 대를 전부 켜고 기록을 받는다."]
   ],
   after:[
@@ -8000,13 +8026,13 @@ const kaiCapture={
     {name:"수용소 호위 집행관",max:1180,low:142,high:202}
   ],
   rule:{type:"boss",live:{first:6,every:4.5,warn:2,damage:85},
-    runner:{wait:75,stay:8,warn:"카이가 퇴로에 닿았습니다. 8초 안에 막으세요.",lost:"카이가 골목을 빠져나갔어요"},
+    runner:{wait:90,stay:8,warn:"카이가 퇴로에 닿았습니다. 8초 안에 막으세요.",lost:"카이가 골목을 빠져나갔어요"},
     switches:[
       {x:13,y:8,prop:[12,7],label:"위쪽 퇴로",door:0,act:"shut",keep:true,hold:1,said:"위쪽 퇴로를 막았습니다."},
       {x:8,y:13,prop:[7,12],label:"왼쪽 퇴로",door:1,act:"shut",keep:true,hold:1,said:"왼쪽 퇴로를 막았습니다."},
       {x:19,y:8,prop:[18,7],label:"오른쪽 퇴로",door:2,act:"shut",keep:true,hold:1,said:"오른쪽 퇴로를 막았습니다."}]},
   win:"카이 생포",lose:"아군 전멸 또는 카이 도주",
-  limit:"75초가 지나면 카이가 열린 퇴로로 달아나요. 표시된 칸에 1초 서 있으면 그 문이 영영 닫혀요.",
+  limit:"90초가 지나면 카이가 열린 퇴로로 달아나요. 표시된 칸에 1초 서 있으면 그 문이 영영 닫혀요.",
   plan:"세 퇴로를 나누어 막거나, 카이를 먼저 몰아붙이세요. 물길은 번쩍인 뒤 감전되니 적이 서 있을 때를 노릴 수도 있어요.",
   winLines:["카이를 확보했어. 가까이 있던 집행관들은 물러났어.","숨 쉬어. 미카, 이쪽이에요.","제 낙인 소리랑 아직 맞물려요.","포로 확보.","통로가 열렸어요.","살아 있어요. 저한테 맡겨요."],
   before:[
@@ -8287,7 +8313,7 @@ const echoChamber={
   before:[
     [2,"방금 있던 다리가 없어졌어요. 저만 그렇게 보이는 거 아니죠?"],
     [5,"다들 같은 걸 보고 있어요. 다리 두 쌍이 번갈아 나타나요. 천천히 세어 보면 때를 맞출 수 있어요."],
-    [1,"저쪽 섬에 내 방이 있어. 끌려가던 날 그대로야. 문까지 열려 있어."],
+    [1,"저쪽 섬에 내 방이 있어. 검문소로 불려 간 날 그대로야. 문까지 열려 있어."],
     [KAI_ID,"반대쪽은 내 거야. 내 기억인지, 원본의 기억인지는 아직 몰라."],
     [3,"진짜인지를 가르는 건 어렵습니다. 하지만 그 뒤에 무엇을 했는지는 저희가 압니다."],
     [0,"목소리가 겹치면 서로 이름을 불러. 두 기억을 모두 되찾고, 한 명도 빠짐없이 나간다."]
@@ -8317,7 +8343,7 @@ const serverRoom={
   foes:[towerTroop("재출력 복제병","plate",1000,{hunt:true,low:420,high:588}),towerTroop("전송 차단병","recovery",1000,{hunt:true,low:205,high:287}),
     towerTroop("재출력 복제병","rampart",1000,{hunt:true,low:420,high:588}),towerTroop("전송 차단병","tracker",1000,{hunt:true,low:205,high:287}),
     towerTroop("정비 감시기","mender",900,{mends:true})],
-  rule:{type:"survive",time:80,respawn:9,hold:true,wardHit:60,wardKeep:2,
+  rule:{type:"survive",time:80,respawn:9,hold:true,wardHit:40,wardKeep:2,
     wards:[["북쪽 서버",7,6],["동쪽 서버",20,6],["서쪽 서버",7,21],["남쪽 서버",20,21]].map(([label,x,y])=>
       ({x,y,max:840,label,art:"server",lost:"남은 서버로는 전송을 끝낼 수 없어요"}))},
   win:"서버를 2대 이상 남기고 80초 방어",lose:"아군 전멸 · 서버 3대 파괴",
@@ -8421,8 +8447,8 @@ const witnessDuel={
     [-1,"증인은 둘로 나누어 입장한다. 서로의 증언을 들을 수 없다.","이브 코어 · 심문 방송"],
     [1,"갈라놓고 말이 다르면 잡겠다는 거잖아. 유치하게."],
     [3,"전력이 끊긴 날, 저는 초소를 비웠습니다. 그 사이에 일곱 분이 돌아가셨습니다. 아델이 말한 그날입니다."],
-    [3,"누가 물으면 명령이었다고만 했습니다. 제가 왜 자리를 떴는지는 아무에게도 말하지 않았습니다."],
-    [2,"왜 떴는데요?"],
+    [3,"누가 물으면 명령이었다고만 했습니다. 왜 자리를 떴는지는 기록 앞에서 한 번도 말하지 못했습니다."],
+    [2,"그럼 여기서 말해요. 왜 떴는지, 이번엔 저 기계도 듣게요."],
     [3,"아래층에서 아이가 울고 있었습니다."],
     [0,"그 말도 기록에 넣자. 이쪽 레버가 저쪽 문을 열어. 안 보여도 서로를 믿고 당겨."]
   ],
@@ -8730,7 +8756,7 @@ const STAGES=[
   foes:[{name:"집행관",max:800,low:150,high:210,hunt:true},{name:"집행관",max:800,low:150,high:210,hunt:true,raider:true},{name:"집행관",max:800,low:150,high:210,hunt:true},{name:"집행관",max:800,low:150,high:210,hunt:true,raider:true}],
   fixtures:{crates:[[12,15],[13,15],[17,15],[18,15],[12,16],[12,20],[12,21],[13,21],[14,21],[15,21],[16,21],[17,21],[18,21],[18,20]],
     gates:[[[14,15],[15,15],[16,15]],[[12,17],[12,18],[12,19]],[[18,17],[18,18],[18,19]]]},
-  rule:{type:"survive",time:60,keep:1,respawn:7,camp:true,wardHit:100,
+  rule:{type:"survive",time:60,keep:1,respawn:7,camp:true,wardHit:85,
     wards:[{x:16,y:19,max:700,label:"통신기",art:"radio",lost:"통신기가 부서졌어요"}],doorKind:"crate",switches:[
     {x:15,y:16,label:"위쪽 바리케이드",door:0},{x:13,y:17,label:"왼쪽 바리케이드",door:1},{x:17,y:18,label:"오른쪽 바리케이드",door:2}
   ].map(s=>({...s,act:"shut",hold:.8,time:12,rest:9,said:s.label+"를 세웠습니다. 12초 동안 버팁니다."}))},win:"통신기를 지키며 60초 버티기",lose:"통신기 파괴 · 리나가 쓰러짐 · 아군 전멸",
@@ -8746,8 +8772,8 @@ const STAGES=[
    [1,"……하린, 고마워. 대신 내 머리는 태우지 마."]],
   after:[
    [1,"연결됐다! 여기는 7구역 경비대 리나. 명단에 이름이 오른 사람들, 들리면 대답해 줘."],
-   [-1,"……들린다. 9구역이다. 우리 쪽도 어제 열한 명이 사라졌어.","9구역 무전"],
-   [-1,"7구역 외벽 수문은 내일 새벽 다섯 시에 딱 한 번 열린다. 그때 빠져나와.","9구역 무전"],
+   [-1,"……들려요. 여기는 9구역이에요. 우리 쪽도 어제 열한 명이 사라졌어요.","9구역 무전"],
+   [-1,"7구역 외벽 수문은 내일 새벽 다섯 시에 딱 한 번 열려요. 그때 빠져나오세요.","9구역 무전"],
    [-1,"경고. 경비대장 세라의 코드를 반역으로 갱신합니다. 통신을 즉시 종료하십시오.","이브 코어 / 7구역 방송"],
    [0,"수문까지 가려면 외곽 초소를 지나야 해. 밤새 걸어야겠네."],
    [1,"결국 야간 근무 맞네."]]},
@@ -8913,7 +8939,7 @@ function captureNodes(nodes,hold){
   game.secured??=new Set();game.securing??=new Map();
   if(stageNow().rule.pair&&!pairReady(nodes))return;
   for(const node of nodes){
-    if(game.secured.has(node))continue;
+    if(game.secured.has(node)||node.guard!=null&&game.units[node.guard].hp)continue;
     const occupant=allies().find(u=>u.hp&&u.task?.type!=="move"&&same(u,node));
     if(!occupant){game.securing.delete(node);continue}
     const since=game.securing.get(node)??game.clock;
@@ -9496,7 +9522,7 @@ function updateWeatherHud(){
   const text=game.result?"":[weather?weatherNames[weather]+" · "+condition+" 이동력 2 소모":"",fireLabel,fixtureHud()].filter(Boolean).join("　·　");
   if(weatherHud.textContent!==text)weatherHud.textContent=text;
 }
-const RAID_ART={"marshal":"./assets/boss-marshal.webp","marshal-wind":"./assets/boss-marshal-wind.webp","core":"./assets/658aed4f559c181f30f93cea.webp","executor":"./assets/boss-executor.webp","executor-wind":"./assets/boss-executor-wind.webp","plow":"./assets/aeb10ee61e795466a819a313.webp","plow-wind":"./assets/cfe34fe1654b8bfc1d99a9de.webp","walker":"./assets/cbbb5ebbe30946ca3d793eec.webp","walker-wind":"./assets/25c607208e4f8ed68f580658.webp","guardian":"./assets/07aa17b965c2d45e7f3f78e1.webp","guardian-wind":"./assets/eeb1d25e53f451a82344900c.webp"};const raidImages=new Map();
+const RAID_ART={"marshal":"./assets/b5c2aa14159394e4150936f9.webp","marshal-wind":"./assets/c74b06a99524c75bf103f7db.webp","core":"./assets/658aed4f559c181f30f93cea.webp","executor":"./assets/7ff8fe0eeda194a33b0e7053.webp","executor-wind":"./assets/241fb957bf80049fdd8bd57e.webp","plow":"./assets/aeb10ee61e795466a819a313.webp","plow-wind":"./assets/cfe34fe1654b8bfc1d99a9de.webp","walker":"./assets/cbbb5ebbe30946ca3d793eec.webp","walker-wind":"./assets/25c607208e4f8ed68f580658.webp","guardian":"./assets/07aa17b965c2d45e7f3f78e1.webp","guardian-wind":"./assets/eeb1d25e53f451a82344900c.webp"};const raidImages=new Map();
 function raidImage(name){
   if(!name||!RAID_ART[name])return null;
   if(!raidImages.has(name)){
@@ -9973,9 +9999,7 @@ function showSiegeScene(lines,actor,caption,onDone=null){
   }
   requestAnimationFrame(travel);
 }
-/* 막간 시작 */
-const HUB_ART={"dawn": "./assets/hub-dawn.webp", "station": "./assets/hub-station.webp", "oasis": "./assets/hub-oasis.webp", "hideout": "./assets/hub-hideout.webp", "refuge": "./assets/hub-refuge.webp", "tower": "./assets/hub-tower.webp", "garden": "./assets/hub-garden.webp"};
-const HUB_MAPS={"dawn":{"floor":[[[428,709],[569,630],[637,554],[724,475],[823,470],[963,504],[1118,461],[1273,391],[1318,307],[1256,233],[1372,231],[1437,307],[1420,399],[1287,475],[1147,540],[1093,610],[1104,700],[1147,737],[992,774],[766,813],[541,785]]],"holes":[[[648,667],[710,639],[772,667],[761,706],[659,706]]],"at":{"start":[583,757],"exit":[1318,329],"well":[823,667],"stall":[648,610],"right":[1070,751],"center":[963,644],"board":[1104,655,1228,596],"m1":[808,532],"m2":[1020,543]},"scale":[1.15,1.9],"front":[]},"station":{"floor":[[[546,470],[535,639],[592,737],[637,866],[1062,872],[1138,723],[1104,596],[1104,442],[1138,360],[1273,287],[1380,219],[1273,208],[1104,253],[992,315],[752,298],[569,338],[490,394]]],"holes":[],"at":{"start":[794,838],"exit":[1287,242],"train":[569,394],"soup":[592,596],"tent":[1087,681],"center":[837,639],"m1":[752,442],"m2":[969,433],"m3":[941,760]},"scale":[1.3,2.05],"front":[]},"oasis":{"floor":[[[428,495],[541,405],[654,321],[992,287],[1104,225],[1054,113],[1175,98],[1279,214],[1279,332],[1372,411],[1366,557],[1307,624],[1380,703],[1273,748],[1147,698],[907,698],[794,782],[761,664],[513,636],[428,571]]],"holes":[],"at":{"start":[1245,706],"exit":[1127,149],"stall":[789,326],"flag":[1307,563],"pond":[496,450],"truck":[817,706,710,698],"m1":[654,529],"m2":[986,487],"m3":[1166,467]},"scale":[1.2,1.9],"front":[]},"hideout":{"floor":[[[428,802],[654,650],[949,444],[1031,346],[1054,233],[1147,256],[1268,374],[1268,487],[1228,627],[1251,734],[1245,869],[513,875]]],"holes":[],"at":{"start":[710,852],"exit":[1110,304],"bench":[1183,698],"right":[1161,501],"shop":[575,754],"m1":[766,661],"m2":[1006,712],"m3":[879,819],"m4":[963,529]},"scale":[1.35,2.1],"front":[]},"refuge":{"floor":[[[394,574],[513,481],[766,439],[868,408],[997,335],[980,250],[885,172],[997,166],[1070,264],[1054,363],[1025,461],[1037,526],[1104,610],[1290,644],[1318,717],[1194,762],[1138,706],[1003,684],[969,627],[828,610],[687,672],[648,745],[496,650],[423,610]]],"holes":[],"at":{"start":[485,574],"exit":[1003,239],"table":[845,588],"rack":[1003,537],"map":[1082,633],"garden":[558,650],"board":[1273,684,1375,616],"m1":[724,504],"m2":[1172,717],"m3":[654,610]},"scale":[1.15,1.9],"front":[]},"tower":{"floor":[[[406,577],[518,481],[631,428],[907,425],[997,352],[1118,267],[1223,228],[1316,281],[1217,380],[1138,464],[1110,549],[1118,650],[1273,661],[1386,686],[1380,715],[1245,698],[1166,709],[1104,734],[992,779],[879,779],[823,824],[654,835],[513,844],[372,762],[231,706],[276,627]]],"holes":[],"at":{"start":[372,717],"exit":[1245,267],"camp":[470,582],"terminal":[1172,684,1273,731],"statue":[1352,689,1493,577],"right":[1054,520],"m1":[682,520],"m2":[879,619],"m3":[879,478]},"scale":[1.3,2.0],"front":[]},"garden":{"floor":[[[546,512],[654,444],[879,385],[1025,371],[1065,349],[1273,225],[1400,186],[1521,214],[1372,326],[1245,422],[1223,501],[1183,568],[1172,661],[992,686],[823,672],[710,709],[654,793],[608,793],[575,726],[428,681],[383,661],[456,596]]],"holes":[],"at":{"start":[625,760],"exit":[1352,262],"piano":[1161,633],"flowers":[687,478],"m1":[992,464],"m2":[1082,568],"m3":[485,647],"fountain":[541,546],"window":[811,422,823,267]},"scale":[1.3,2.0],"front":[]}};
+const HUB_ART={"dawn":"./assets/2ff3da69f29b9032ddc8a7f4.webp","station":"./assets/4573ea4141b59eb3d7ab6f6d.webp","oasis":"./assets/c15d351c0a5b58755cedb587.webp","hideout":"./assets/4f0069d9ad208bcfb2fbdcd9.webp","refuge":"./assets/fe32d1ae5f73d35d459b9fe9.webp","tower":"./assets/f08b48af0137042ede6dfc9a.webp","garden":"./assets/f8951de209b2832bc122edb6.webp"};const HUB_FOLK={"elder1":"./assets/7b90cddbf3bf164387f1449a.webp","elder2":"./assets/3a932078477a44abb0918fa4.webp","elder3":"./assets/9f1076a2746905cdada98c4a.webp","elder5":"./assets/676f2e59a0a1840fcf0ab04f.webp","elena":"./assets/d27836b902415be78bbaa5f2.webp","envoy4":"./assets/3a9fae8eb89c6d586a06dba0.webp","ex6":"./assets/6acdcae3c3e737f29964d119.webp","kid1":"./assets/08e4a9223318d0a5969eb48e.webp","kid2":"./assets/3b0dc23e2f50b257d46bf37e.webp","kid5":"./assets/ad0623a1e17ae509278e25aa.webp","lamp1":"./assets/6e14c0c34c6967d15bd6561e.webp","lamp2":"./assets/f2cc260c67502e4fa147eff1.webp","man1":"./assets/ee75c8d3f092c2bea7d3a23a.webp","man2":"./assets/b93cd9a02f8ee53d0d4a12b9.webp","man3":"./assets/66f305975e6175fecfb16a43.webp","man4":"./assets/2fbcaa91f2965561e968dea9.webp","hero0":"./assets/83632654d63b449463c0c027.webp","hero1":"./assets/dc0321d3d3a96b83421bf4f4.webp","hero2":"./assets/d84f9145ad53e79e796a1af3.webp","hero3":"./assets/c897cdcbf1d63b9b5859b3d7.webp","hero4":"./assets/6b24bfdec94a187d064af33a.webp","hero5":"./assets/3c5aef03b3a0da28c06212b5.webp","hero6":"./assets/7d4d7f49460b6609b72566fe.webp"};const HUB_MAPS={"dawn":{"floor":[[[428,709],[569,630],[637,554],[724,475],[823,470],[963,504],[1118,461],[1273,391],[1318,307],[1256,233],[1372,231],[1437,307],[1420,399],[1287,475],[1147,540],[1093,610],[1104,700],[1147,737],[992,774],[766,813],[541,785]]],"holes":[[[648,667],[710,639],[772,667],[761,706],[659,706]]],"at":{"start":[583,757],"exit":[1318,329],"well":[823,667],"stall":[648,610],"right":[1070,751],"center":[963,644],"board":[1104,655,1228,596],"m1":[808,532],"m2":[1020,543]},"scale":[1.15,1.9],"props":[[692,[[657,592],[674,556],[750,570],[771,598],[757,606],[757,640],[768,632],[766,640],[757,650],[756,686],[735,692],[690,688],[674,672],[673,640],[678,612]]],[668,[[1143,560],[1155,553],[1270,590],[1271,602],[1263,608],[1263,692],[1250,692],[1249,682],[1160,652],[1152,650],[1151,570]]],[664,[[1090,600],[1118,590],[1150,600],[1150,665],[1118,668],[1106,640],[1092,625]]],[762,[[1235,694],[1298,674],[1298,640],[1325,626],[1355,640],[1392,658],[1392,682],[1410,690],[1442,690],[1442,735],[1428,768],[1395,768],[1340,765],[1275,738],[1236,724]]],[868,[[432,722],[500,712],[503,765],[487,767],[484,735],[458,744],[458,868],[443,868],[443,735],[432,735]]],[1000,[[440,900],[470,872],[500,812],[615,770],[700,782],[755,815],[775,900]]],[1000,[[775,812],[850,808],[952,766],[966,768],[1160,842],[1162,860],[1150,900],[770,900]]]],"tone":[246,228,226]},"station":{"floor":[[[546,470],[535,639],[592,737],[637,866],[1062,872],[1138,723],[1104,596],[1104,442],[1138,360],[1273,287],[1380,219],[1273,208],[1104,253],[992,315],[752,298],[569,338],[490,394]]],"holes":[],"at":{"start":[794,838],"exit":[1287,242],"train":[569,394],"soup":[592,596],"tent":[1087,681],"center":[837,639],"m1":[752,442],"m2":[969,433],"m3":[941,760]},"scale":[1.3,2.05],"props":[[850,[[441,755],[449,748],[530,748],[541,758],[530,800],[536,832],[525,832],[520,812],[495,816],[495,858],[488,858],[486,816],[456,808],[450,832],[441,830],[450,795]]],[622,[[1125,575],[1150,535],[1218,562],[1226,585],[1222,612],[1195,622],[1130,592]]],[1000,[[1118,900],[1120,840],[1145,785],[1190,788],[1192,740],[1210,718],[1290,708],[1305,722],[1306,735],[1330,740],[1332,705],[1360,688],[1410,700],[1412,725],[1465,765],[1470,790],[1500,800],[1530,900]]]],"tone":[212,226,250]},"oasis":{"floor":[[[428,495],[541,405],[654,321],[992,287],[1104,225],[1054,113],[1175,98],[1279,214],[1279,332],[1372,411],[1366,557],[1307,624],[1380,703],[1273,748],[1147,698],[907,698],[794,782],[761,664],[513,636],[428,571]]],"holes":[],"at":{"start":[1245,706],"exit":[1127,149],"stall":[789,326],"flag":[1307,563],"pond":[496,450],"truck":[817,706,710,698],"m1":[654,529],"m2":[986,487],"m3":[1166,467]},"scale":[1.2,1.9],"props":[[862,[[900,716],[985,702],[1050,692],[1120,740],[1121,760],[1130,765],[1130,855],[1055,858],[955,874],[945,840],[912,816],[903,832],[835,832],[838,802],[862,796],[866,772],[888,774],[890,790],[905,792]]],[858,[[1112,860],[1140,815],[1165,788],[1195,790],[1290,750],[1292,820],[1262,838],[1215,850],[1180,870],[1125,870]]],[1000,[[720,900],[762,826],[925,822],[975,900]]],[612,[[1322,612],[1352,560],[1384,548],[1384,330],[1392,330],[1394,548],[1440,535],[1484,552],[1480,566],[1430,572],[1396,600],[1350,618]]],[790,[[392,800],[412,760],[478,740],[478,700],[505,680],[522,682],[525,655],[560,655],[650,645],[656,672],[742,684],[745,700],[790,714],[735,735],[735,758],[690,770],[640,790],[575,822],[530,830],[526,858],[490,862],[470,846],[395,822]]]],"tone":[255,246,222]},"hideout":{"floor":[[[428,802],[654,650],[949,444],[1031,346],[1054,233],[1147,256],[1268,374],[1268,487],[1228,627],[1251,734],[1245,869],[513,875]]],"holes":[],"at":{"start":[710,852],"exit":[1110,304],"bench":[1183,698],"right":[1161,501],"shop":[575,754],"m1":[766,661],"m2":[1006,712],"m3":[879,819],"m4":[963,529]},"scale":[1.35,2.1],"props":[[602,[[1160,500],[1185,490],[1212,500],[1215,530],[1245,532],[1246,600],[1220,612],[1198,600],[1196,572],[1165,565]]],[692,[[1146,642],[1180,634],[1186,690],[1150,692]]],[1000,[[1122,900],[1130,875],[1172,872],[1174,832],[1210,820],[1245,828],[1246,815],[1300,800],[1304,780],[1345,768],[1388,784],[1390,800],[1480,800],[1480,745],[1600,740],[1600,900]]]],"tone":[176,168,220]},"refuge":{"floor":[[[394,574],[513,481],[766,439],[868,408],[997,335],[980,250],[885,172],[997,166],[1070,264],[1054,363],[1025,461],[1037,526],[1104,610],[1290,644],[1318,717],[1194,762],[1138,706],[1003,684],[969,627],[828,610],[687,672],[648,745],[496,650],[423,610]]],"holes":[],"at":{"start":[485,574],"exit":[1003,239],"table":[845,588],"rack":[1003,537],"map":[1082,633],"garden":[558,650],"board":[1273,684,1375,616],"m1":[724,504],"m2":[1172,717],"m3":[654,610]},"scale":[1.15,1.9],"props":[[792,[[695,728],[860,650],[882,642],[935,672],[934,684],[958,700],[957,712],[945,742],[935,730],[885,752],[880,735],[868,738],[880,750],[878,764],[812,800],[800,798],[790,776],[778,790],[768,792],[765,755],[752,752],[712,738],[710,752],[702,750]]],[738,[[1052,712],[1068,702],[1122,722],[1124,738],[1108,740],[1056,722]]],[825,[[958,765],[975,742],[1000,734],[1020,750],[1062,752],[1072,738],[1100,752],[1112,775],[1108,805],[1085,822],[1040,830],[990,822],[962,800]]],[628,[[1085,545],[1102,538],[1165,508],[1275,545],[1272,560],[1296,575],[1294,590],[1236,628],[1230,610],[1212,618],[1205,612],[1188,628],[1178,622],[1098,585],[1084,570]]],[512,[[1030,482],[1045,402],[1052,380],[1060,382],[1084,398],[1145,432],[1148,460],[1160,502],[1152,516],[1140,510],[1040,478]]],[692,[[1298,552],[1312,546],[1322,556],[1418,575],[1420,592],[1412,600],[1411,702],[1398,702],[1398,682],[1326,652],[1324,676],[1310,674],[1310,600],[1300,592]]],[760,[[480,670],[492,668],[496,684],[598,728],[600,752],[585,768],[584,745],[494,706],[492,716],[482,714]]],[1000,[[405,900],[480,832],[635,742],[640,745],[718,862],[702,900]]],[1000,[[1170,900],[1190,830],[1203,782],[1225,830],[1240,850],[1262,780],[1276,738],[1300,800],[1322,860],[1340,860],[1365,800],[1381,760],[1405,820],[1430,900]]]],"tone":[255,232,206]},"tower":{"floor":[[[406,577],[518,481],[631,428],[907,425],[997,352],[1118,267],[1223,228],[1316,281],[1217,380],[1138,464],[1110,549],[1118,650],[1273,661],[1386,686],[1380,715],[1245,698],[1166,709],[1104,734],[992,779],[879,779],[823,824],[654,835],[513,844],[372,762],[231,706],[276,627]]],"holes":[],"at":{"start":[372,717],"exit":[1245,267],"camp":[470,582],"terminal":[1172,684,1273,731],"statue":[1352,689,1493,577],"right":[1054,520],"m1":[682,520],"m2":[879,619],"m3":[879,478]},"scale":[1.3,2.0],"props":[[832,[[1102,674],[1122,670],[1143,680],[1140,800],[1152,812],[1152,834],[1104,834],[1102,810],[1110,800]]],[818,[[1205,718],[1300,674],[1316,690],[1318,725],[1342,742],[1342,772],[1250,824],[1232,820],[1204,795]]],[1000,[[886,776],[908,770],[928,780],[930,900],[886,900]]],[1000,[[936,835],[968,832],[970,790],[1005,780],[1040,790],[1050,775],[1088,800],[1096,832],[1090,858],[1100,870],[1100,900],[955,900],[958,860]]],[1000,[[660,900],[684,826],[692,822],[812,850],[836,900]]],[1000,[[496,832],[522,818],[552,826],[580,816],[612,830],[612,866],[560,866],[498,842]]]],"tone":[160,190,222]},"garden":{"floor":[[[546,512],[654,444],[879,385],[1025,371],[1065,349],[1273,225],[1400,186],[1521,214],[1372,326],[1245,422],[1223,501],[1183,568],[1172,661],[992,686],[823,672],[710,709],[654,793],[608,793],[575,726],[428,681],[383,661],[456,596]]],"holes":[],"at":{"start":[625,760],"exit":[1352,262],"piano":[1161,633],"flowers":[687,478],"m1":[992,464],"m2":[1082,568],"m3":[485,647],"fountain":[541,546],"window":[811,422,823,267]},"scale":[1.3,2.0],"props":[[700,[[1194,604],[1212,592],[1215,576],[1260,556],[1300,520],[1395,500],[1418,502],[1385,535],[1430,560],[1430,600],[1400,625],[1372,690],[1362,712],[1345,700],[1338,660],[1330,698],[1322,696],[1212,645],[1208,625],[1196,618]]],[772,[[492,764],[505,740],[510,712],[545,708],[562,728],[575,755],[568,770],[530,768]]],[1000,[[870,900],[882,810],[915,778],[962,762],[962,744],[1000,722],[1130,710],[1160,710],[1172,738],[1165,765],[1162,900],[1122,900],[1115,810],[1060,785],[1010,820],[1000,900],[950,900],[945,820],[905,840],[895,900]]],[890,[[580,848],[690,795],[720,800],[720,818],[714,865],[700,872],[698,850],[625,884],[622,898],[598,896],[596,862],[582,862]]]],"tone":[232,224,244]}};
 // ── 막간: 다음 막으로 넘어가기 전에 들르는 거점의 이름과 도착 장면 ──
 // 대사: [화자, 줄, 이름]  화자 0~6 = 동료, -1 = 방송·무전
 // 장소마다의 상황극과 부탁은 town-story.js에 있다.
@@ -10031,8 +10055,8 @@ const INTERLUDES={
 // ── 마을: 장소를 골라 들어가는 거점(파랜드 택틱스식). 모든 장소에 볼거리나 할 일이 있다. ──
 // 장면 대본: [화자,대사] 또는 {go:{누구:[x,y]},run} {mood:[누구,"!"]} {hop:누구} {face:{누구:방향}} {shake:누구} {wait:ms}
 const TOWNS={
-1:{start:[640,745],camp:{elder:[838,640],man:[470,640],lamp:[1168,700],kid:[985,690]},
-  cast:{elder:{name:"우물가 할머니",folk:0},man:{name:"노점 주인",folk:1},lamp:{name:"등불지기",folk:2},kid:{name:"천막촌 아이",folk:3}},
+1:{start:[640,745],camp:{elder:[838,640],man:[580,648],lamp:[1128,722],kid:[985,690]},
+  cast:{elder:{name:"우물가 할머니",sheet:"elder1"},man:{name:"노점 주인",sheet:"man1"},lamp:{name:"등불지기",sheet:"lamp1"},kid:{name:"천막촌 아이",sheet:"kid1"}},
   leave:[
     [1,"통신기 챙겼어. 언덕에 가까워지면 그 9구역 목소리가 다시 잡힐 거야."],
     [2,"저 빵 부스러기 묻었어요? 안 묻었죠?"],
@@ -10041,19 +10065,19 @@ const TOWNS={
   places:[
     {id:"well",name:"우물가",tip:"할머니에게 9구역 이야기를 듣는다",mark:[738,566],view:[400,371,1.7],main:true,
       note:"언덕 위 불빛이 9구역 중계소다. 매일 밤 누군가 켜 둔다.",
-      cast:{elder:[838,668,1],0:[1010,742,1],1:[1090,700,1],2:[1180,745,1],3:[1255,700,1]},
+      cast:{elder:[838,668,1],0:[1000,752,1],1:[1060,690,1],2:[1120,742,1],3:[1125,680,1]},
       scene:[
         {mood:[2,"!"]},[2,"물이다! 대장님, 바깥에 물이 있어요!"],
-        {go:{2:[905,724]},run:true},{hop:2},
+        {go:{2:[890,735]},run:true},{hop:2},
         ["elder","천천히 마셔. 벽 안에서 나온 사람들은 꼭 목이 말라 있더라고."],
         {mood:[2,"?"]},[2,"근데 할머니, 이거 버튼이 어디 있어요?"],
         ["elder","버튼?"],
         [2,"물 나오는 버튼이요. 안에서는 벽을 누르면 나왔거든요."],
         {mood:["elder","…"]},["elder","……줄을 당겨. 두 손으로."],
         {shake:2},[2,"으으으응……! 물이, 이렇게, 무거운 거였어요?!"],
-        {go:{3:[960,700]}},[3,"제가 하겠습니다."],{shake:3},{mood:[3,"땀"]},[3,"……무겁군요."],
+        {go:{3:[955,690]}},[3,"제가 하겠습니다."],{shake:3},{mood:[3,"땀"]},[3,"……무겁군요."],
         {mood:[1,"♪"]},[1,"경비대 최고의 방패가 두레박에 졌어."],
-        {go:{0:[930,752]}},[0,"고맙습니다, 할머니. 저희는 7구역에서 왔습니다. 저는 경비대 번호로……"],
+        {go:{0:[965,750]}},[0,"고맙습니다, 할머니. 저희는 7구역에서 왔습니다. 저는 경비대 번호로……"],
         ["elder","번호는 됐어. 여기선 그런 거 안 물어. 이름이 뭐야?"],
         {mood:[0,"…"]},[0,"……세라입니다. 이쪽은 리나, 하린, 유진."],
         ["elder","그래, 세라. 좋은 이름이네. 누가 지어 줬어?"],
@@ -10072,7 +10096,7 @@ const TOWNS={
         {mood:[2,"땀"]},[2,"그, 그건 비밀이야!"]]},
     {id:"stall",name:"빵 노점",tip:"다음 전투에 쓸 물건을 고른다",mark:[455,488],view:[240,345,1.7],panel:"shop",title:"빵 노점",
       note:"그저께 밤, 9구역 사람 열한 명이 한꺼번에 끌려갔다. 방송은 '폐기'라고 했다.",
-      cast:{man:[560,640,0],2:[690,690,1],1:[960,700,1],0:[1050,660,1]},
+      cast:{man:[570,645,0],2:[665,742,1],1:[960,700,1],0:[1050,660,1]},
       scene:[
         {mood:[2,"♥"]},[2,"……"],
         ["man","아가씨, 그 빵 벌써 다섯 번째 쳐다보는 거 알아?"],
@@ -10092,7 +10116,7 @@ const TOWNS={
       again:[["man","또 왔네. 빨간 머리 아가씨, 이번엔 몇 번 쳐다볼 거야?"],{mood:[2,"땀"]},[2,"안 볼게요! 눈 감고 있을게요!"]]},
     {id:"board",name:"게시판",tip:"천막촌 사람들의 부탁을 듣는다",mark:[1228,590],view:[655,371,1.7],panel:"favor",title:"천막촌 사람들의 부탁",
       note:"집행관들이 전파 잡는 기계를 들고 언덕으로 올라갔다. 높은 곳을 먼저 차지하면 유리하다.",
-      cast:{kid:[1010,690,0],lamp:[1330,720,1],1:[860,735,0],0:[780,700,0]},
+      cast:{kid:[1010,690,0],lamp:[1245,776,1],1:[860,735,0],0:[780,700,0]},
       scene:[
         {go:{1:[1085,725]}},[1,"사람 찾는 종이야. ……열한 장이 나란히 붙어 있어."],
         [1,"'키 큰 편', '왼손잡이', '노래를 못함'. 번호는 하나도 없고 전부 이런 말뿐이야."],
@@ -10100,7 +10124,7 @@ const TOWNS={
         {mood:["kid","!"]},["kid","언니들, 이거 내가 붙였다! 풀도 내가 만들었어!"],
         {hop:"kid"},["kid","근데 손이 붙었어. 어제부터."],
         {mood:[1,"땀"]},[1,"……어제부터?"],
-        {go:{lamp:[1240,735]},run:true},["lamp","쉿! 불빛 낮춰요. 한 시간 전에 집행관들이 언덕으로 올라갔어요."],
+        {go:{lamp:[1195,752]},run:true},["lamp","쉿! 불빛 낮춰요. 한 시간 전에 집행관들이 언덕으로 올라갔어요."],
         {mood:[0,"!"]},[0,"몇 명이었습니까?"],
         ["lamp","어두워서 다는 못 셌어요. 귀에 대는 기계랑 긴 안테나를 들고 있었어요. 뭘 엿듣는 사람들 같았어요."],
         [0,"감청반이군요. 언덕 위를 먼저 차지하면 아래가 전부 보입니다. 거꾸로, 우리가 올라가면 우리가 유리하고요."],
@@ -10109,7 +10133,7 @@ const TOWNS={
         [1,"인기 많네, 대장님. 게시판에 적힌 것부터 볼까?"]],
       again:[["kid","언니, 손 떨어졌다! 물에 담그니까 떨어졌어!"],{mood:[1,"♪"]},[1,"다행이다. 풀은 이제 조금만 쓰자."]]},
     {id:"tent",name:"빌린 천막",tip:"동료와 쉬면서 경험치를 나눈다",mark:[628,392],view:[430,235,1.8],panel:"train",title:"오늘 싸움 되짚기",
-      cast:{3:[1050,520,1],2:[850,515,0],1:[770,545,0],0:[1180,560,1]},
+      cast:{3:[1050,520,1],2:[850,515,0],1:[770,545,0],0:[1085,572,1]},
       scene:[
         [1,"천막은 빌렸는데 담요가 하나야. 사람은 넷이고."],
         {mood:[2,"!"]},[2,"제가 데우면 되잖아요! 손 이렇게 하고……"],{wait:300},{mood:[2,"땀"]},
@@ -10132,8 +10156,8 @@ const TOWNS={
         {wait:300},[0,"자, 해 뜰 때까지 오늘 싸움을 되짚어 보자. 누구부터 봐 줄까?"]],
       again:[{mood:[3,"…"]},[3,"담요 구멍은 꿰맸습니다. 별 모양으로 나 있어서 그대로 두자는 의견이 많았습니다."]]}]},
 
-2:{start:[690,790],camp:{man:[569,394],elder:[540,630],lamp:[1070,690],kid:[900,560]},
-  cast:{man:{name:"화물차 기관사",folk:1},elder:{name:"수프 끓이는 할머니",folk:0},lamp:{name:"의료반 심부름꾼",folk:2},kid:{name:"피난 온 아이",folk:3}},
+2:{start:[790,745],camp:{man:[569,394],elder:[540,630],lamp:[1070,690],kid:[900,560]},
+  cast:{man:{name:"화물차 기관사",sheet:"man2"},elder:{name:"수프 끓이는 할머니",sheet:"elder2"},lamp:{name:"의료반 심부름꾼",sheet:"lamp2"},kid:{name:"피난 온 아이",sheet:"kid2"}},
   leave:[
     [2,"수프 두 그릇 먹었더니 하나도 안 추워요!"],
     [1,"세 그릇이야. 내가 셌어."],
@@ -10156,7 +10180,7 @@ const TOWNS={
         [4,"노크를 몇 번 했어요?"],
         ["man","세 번. 쉬었다가 또 세 번."],
         {mood:[4,"!"]},[4,"소은이예요. 어릴 때부터 문은 꼭 세 번 두드려요."],
-        {go:{0:[790,480]}},[0,"살아 있다는 뜻이네. 찾을 수 있어."],
+        {go:{0:[765,500]}},[0,"살아 있다는 뜻이네. 찾을 수 있어."],
         [4,"……네. 고마워요, 기억해 주셔서."]],
       again:[
         ["man","다음에 또 노크 소리가 들리면, 그땐 차를 세울 거야. 명령이 뭐든."],
@@ -10164,13 +10188,13 @@ const TOWNS={
         {mood:["man","땀"]},["man","……자네, 정말 집요하군."]]},
     {id:"soup",name:"수프 천막",tip:"따뜻하게 먹고 준비물을 챙긴다",mark:[300,335],view:[120,371,1.7],panel:"shop",title:"할머니의 보따리",
       note:"재배소 연못은 꽁꽁 얼었다. 얼음 위에서는 미끄러지고, 불로 녹이면 웅덩이가 된다.",
-      cast:{elder:[500,640,0],2:[650,700,1],1:[760,665,1],0:[850,725,1],3:[950,680,1]},
+      cast:{elder:[540,655,0],2:[650,700,1],1:[760,665,1],0:[840,725,1],3:[950,680,1]},
       scene:[
         {mood:[2,"♥"]},[2,"빨간 수프다! 이거 불로 만든 거예요?"],
         ["elder","토마토란다. 불은 밑에 있고."],
         [2,"토마…… 토?"],
         {mood:["elder","!"]},["elder","세상에, 토마토를 몰라? 이리 와. 그릇 들어."],
-        {go:{2:[565,680]},run:true},{wait:400},{hop:2},{mood:[2,"♥"]},[2,"시큼한데 달아요! 이거 누가 개발했어요?"],
+        {go:{2:[604,692]},run:true},{wait:400},{hop:2},{mood:[2,"♥"]},[2,"시큼한데 달아요! 이거 누가 개발했어요?"],
         ["elder","땅이 했지."],
         {go:{1:[690,680]}},[1,"할머니, 저는 고기 있는 쪽으로요."],
         ["elder","그런 쪽은 없단다."],
@@ -10181,7 +10205,7 @@ const TOWNS={
         {mood:[1,"♪"]},[1,"여기 얼음 없는데?"],
         [0,"불로 녹이면 어떨까요?"],
         ["elder","발은 안 미끄러지지. 대신 물에 젖은 채로 번개 치는 데 서 있으면 큰일 나. 그건 적도 마찬가지고. 자, 가기 전에 챙길 것 좀 보고."]],
-      again:[["elder","한 그릇씩 더 먹고 가. 빈속에 북쪽 바람 맞으면 마음부터 얼어."],{go:{2:[565,680]},run:true},[2,"네!"],[1,"대답이 제일 빠른 날이야."]]},
+      again:[["elder","한 그릇씩 더 먹고 가. 빈속에 북쪽 바람 맞으면 마음부터 얼어."],{go:{2:[604,692]},run:true},[2,"네!"],[1,"대답이 제일 빠른 날이야."]]},
     {id:"tent",name:"의료 천막",tip:"승강장 사람들의 부탁을 듣는다",mark:[1390,410],view:[659,330,1.7],panel:"favor",title:"승강장 사람들의 부탁",
       note:"검역대가 환자 명단을 빼앗고 침상으로 모인다. 침상 곁에 적이 붙지 못하게 막아야 한다.",
       cast:{lamp:[1110,660,1],4:[960,690,0],0:[870,650,0],kid:[1010,600,0],1:[780,690,0]},
@@ -10192,15 +10216,15 @@ const TOWNS={
         {mood:[1,"!"]},[1,"침대째? 사람을 짐처럼 세네."],
         [0,"침상은 도망치지 못해. 우리가 붙어 서야겠어."],
         ["lamp","그리고 미카 언니요, 사흘째 안 잤어요. 만나면 꼭 앉으라고 해 주세요. 제 말은 안 들어요."],
-        {hop:"kid"},{go:{kid:[1010,650]},run:true},["kid","물소리 나는 데서 우리 문 열어 준 아저씨들이다!"],
+        {hop:"kid"},{go:{kid:[1015,640]},run:true},["kid","물소리 나는 데서 우리 문 열어 준 아저씨들이다!"],
         {mood:[1,"…"]},[1,"아저씨는 한 명도 없는데?"],
         ["kid","나 이제 이름표도 있어. 저 누나가 써 줬어. '여명 기사단 예비 대원'!"],
         {mood:[1,"!"]},[1,"소라! 너 벌써 대원을 뽑은 거야?"],
-        {mood:[4,"땀"]},[4,"정식은 아니에요. 키가 창보다 커지면 받아 준다고 했어요."],
+        {mood:[4,"땀"]},[4,"정식은 아니에요. 키가 제 머리띠까지 오면 받아 준다고 했어요."],
         {hop:"kid"},{hop:"kid"},["kid","나 오늘 벌써 이만큼 컸어!"],
         [0,"예비 대원. 그럼 첫 임무야. 여기 사람들 부탁을 모아 줄래?"],
         ["kid","벌써 모았어! 여기!"]],
-      again:[["lamp","붕대는 이쪽에 챙겨 뒀어요. 제가 뒤따라갈게요!"],{hop:"kid"},["kid","창 좀 빌려줘. 키 재 보게."],[4,"아까 쟀잖아요. 오 분 전에."]]},
+      again:[["lamp","붕대는 이쪽에 챙겨 뒀어요. 제가 뒤따라갈게요!"],{hop:"kid"},["kid","머리띠 좀 대 봐. 키 재 보게."],[4,"아까 쟀잖아요. 오 분 전에."]]},
     {id:"fire",name:"화로 곁",tip:"불을 쬐며 훈련 경험치를 나눈다",mark:[500,700],view:[200,371,1.7],panel:"train",title:"눈길 행군 되짚기",
       cast:{4:[620,740,1],2:[425,705,0],0:[720,690,1],3:[830,735,1],1:[920,690,1]},
       scene:[
@@ -10219,8 +10243,8 @@ const TOWNS={
         [0,"몸이 녹았으면 오늘 싸움을 짚어 보자."]],
       again:[[1,"앞머리 괜찮아? 솔직하게 말해 줘."],{mood:[3,"…"]},[3,"균형은 잡혀 있습니다. 양쪽이 똑같이 짧아졌습니다."]]}]},
 
-3:{start:[1120,640],camp:{man:[800,335],guard:[1310,600],elder:[540,440]},
-  cast:{man:{name:"전지 상인",folk:1},guard:{name:"의회 경비병",look:"council-guard"},elder:{name:"국경 노인",folk:0}},
+3:{start:[1070,560],camp:{man:[800,335],guard:[1310,600],elder:[540,440]},
+  cast:{man:{name:"전지 상인",sheet:"man3"},guard:{name:"의회 경비병",look:"council-guard"},elder:{name:"국경 노인",sheet:"elder3"}},
   leave:[
     [2,"저, 오늘 저녁은 제가 고르기로 했어요. 이기고 와서요!"],
     [5,"병동 이야기가 자꾸 마음에 걸려요. 나쁜 사람이면 차라리 쉬웠을 텐데요."],
@@ -10231,7 +10255,7 @@ const TOWNS={
       cast:{elder:[540,440,0],2:[670,475,1],0:[770,440,1],1:[860,500,1],3:[950,450,1]},
       scene:[
         {hop:2},[2,"물이다! 이번엔 줄 안 당겨도 돼요!"],
-        {go:{2:[600,480]},run:true},[1,"하린, 장화 벗고! 장화!"],
+        {go:{2:[606,488]},run:true},[1,"하린, 장화 벗고! 장화!"],
         {mood:[2,"땀"]},[2,"……늦었어요."],
         ["elder","괜찮다. 여긴 원래 바다였단다. 전쟁 전에는 배가 다녔지."],
         {mood:[2,"?"]},[2,"배가 뭐예요?"],
@@ -10280,10 +10304,10 @@ const TOWNS={
         ["guard","……자리를 비켜 주지. 초소에 맡겨진 부탁이 몇 장 있다. 읽어 보고 가라."]],
       again:[["guard","쉬어라. 내일은 서로 이름을 부를 수 있으면 좋겠군."],[1,"지금 불러도 되는데. 전 리나예요."],{mood:["guard","!"]},["guard","……도윤이다."]]},
     {id:"truck",name:"고장 난 트럭",tip:"트럭을 살펴보고 훈련 경험치를 나눈다",mark:[600,640],view:[330,371,1.7],panel:"train",title:"모래밭 훈련",
-      cast:{4:[800,690,1],1:[900,650,1],0:[960,715,1],2:[1050,660,1],5:[1130,725,1]},
+      cast:{4:[800,690,1],1:[900,650,1],0:[980,672,1],2:[1060,640,1],5:[1150,685,1]},
       scene:[
         {mood:[4,"!"]},[4,"짐칸 안쪽에 긁은 자국이 있어요. ……별이에요."],
-        [1,"천막촌 게시판에 있던 거랑 같은 별이야."],
+        [1,"고가철로 객차에서 본 거랑 같은 별이야."],
         [4,"소은이는 이름 대신 별을 그려요. '여기 왔다'는 뜻이에요. 의회 쪽으로 간 게 맞아요."],
         {hop:4},[4,"얼마 안 됐어요. 모래가 아직 홈에 안 찼어요!"],
         [0,"가까워지고 있어. 오늘은 쉬고, 내일 따라잡자."],
@@ -10298,8 +10322,8 @@ const TOWNS={
         [1,"채널 하나만 추천하자. 조용한 걸로."]],
       again:[[2,"치직. 여기는 하린 방송입니다. 오늘 날씨는 모래입니다."],[1,"스위치 어디 있어."]]}]},
 
-4:{start:[760,790],camp:{man:[575,735],guard:[1161,520],kai:[1190,690]},
-  cast:{man:{name:"시계방 주인",folk:1},guard:{name:"의회의 전령",look:"council-guard"},kai:{name:"카이",look:6,guest:6}},
+4:{start:[820,715],camp:{man:[575,735],guard:[1161,520],kai:[1205,722]},
+  cast:{man:{name:"시계방 주인",sheet:"man4"},guard:{name:"의회의 전령",sheet:"envoy4"},kai:{name:"카이",sheet:"hero6",guest:6}},
   leave:[
     ["kai","나도 간다. 묶은 채로라도 좋아. 문 앞에서 길을 말해 줄 사람이 필요할 거다."],
     [1,"묶고 어떻게 뛰어. 자, 손 내밀어."],
@@ -10309,12 +10333,12 @@ const TOWNS={
   places:[
     {id:"bench",name:"작업대 곁",tip:"담요를 덮은 카이와 이야기한다",mark:[1385,500],view:[659,345,1.7],
       note:"수용소의 감방은 세 갈래 통로 끝에 하나씩 있다. 가운데 단을 잡으면 어디로든 도우러 갈 수 있다.",
-      cast:{kai:[1180,690,1],0:[1040,710,0],5:[940,660,0],2:[850,720,0]},
+      cast:{kai:[1205,722,1],0:[1040,710,0],5:[940,660,0],2:[850,720,0]},
       scene:[
         ["kai","……왜 묶어 두고 담요를 덮어 주지? 둘 중 하나만 해."],
         [0,"묶은 건 걱정돼서고, 덮은 건 추워 보여서야."],
         {mood:["kai","…"]},["kai","비합리적이군."],
-        {go:{5:[1080,665]}},[5,"맥박 잴게요. 가만히 계세요."],
+        {go:{5:[1085,660]}},[5,"맥박 잴게요. 가만히 계세요."],
         ["kai","거부한다."],
         [5,"거부하면 두 번 재요."],
         {mood:["kai","땀"]},["kai","……한 번으로 하지."],
@@ -10378,8 +10402,8 @@ const TOWNS={
         [3,"……따뜻하군요."]],
       again:[[3,"아까는 감사했습니다. 덕분에 손이 풀렸습니다."],{mood:[2,"♪"]},[2,"다음엔 발도 해 드릴까요?"],{mood:[3,"땀"]},[3,"마음만 받겠습니다."]]}]},
 
-5:{start:[570,560],camp:{kid:[830,585],rex:[1000,540],elena:[1140,690],elder:[470,630]},
-  cast:{kid:{name:"소은",folk:3},rex:{name:"렉스",look:"rex"},elena:{name:"엘레나",look:"elena",guest:10},elder:{name:"텃밭 할머니",folk:0}},
+5:{start:[640,545],camp:{kid:[830,585],rex:[1000,540],elena:[1150,682],elder:[450,612]},
+  cast:{kid:{name:"소은",sheet:"kid5"},rex:{name:"렉스",look:"rex"},elena:{name:"엘레나",sheet:"elena",guest:10},elder:{name:"텃밭 할머니",sheet:"elder5"}},
   leave:[
     [4,"소은이가 손을 안 놔 줘서 늦었어요. ……다섯 번째 별, 꼭 찾으러 올 거예요."],
     [6,"식탁의 내 자리. 치우지 말라고 해 뒀다."],
@@ -10394,7 +10418,7 @@ const TOWNS={
         {mood:["kid","♪"]},["kid","다섯 개 그렸는데! 하나는 못 찾았네. 히히."],
         {mood:[4,"!"]},[4,"어디다 그렸어? ……설마 내 방 벽이야?"],
         ["kid","비밀! 다 끝나고 돌아오면 알려 줄게. 그러니까 꼭 돌아와야 해."],
-        {go:{6:[1050,625]}},[6,"수프가 뜨겁다."],
+        {go:{6:[1078,640]}},[6,"수프가 뜨겁다."],
         {wait:400},{mood:[1,"!"]},[1,"……카이, 지금 불평했어?"],
         {mood:[6,"?"]},[6,"사실을 말했다."],
         {hop:1},[1,"불평이야! 첫 불평! 다들 들었지?"],
@@ -10405,14 +10429,14 @@ const TOWNS={
       again:[["kid","약속이다? 별 하나 남았어."],[6,"수프도 남았다. ……한 그릇 더 가능한가."],{mood:[1,"♪"]},[1,"첫 추가 주문까지!"]]},
     {id:"rack",name:"무기 거치대",tip:"렉스에게 방벽 이야기를 듣고 물건을 챙긴다",mark:[1110,390],view:[600,260,1.7],panel:"shop",title:"렉스의 창고",
       note:"방벽 포대는 두 문이 번갈아 쏜다. 아군이 있어도 쏜다. 포격이 끝난 직후가 움직일 때다.",
-      cast:{rex:[1000,550,1],3:[870,590,0],0:[780,560,0],2:[800,635,0]},
+      cast:{rex:[1000,550,1],3:[870,590,0],0:[780,560,0],2:[716,628,0]},
       scene:[
         {mood:["rex","…"]},["rex","……왔나. 쫓던 쪽이 밥을 얻어먹고 있으니 할 말이 없군."],
         [3,"설거지는 하셨다고 들었습니다. 그럼 됐습니다."],
         ["rex","세 개를 깼다."],
         [3,"대장님과 같은 기록이군요."],
         {mood:[0,"땀"]},[0,"유진."],
-        {go:{2:[930,625]}},[2,"앞치마에 뭐라고 써 있어요? '새벽 요리사'?"],
+        {go:{2:[938,628]}},[2,"앞치마에 뭐라고 써 있어요? '새벽 요리사'?"],
         {mood:["rex","땀"]},["rex","……아이가 써 줬다. 떼지 말라더군."],
         ["rex","방벽 포대 얘기를 하지. 두 문이 번갈아 쏜다. 쏘는 줄은 정해져 있고, 거기 자기 편이 서 있어도 쏜다."],
         {mood:[3,"!"]},[3,"자기 편이 있어도요?"],
@@ -10422,7 +10446,7 @@ const TOWNS={
       again:[["rex","앞치마는 신경 쓰지 마라."],{mood:[2,"♪"]},[2,"잘 어울려요!"],{mood:["rex","땀"]},["rex","……쓰지 말라고 했다."]]},
     {id:"map",name:"지도 탁자",tip:"엘레나에게 보급로를 듣는다",mark:[1225,500],view:[659,340,1.7],
       note:"보급로 끝의 마당에는 양쪽에 포대 제어기가 있다. 한 곳만 꺼도 그쪽 포격이 멈춘다.",
-      cast:{elena:[1140,690,1],0:[985,710,0],5:[910,665,0],6:[820,710,0]},
+      cast:{elena:[1150,682,1],0:[1000,694,0],5:[950,636,0],6:[880,612,0]},
       scene:[
         ["elena","지도를 보고 계셨군요. 이 보급로는 제가 이브와 거래하던 시절에 쓰던 길이에요."],
         [0,"그 길로 우리가 들어가는군요."],
@@ -10431,7 +10455,7 @@ const TOWNS={
         {mood:["elena","?"]},["elena","제 손이요?"],
         [5,"기름이 묻었던 자리가 텄잖아요. 연고 바를게요. 사람 손부터 고쳐야 전지도 갈죠."],
         {mood:["elena","…"]},["elena","……이제 전지를 갈아 줄 손이 스무 명이에요. 예전엔 제 두 손뿐이었는데. 진작 부탁할 걸 그랬어요."],
-        {go:{6:[900,715]}},[6,"부탁은 어렵다. 나도 어제 처음 했다."],
+        {go:{6:[985,640]}},[6,"부탁은 어렵다. 나도 어제 처음 했다."],
         [0,"뭘 부탁했는데?"],
         [6,"소금."],
         {mood:["elena","♪"]},["elena","……좋은 시작이네요."]],
@@ -10450,13 +10474,13 @@ const TOWNS={
         ["elder","예쁘긴. 불빛을 쏘면 그대로 돌아와. 닦다가 내 등불에 내가 눈이 멀 뻔했지."],
         {mood:[2,"?"]},[2,"제 불도 돌아올까요?"],
         ["elder","그럴 게다. 거울 앞에서는 손으로 하는 게 최고야. 감자 하나 줄까? 이것도 손으로 캔 거란다."],
-        {go:{6:[640,645]}},[6,"다시 심으면 자라나. 당근."],
+        {go:{6:[648,652]}},[6,"다시 심으면 자라나. 당근."],
         ["elder","안 자라지. 대신 새로 심으면 된단다. 내년 봄에 와서 도와라."],
         {mood:[6,"…"]},[6,"내년 봄. ……기억해 두지."],
         ["elder","그 전에, 다들 너희한테 부탁이 있다더라."]],
       again:[["elder","내년 봄에는 토마토도 심을 거야. 먹으러 와야지?"],{hop:2},[2,"토마토! 저 그거 알아요! 땅이 개발한 거!"]]},
     {id:"fire",name:"모닥불",tip:"불가에서 훈련 경험치를 나눈다",mark:[1060,745],view:[600,365,1.7],panel:"train",title:"성채로 가기 전에",
-      cast:{2:[1120,700,1],5:[1210,735,1],0:[980,690,0],1:[880,650,0],3:[1290,700,1]},
+      cast:{2:[1140,692,1],5:[1210,735,1],0:[990,690,0],1:[925,636,0],3:[1290,700,1]},
       scene:[
         {hop:2},[2,"모닥불을 제가 붙였어요! 한 번에요. 아무도 안 놀랐고요."],
         [0,"봤어. 불 크기가 딱 좋더라."],
@@ -10471,10 +10495,10 @@ const TOWNS={
         [0,"……좋아. 그릇은 넘어가고, 싸움 얘기나 하자."]],
       again:[[1,"불 앞에 앉아 있으니까 검문소 난로 생각난다."],[0,"그 난로는 고장이었잖아."],[1,"그래서 생각난다고. 이건 따뜻하니까."]]},
     {id:"board",name:"이름 판",tip:"피난처에 온 사람들의 이름을 읽는다",mark:[1385,578],view:[659,371,1.7],
-      cast:{1:[1230,725,0],6:[1110,745,0],0:[1010,700,0]},
+      cast:{1:[1230,725,0],6:[1140,700,0],0:[1010,692,0]},
       scene:[
         [1,"피난처에 온 사람들 이름이야. 번호 칸은 아예 없애 버렸대."],
-        {go:{6:[1160,745]}},[6,"집행관들 이름도 있군. '첫눈', '왼발', '아직 못 정함'."],
+        {go:{6:[1165,712]}},[6,"집행관들 이름도 있군. '첫눈', '왼발', '아직 못 정함'."],
         [1,"마지막 사람은 천천히 정하라고 내가 자리를 넓게 비워 뒀어."],
         [6,"……좋은 이름이다. '아직 못 정함'."],
         [0,"카이 이름도 있네. 글씨가 반듯해."],
@@ -10482,7 +10506,7 @@ const TOWNS={
       again:[[1,"맨 아래에 누가 '당근'이라고 써 놨는데?"],{mood:[6,"땀"]},[6,"……추모다."]]}]},
 
 6:{start:[570,700],camp:{ex:[1010,560]},
-  cast:{ex:{name:"집행관이었던 사람",folk:1}},
+  cast:{ex:{name:"집행관이었던 사람",sheet:"ex6"}},
   leave:[
     [6,"승강기가 왔다."],
     [2,"일곱 명, 한 번에 타요! 숨 참으면 돼요!"],
@@ -10498,11 +10522,11 @@ const TOWNS={
         [6,"탑 안에서는 쓰러뜨려도 다시 나온다. 같은 얼굴로."],
         {mood:[4,"!"]},[4,"그럼 끝이 없잖아요."],
         [6,"쫓아가면 그렇지. 저쪽은 우리가 지칠 때까지 같은 걸 보낼 거다. 자리를 지키면 된다."],
-        {go:{2:[980,740]}},[2,"이 버튼은 뭐예요?"],
+        {go:{2:[985,748]}},[2,"이 버튼은 뭐예요?"],
         {mood:[4,"땀"]},{hop:4},[4,"누르지 마세요!"],
         {mood:[2,"땀"]},[2,"……안 눌렀어요. 손가락만 올렸어요."],
         {mood:[6,"…"]},[6,"저 안에 나와 같은 얼굴도 있을 거야. 내 기억의 원본이."],
-        {go:{0:[880,690]}},[0,"만나면 어떻게 할 거야?"],
+        {go:{0:[872,690]}},[0,"만나면 어떻게 할 거야?"],
         [6,"이름을 물어보려고. 그쪽이 대답하면…… 싸우지 않아도 될지 모르니까."],
         [0,"대답할 시간은 우리가 벌어 줄게."]],
       again:[[4,"그 버튼, 청소 예약이었대요."],[2,"눌러도 됐잖아요!"],{mood:[6,"…"]},[6,"탑이 깨끗해지면 곤란하긴 하다. 발자국으로 길을 외웠다."]]},
@@ -10557,14 +10581,14 @@ const TOWNS={
         {mood:[1,"땀"]},[1,"있어. 날개가 없는 거야."]],
       again:[[2,"천사님한테 꽃을 놔 드렸어요. 종이꽃이지만요."],[6,"고르지 않은 평화보다, 고른 종이꽃이 낫군."]]}]},
 
-7:{start:[760,690],camp:{},cast:{},
+7:{start:[780,590],camp:{},cast:{},
   leave:[
     [1,"하늘 끝이 밝아져. 우리, 매번 이 시간에 움직이네."],
     [2,"이번엔 하늘 처음 보는 날이 아니라, 하늘 되찾는 날이에요."],
     [0,"이름이 여명이잖아. 마지막 문이야. 같이 열자."]],
   places:[
     {id:"piano",name:"낡은 피아노",tip:"리나의 연주를 듣는다",mark:[1330,560],view:[659,365,1.7],
-      cast:{1:[1160,690,0],0:[1040,670,0],4:[930,710,0],3:[830,660,0]},
+      cast:{1:[1180,705,0],0:[1040,670,0],4:[930,710,0],3:[830,660,0]},
       scene:[
         [1,"이 피아노, 건반 세 개가 안 나와. 그래도 노래는 돼."],
         [0,"너 피아노도 칠 줄 알았어?"],
@@ -10602,7 +10626,7 @@ const TOWNS={
       again:[[2,"손, 하나도 안 떨려요. 보세요!"],[6,"꽃은 떨린다. 바람 때문이다."],{mood:[2,"♪"]},[2,"'내년 봄'이 대답하는 거예요."]]},
     {id:"fountain",name:"분수",tip:"미카와 남은 물건을 나눈다",mark:[350,395],view:[160,290,1.7],panel:"shop",title:"미카의 가방",
       note:"코어는 힘을 모아 전장 전체를 친다. 그때는 표시된 냉각 구역 안만 안전하다.",
-      cast:{5:[560,590,1],0:[680,620,1],6:[790,580,1],1:[890,630,1]},
+      cast:{5:[560,590,1],0:[680,620,1],6:[790,580,1],1:[880,630,1]},
       scene:[
         [5,"분수 바닥에 동전이 있어요. 누가 소원을 빌었나 봐요."],
         [0,"하나 던질래요?"],
@@ -10621,7 +10645,7 @@ const TOWNS={
       again:[[5,"회진은 여섯 시 반으로 미뤘어요. 리나 씨가 세 번 부탁해서요."],{mood:[1,"♪"]},[1,"협상의 승리야."]]},
     {id:"fire",name:"모닥불",tip:"길을 확인하며 훈련 경험치를 나눈다",mark:[420,700],view:[160,360,1.7],panel:"train",title:"마지막 점검",
       note:"방어막은 세 갈래 길 끝의 노드 세 곳에 동시에 서야 열린다. 길마다 포대, 얼음, 철문이 있다.",
-      cast:{3:[550,680,0],4:[660,725,1],0:[770,685,1],2:[870,735,1]},
+      cast:{3:[550,680,0],4:[660,725,1],0:[770,685,1],2:[850,650,1]},
       scene:[
         [3,"정찰 결과입니다. 길은 셋. 포대, 얼음, 철문. 끝에 노드가 하나씩 있습니다."],
         [0,"하나씩 끌 수는 없고?"],
@@ -10668,7 +10692,7 @@ const TOWN_FAVORS={
       mail:[1,"천막촌에서 쪽지가 왔어. '등불 네 개, 전부 확인. 오랜만에 푹 잤어요.'"]},
     {id:"bread",who:"노점 주인",title:"빵이 식기 전에",...favorFast(),exp:50,
       ask:"한 판 더 구워 둘게. 식기 전에 끝내고 가져가.",
-      mail:[2,"노점 아저씨가 빵을 보냈어요! 아직 따뜻해요! ……하나는 오는 길에 없어졌대요. 제가 그런 거 아니에요."]},
+      mail:[2,"노점 주인이 빵을 보냈어요! 아직 따뜻해요! ……하나는 오는 길에 없어졌대요. 제가 그런 거 아니에요."]},
     {id:"fire",who:"천막촌 아이",title:"빨간 언니 불꽃 보여 줘",...favorKill(2,"하린이"),exp:40,
       ask:"언덕에서 반짝하면 나 여기서 볼 거야! 안 자고 볼 거야!",
       mail:[2,"그 꼬마가 그림을 보냈어요. 이거…… 저예요? 머리가 불이고 팔이 네 개인데요?"]}],
@@ -10809,7 +10833,7 @@ async function playTown(act,done,assetsReady,preview=false){
   const seen=bag.visits[act].seen;
   const ys=map.floor.flat().map(p=>p[1]),low=Math.min(...ys),high=Math.max(...ys);
   const scale=y=>map.scale[0]+(map.scale[1]-map.scale[0])*clamp((y-low)/(high-low));
-  screen(`<section class="scene hub town entering"><canvas width="1600" height="900" tabindex="0" aria-label="${hub.place}"></canvas>
+  screen(`<section class="scene hub town entering"><canvas width="${1600*HUB_SHARP}" height="${900*HUB_SHARP}" tabindex="0" aria-label="${hub.place}"></canvas>
     <div class="townDip"></div><div class="caption">${hub.place}</div>
     <aside class="hubNotes"><h3></h3><ol></ol></aside>
     <nav class="townPlaces" aria-label="갈 곳"></nav><div class="townPurse"></div>
@@ -10820,11 +10844,12 @@ async function playTown(act,done,assetsReady,preview=false){
   const scene=curtain.querySelector(".town"),$t=q=>scene.querySelector(q),canvas=$t("canvas"),c=canvas.getContext("2d");
   const speech=$t(".speech"),hint=$t(".hubHint"),ask=$t(".hubAsk"),panel=$t(".townPanel"),places=$t(".townPlaces");
   const art=loadArt(HUB_ART[hub.art]);
+  let props=[];
   const crew=[0,1,2,3,...(act>=2?[4]:[]),...(act>=3?[5]:[]),...(act>=5?[6]:[])];
-  const party0=[[0,0],[-46,22],[46,16],[-92,2],[92,-6],[-24,46],[30,44]];
+  const party0=[[0,0],[-72,24],[74,20],[-138,-6],[142,-10],[-34,66],[46,64]];
   const folk={};
-  for(const id of crew)folk[id]={who:id,look:id,name:names[id]};
-  for(const [key,p] of Object.entries(plan.cast))folk[key]={...p,key,...(p.look==="elena"&&{look:COUNCIL_SPRITE,sprite:loadArt(SCENE_GUESTS[ELENA_ID].sprite)})};
+  for(const id of crew)folk[id]={who:id,name:names[id],...(HUB_FOLK["hero"+id]?{sheet:"hero"+id,sprite:loadArt(HUB_FOLK["hero"+id])}:{look:id})};   // 거점에서는 무기를 내려놓은 모습
+  for(const [key,p] of Object.entries(plan.cast))folk[key]={...p,key,...(p.sheet&&{sprite:loadArt(HUB_FOLK[p.sheet])})};
   const home=()=>{
     crew.forEach((id,i)=>Object.assign(folk[id],{x:plan.start[0]+party0[i][0],y:plan.start[1]+party0[i][1],dir:i===1?0:i%2,goal:null,moving:false,hidden:false}));
     for(const [key,[x,y]] of Object.entries(plan.camp))Object.assign(folk[key],{x,y,dir:x>800?1:0,goal:null,moving:false,hidden:false});
@@ -10850,15 +10875,17 @@ async function playTown(act,done,assetsReady,preview=false){
     for(const f of scene.querySelectorAll(".figure"))f.hidden=true;
   }
   function sayLine([id,text,label]){
-    talking=id;scene.classList.add("talking");showLine(speaker(id),text,label);
+    talking=id;scene.classList.add("talking");
+    // 듣는 사람은 말하는 쪽을 돌아본다. 등을 보이고 선 사람은 그대로 둔다.
+    for(const q of Object.values(folk))if(!q.hidden&&!q.goal&&q!==folk[id]&&q.dir<2&&folk[id]&&!folk[id].hidden&&Math.abs(folk[id].x-q.x)>24)q.dir=Number(folk[id].x<q.x);showLine(speaker(id),text,label);
     const guest=speaker(id)==="npc";
     bust.hidden=!guest;speech.classList.toggle("hubGuest",guest);
     if(!guest)return;
     const p=folk[id],b=bust.getContext("2d");
     b.clearRect(0,0,156,156);b.imageSmoothingQuality="high";
-    if(p.folk!=null){
-      const [sx,sy,w,h]=FIXTURE_CELLS["folk"+p.folk+"0"],k=p.folk===3?2:1.75;
-      b.drawImage(fixtureSheet,sx,sy,w,h,78-w*k/2,18,w*k,h*k);
+    if(p.sheet){
+      const w=p.sprite.naturalWidth/5,h=p.sprite.naturalHeight/2;
+      b.drawImage(p.sprite,w*3+w*.2,h*.04,w*.6,w*.6,0,6,156,156);
     }else Pixels.actor(b,p.look,0,"idle",0,78,247,3.6);
     speech.querySelector("b").textContent=p.name;
   }
@@ -10878,7 +10905,7 @@ async function playTown(act,done,assetsReady,preview=false){
         const movers=Object.entries(s.go).map(([id,at])=>{const p=folk[id];p.goal=at;p.pace=s.run?330:170;return p});
         const far=Math.max(...movers.map(p=>Math.hypot(p.goal[0]-p.x,p.goal[1]-p.y)/p.pace));
         await hold(far*1000+60);
-        for(const p of movers)if(p.goal){[p.x,p.y]=p.goal;p.goal=null;p.moving=false}
+        for(const p of movers)if(p.goal){[p.x,p.y]=p.goal;p.goal=null;p.moving=false;p.dir&=1}
       }
       if(s.wait){quiet();await hold(s.wait)}
     }
@@ -11049,61 +11076,61 @@ async function playTown(act,done,assetsReady,preview=false){
   });
   function skipLabel(){skip.textContent=mode==="map"?"마을 건너뛰기":"장면 넘기기";skip.hidden=mode==="panel"}
   skipLabel();
-  function drawMood(p,k){
-    const age=now0-p.moodAt;if(!p.mood||age>1.7)return;
-    const pop=idleReduced.matches?1:Math.min(1,age/.13)*(age<.24?1.18:1),x=p.x+15*k,y=p.y-(p.folk===3?58:69)*k;
-    c.save();c.globalAlpha=clamp((1.7-age)/.3);c.translate(x,y);c.scale(pop,pop);
-    if(p.mood==="땀"){
-      c.fillStyle="#a9e2ff";c.strokeStyle="#24406b";c.lineWidth=1.6;
-      c.beginPath();c.moveTo(0,-9);c.quadraticCurveTo(9,4,0,7);c.quadraticCurveTo(-9,4,0,-9);c.fill();c.stroke();
-    }else{
-      c.fillStyle="#fffaf0";c.strokeStyle="#2a2140";c.lineWidth=1.6;
-      c.beginPath();c.roundRect(-13,-15,26,23,8);c.fill();c.stroke();
-      c.beginPath();c.moveTo(-8,7);c.lineTo(-11,14);c.lineTo(-1,8);c.fill();
-      c.font="900 17px Pre, sans-serif";c.textAlign="center";c.textBaseline="middle";
-      c.fillStyle={"!":"#d8432f","♥":"#e2507d","♪":"#2f7fc4"}[p.mood]??"#2a2140";c.fillText(p.mood,0,-3);
-    }
-    c.restore();
-  }
   function tick(dt){
     if(shot){const k=1-Math.exp(-dt*3.2);for(const q of ["x","y","z"])cam[q]+=(shot[q]-cam[q])*k}
     for(const p of Object.values(folk)){
       p.moving=false;
       if(!p.goal)continue;
       const dx=p.goal[0]-p.x,dy=p.goal[1]-p.y,d=Math.hypot(dx,dy),s=p.pace*dt;
-      if(d<=s){[p.x,p.y]=p.goal;p.goal=null;continue}
-      p.x+=dx/d*s;p.y+=dy/d*s;p.moving=true;if(Math.abs(dx)>4)p.dir=Number(dx<0);
+      if(d<=s){[p.x,p.y]=p.goal;p.goal=null;p.dir&=1;continue}
+      p.x+=dx/d*s;p.y+=dy/d*s;p.moving=true;
+      p.dir=Number(Math.abs(dx)>4?dx<0:p.dir&1)+(dy<-Math.abs(dx)*.35?2:0);
+    }
+  }
+  // 지도를 보는 동안에도 사람들은 가끔 다른 쪽을 돌아본다
+  function idleLook(t){
+    if(mode!=="map"||idleReduced.matches)return;
+    for(const [i,p] of Object.values(folk).entries()){
+      const beat=Math.floor((t+i*1.7)/(4.3+i%4*.9));
+      if(p.beat!==undefined&&p.beat!==beat&&(beat+i)%2)p.dir^=1;
+      p.beat=beat;
     }
   }
   function draw(t){
+    const S=HUB_SHARP,still=idleReduced.matches,Z=cam.z*S;
     c.setTransform(1,0,0,1,0,0);
-    c.fillStyle="#26304a";c.fillRect(0,0,1600,900);
-    c.setTransform(cam.z,0,0,cam.z,-cam.x*cam.z,-cam.y*cam.z);
-    if(art.naturalWidth){c.imageSmoothingQuality="high";c.drawImage(art,0,0,1600,900)}
-    const cast=Object.values(folk).filter(p=>!p.hidden).sort((a,b)=>a.y-b.y);
-    for(const p of cast){
-      const k=scale(p.y),hop=now0-p.hopAt,shake=now0-p.shakeAt;
-      if(talking!=null&&(p.who===talking||p.key===talking)){c.strokeStyle="#ffe5a9";c.lineWidth=2;c.beginPath();c.ellipse(p.x,p.y,23*k,8*k,0,0,Math.PI*2);c.stroke()}
-      c.save();
-      if(!idleReduced.matches){
-        if(hop<.5)c.translate(0,-Math.abs(Math.sin(hop/.25*Math.PI))*13);
-        if(shake<.6)c.translate(Math.sin(shake*46)*2.4,0);
-      }
-      drawHubPerson(c,p,t,scale);c.restore();
+    c.fillStyle="#26304a";c.fillRect(0,0,canvas.width,canvas.height);
+    const world=()=>c.setTransform(Z,0,0,Z,-cam.x*Z,-cam.y*Z);
+    world();c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+    if(art.naturalWidth)c.drawImage(art,0,0,1600,900);
+    const cast=Object.values(folk).filter(p=>!p.hidden);
+    for(const p of cast)drawHubShadow(c,p,scale(p.y),hopLift(p,now0));
+    // 사람과 앞을 가리는 물건을 바닥선 순서로 함께 그린다
+    for(const q of [...cast,...props].sort((a,b)=>a.y-b.y)){
+      if(q.cut){world();c.drawImage(q.cut,q.left,q.top,q.w,q.h);continue}
+      const shake=now0-q.shakeAt,talk=talking!=null&&(q.who===talking||q.key===talking);
+      const x=(q.x-cam.x+(shake<.6&&!still?Math.sin(shake*46)*2.4:0))*Z,y=(q.y-cam.y-hopLift(q,now0))*Z;
+      drawHubPerson(c,q,t,x,y,scale(q.y)*Z,map.tone,talk,now0);
     }
-    for(const p of cast)drawMood(p,scale(p.y));
-    c.setTransform(1,0,0,1,0,0);
-    hubWeather(c,hub.fx,idleReduced.matches?3:t);
+    c.setTransform(S,0,0,S,0,0);
+    for(const p of cast){
+      const k=scale(p.y)*cam.z,x=(p.x-cam.x)*cam.z,y=(p.y-cam.y-hopLift(p,now0))*cam.z-hubTall(p)*k;
+      const age=now0-p.moodAt;
+      if(p.mood&&age<1.9)drawHubMood(c,p.mood,age,x,y,clamp(k/2.6,.62,1.12),still);
+      else if(talking!=null&&(p.who===talking||p.key===talking))drawHubCue(c,x,y,t,still);
+    }
+    hubWeather(c,hub.fx,still?3:t);
   }
-  await storyArtReady(scene,art,fixtureSheet,...Object.values(folk).map(p=>p.sprite??(typeof p.look==="string"?Pixels.enemySheet(p.look):null)));
+  await storyArtReady(scene,art,...Object.values(folk).map(p=>p.sprite??(typeof p.look==="string"?Pixels.enemySheet(p.look):null)));
   if(!canvas.isConnected)return;
+  props=hubProps(art,map.props);
   assetsReady?.();
   const t0=performance.now();last=t0;
   (function loop(now){
     if(!canvas.isConnected||curtain.hidden)return;
     requestAnimationFrame(loop);
     const dt=Math.min(.05,(now-last)/1000);last=now;now0=(now-t0)/1000;
-    tick(dt);draw(now0);
+    tick(dt);idleLook(now0);draw(now0);
   })(t0);
   // loadStory는 이 함수가 끝나야 화면을 여니, 도착 장면은 따로 이어 간다
   setTimeout(async()=>{
@@ -11141,31 +11168,117 @@ function hubWeather(c,kind,t){
   }
   c.restore();
 }
-function drawHubPerson(c,p,t,scale){
-  const k=scale(p.y),moving=p.moving;
-  c.fillStyle="#170f2266";c.beginPath();c.ellipse(p.x,p.y,19*k,6.4*k,0,0,Math.PI*2);c.fill();
-  if(p.folk!=null){
-    const frame=moving||p.folk===3&&!still()&&Math.sin(t*1.1)>.55?Math.floor(t*5)%2:0;
-    const [sx,sy,w,h,ax,ay]=FIXTURE_CELLS["folk"+p.folk+frame],s=k*.52*(p.folk===3?.92:1);
-    c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.translate(p.x,p.y);
-    if(p.dir&1)c.scale(-1,1);
-    c.drawImage(fixtureSheet,sx,sy,w,h,-ax*s,-ay*s,w*s,h*s);c.restore();return;
+// 거점 화면은 가까이 당겨 보므로 1.5배 촘촘하게 그린다
+const HUB_SHARP=1.5;
+const HUB_SIZE={hero0:63,hero4:60,kid1:50,kid2:49,kid5:52,elder1:57,elder2:58,elder3:59,elder5:58};
+const hubTall=p=>p.sheet?HUB_SIZE[p.sheet]??62:62;
+const hopLift=(p,now)=>{const q=now-p.hopAt;return q<.5&&!idleReduced.matches?Math.abs(Math.sin(q/.25*Math.PI))*13:0};
+// 배경에서 앞에 놓일 물건만 외곽선대로 오려 둔다. 가장자리는 살짝 번지게 한다.
+function hubProps(art,list){
+  const k=art.naturalWidth/1600,ky=art.naturalHeight/900;
+  return list.map(([y,line])=>{
+    const xs=line.map(p=>p[0]),ys=line.map(p=>p[1]),left=Math.min(...xs)-3,top=Math.min(...ys)-3,w=Math.max(...xs)+3-left,h=Math.min(900,Math.max(...ys)+3)-top;
+    const cut=document.createElement("canvas");cut.width=Math.ceil(w*k);cut.height=Math.ceil(h*ky);
+    const b=cut.getContext("2d");b.setTransform(k,0,0,ky,-left*k,-top*ky);
+    b.filter="blur(1.2px)";b.beginPath();for(const p of line)b.lineTo(...p);b.closePath();b.fill();b.filter="none";
+    b.globalCompositeOperation="source-in";b.drawImage(art,0,0,1600,900);
+    return {cut,y,left,top,w:cut.width/k,h:cut.height/ky};
+  });
+}
+function drawHubShadow(c,p,k,lift){
+  const far=1-lift/42;
+  c.save();c.translate(p.x+2*k,p.y-1*k);c.scale(1,.34);
+  for(const [r,a] of [[25*k,.34],[13*k,.38]]){
+    const g=c.createRadialGradient(0,0,0,0,0,r);
+    g.addColorStop(0,`rgba(16,10,30,${a*far})`);g.addColorStop(.55,`rgba(16,10,30,${a*.62*far})`);g.addColorStop(1,"rgba(16,10,30,0)");
+    c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();
   }
-  if(p.sprite?.naturalWidth){
-    const h=66*k,w=h*p.sprite.naturalWidth/p.sprite.naturalHeight;
-    c.save();c.imageSmoothingQuality="high";c.drawImage(p.sprite,p.x-w/2,p.y-h,w,h);c.restore();return;
+  c.restore();
+}
+const hubCel=document.createElement("canvas"),hubMask=document.createElement("canvas");
+// 한 사람을 따로 그려 그곳의 빛깔을 입힌 뒤 화면에 얹는다. (x,y)는 발끝, k는 크기.
+function drawHubPerson(c,p,t,x,y,k,tone,talk,now){
+  const W=Math.ceil(120*k),H=Math.ceil(100*k),fx=W/2,fy=H-Math.ceil(12*k),still=idleReduced.matches;
+  for(const m of [hubCel,hubMask])if(m.width!==W||m.height!==H){m.width=W;m.height=H}
+  const b=hubCel.getContext("2d"),salt=(p.who??p.name.length*3+1)*1.3;
+  b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation="source-over";b.globalAlpha=1;b.clearRect(0,0,W,H);
+  const breath=still||p.moving?0:Math.sin(t*(talk?5.2:2.1)+salt)*(talk?.012:.009);
+  b.setTransform(1-breath*.5,0,0,1+breath,fx*breath*.5,-fy*breath);
+  if(p.sheet){
+    if(!p.sprite.naturalWidth)return;
+    const w=p.sprite.naturalWidth/5,h=p.sprite.naturalHeight/2,step=[1,1,0,2,2,0][Math.floor(t*8.5)%6];
+    const pose=p.moving?step:p.mood==="!"&&now-p.moodAt<1.4?4:talk&&(still||(t+salt)%2.6<1.7)?3:0;
+    const s=hubTall(p)*k/(h*.9),bob=p.moving&&step?1.6*k:0;
+    b.save();b.translate(fx,fy-bob);if(p.dir&1)b.scale(-1,1);
+    b.imageSmoothingEnabled=true;b.imageSmoothingQuality="high";
+    b.drawImage(p.sprite,pose*w,p.dir>1?h:0,w,h,-w*s/2,-h*.96*s,w*s,h*s);b.restore();
+  }else if(p.moving)Pixels.actor(b,p.look,p.dir,"walk",Math.floor(t*9),fx,fy,k);
+  else Pixels.actor(b,p.look,p.dir,"battleIdle",typeof p.look==="number"?battleIdleFrame({i:p.look,team:0},t):0,fx,fy,k);
+  const m=hubMask.getContext("2d");m.clearRect(0,0,W,H);m.drawImage(hubCel,0,0);
+  b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation="multiply";
+  b.fillStyle=`rgb(${tone})`;b.fillRect(0,0,W,H);
+  b.globalCompositeOperation="destination-in";b.drawImage(hubMask,0,0);
+  c.setTransform(1,0,0,1,0,0);c.drawImage(hubCel,Math.round(x-fx),Math.round(y-fy));
+}
+// 감정 말풍선: 머리 위에서 튀어 올라 잠깐 머문다. (x,y)는 머리 꼭대기.
+function drawHubMood(c,mood,age,x,y,k,still){
+  const pop=still?1:age<.34?1+Math.sin(age/.34*Math.PI*1.5)*Math.exp(-age*7)*.5-Math.exp(-age*16):1,gone=clamp((1.9-age)/.22);
+  c.save();c.globalAlpha=gone;c.lineJoin=c.lineCap="round";
+  if(mood==="땀"){
+    c.translate(x+30*k,y+20*k);c.scale(k*pop,k*pop);
+    for(const [dx,dy,s,d] of [[0,0,1,0],[17,13,.66,.12]]){
+      const slide=still?0:((age+d)%.8)*13;
+      c.save();c.translate(dx,dy+slide);c.rotate(-.35);c.scale(s,s);
+      c.beginPath();c.moveTo(0,-19);c.bezierCurveTo(4,-9,12,-1,12,7);c.arc(0,7,12,0,Math.PI);c.bezierCurveTo(-12,-1,-4,-9,0,-19);c.closePath();
+      const g=c.createLinearGradient(-8,-12,8,18);g.addColorStop(0,"#e9f9ff");g.addColorStop(1,"#6db9ee");c.fillStyle=g;c.fill();
+      c.strokeStyle="#1d3557";c.lineWidth=3.4;c.stroke();c.strokeStyle="#fff";c.lineWidth=3;c.beginPath();c.arc(-1,7,6.5,2.1,3.2);c.stroke();c.restore();
+    }
+    c.restore();return;
   }
-  Pixels.actor(c,p.look,p.dir,moving?"walk":"idle",moving?Math.floor(t*9):0,p.x,p.y,k);
-  function still(){return idleReduced.matches}
+  c.translate(x+6*k,y-6*k+(still?0:Math.sin(age*4)*1.5));c.scale(k*pop,k*pop);
+  const wide=mood==="…"?40:31,shape=()=>{
+    c.beginPath();c.moveTo(-6,-13);
+    c.bezierCurveTo(-wide*.75,-13,-wide-3,-24,-wide-3,-42);c.bezierCurveTo(-wide-3,-62,-wide*.6,-72,0,-72);
+    c.bezierCurveTo(wide*.6,-72,wide+3,-62,wide+3,-42);c.bezierCurveTo(wide+3,-24,wide*.75,-13,9,-13);
+    c.quadraticCurveTo(4,-4,-7,2);c.quadraticCurveTo(-3,-7,-6,-13);c.closePath();
+  };
+  c.save();c.shadowColor="#0b102466";c.shadowBlur=10;c.shadowOffsetY=5;shape();c.fillStyle="#fff";c.fill();c.restore();
+  const paper=c.createLinearGradient(0,-72,0,-8);paper.addColorStop(0,"#ffffff");paper.addColorStop(1,"#f3e6cd");
+  shape();c.fillStyle=paper;c.fill();c.strokeStyle="#2b2f4e";c.lineWidth=4;c.stroke();
+  c.translate(0,-42);
+  const ink=(a,z)=>{const g=c.createLinearGradient(0,-20,0,20);g.addColorStop(0,a);g.addColorStop(1,z);return g};
+  if(mood==="!"){
+    if(!still)c.rotate(Math.sin(age*22)*.1*Math.exp(-age*3));
+    c.fillStyle=ink("#ff7a4d","#d42f2a");c.beginPath();c.moveTo(-7,-20);c.quadraticCurveTo(0,-25,7,-20);c.lineTo(4,5);c.quadraticCurveTo(0,9,-4,5);c.closePath();c.fill();
+    c.beginPath();c.arc(0,16,5.2,0,Math.PI*2);c.fill();
+  }else if(mood==="♥"){
+    const beat=still?1:1+Math.max(0,Math.sin(age*9))*.12;c.scale(beat,beat);
+    c.fillStyle=ink("#ff8fb0","#e0386f");c.beginPath();c.moveTo(0,19);c.bezierCurveTo(-31,-3,-19,-24,0,-9);c.bezierCurveTo(19,-24,31,-3,0,19);c.fill();
+    c.fillStyle="#ffffffb0";c.beginPath();c.ellipse(-9,-7,4.4,3,-.7,0,Math.PI*2);c.fill();
+  }else if(mood==="♪"){
+    if(!still)c.rotate(Math.sin(age*6)*.13);
+    c.fillStyle=c.strokeStyle=ink("#5bb8f2","#1f6fc0");c.lineWidth=4.4;c.beginPath();c.moveTo(-7,13);c.lineTo(-7,-15);c.lineTo(13,-20);c.lineTo(13,8);c.stroke();
+    c.lineWidth=7;c.beginPath();c.moveTo(-7,-13);c.lineTo(13,-18);c.stroke();
+    for(const [nx,ny] of [[-13,14],[7,9]]){c.beginPath();c.ellipse(nx,ny,7.4,5.6,-.35,0,Math.PI*2);c.fill()}
+  }else if(mood==="…"){
+    for(let i=0;i<3;i++){const on=still||age>.22+i*.24;c.fillStyle=on?"#3b4168":"#3b416840";c.beginPath();c.arc(-17+i*17,2+(on&&!still?Math.sin(age*6-i)*1.6:0),5.2,0,Math.PI*2);c.fill()}
+  }else{
+    c.fillStyle=ink("#5d78c9","#2d3f86");c.font="900 46px Pre,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(mood,0,2);
+  }
+  c.restore();
+}
+// 지금 말하는 사람을 가리키는 작은 금빛 화살표
+function drawHubCue(c,x,y,t,still){
+  c.save();c.translate(x,y-15+(still?0:Math.sin(t*5)*3));c.lineJoin="round";
+  c.beginPath();c.moveTo(-10,-8);c.lineTo(10,-8);c.lineTo(0,6);c.closePath();
+  c.strokeStyle="#2b2f4e";c.lineWidth=5;c.stroke();
+  const g=c.createLinearGradient(0,-8,0,6);g.addColorStop(0,"#fff3c4");g.addColorStop(1,"#f0b44a");c.fillStyle=g;c.fill();c.restore();
 }
 function previewHub(act){
   leaveRehearsal();
   return loadStory(ready=>playTown(act,()=>stageSelect("story"),ready,true));
 }
-/* 막간 끝 */
-/* 엔딩 시작 */
-const ENDING_ART={"core": "./assets/ending-core.webp", "freedom": "./assets/ending-freedom.webp", "steward": "./assets/ending-steward.webp", "coexist": "./assets/ending-coexist.webp", "night": "./assets/ending-night.webp"};
-const ENDING_MUSIC_URI="./assets/ending.m4a";
+const ENDING_ART={"core":"./assets/22fb0478737bac13ec2e5434.webp","freedom":"./assets/ba2af378fef9e95ad23c7ede.webp","steward":"./assets/d8cb98b283ae7675d494fecf.webp","coexist":"./assets/3544385b5137d47028a7a7dc.webp","night":"./assets/38ed0ff39972a3b752cfb2d5.webp"};const ENDING_MUSIC_URI="./assets/3a099fc69107aff86637dfdb.m4a";
 const FINALE_KEY="eve.finale.v1";
 // 엔딩: 코어의 마지막 → 고른 내일 → 각자의 다음 날 → 마지막 야간 근무 → 이름들 → 끝맺음
 const ENDING_CORE=[
@@ -11398,7 +11511,6 @@ function showFinalEnding(e,preview=false){
   button("엔딩 다시 보기",()=>loadStory(ready=>playEnding(key,preview,ready)));
   button("타이틀",goTitle);
 }
-/* 엔딩 끝 */
 const DEV_STAGE_BROWSER=true;let rehearsal=null;
 function beginRehearsal(index){
   leaveRehearsal();
@@ -11704,7 +11816,7 @@ function makeTitleWind(){
     ctx.restore();
   };
 }
-</script><script>const DISTRICT_PROLOGUE_ART="./assets/a5aa25e3581f1f43716fae63.webp";const WATCH_POST_PROLOGUE_ART="./assets/477a086ec218f21413e70fcc.webp";const PROLOGUE_SIDE_ART="./assets/c7b768d84c4266c399c5f10d.webp";const PROLOGUE_VIDEO_URI="";</script><script>const prologueCityArt=new Image();
+</script><script>const DISTRICT_PROLOGUE_ART="./assets/a5aa25e3581f1f43716fae63.webp";const WATCH_POST_PROLOGUE_ART="./assets/477a086ec218f21413e70fcc.webp";const PROLOGUE_SIDE_ART="./assets/c7b768d84c4266c399c5f10d.webp";const PROLOGUE_VIDEO_URI="";const OPENING_VIDEO_URI="./assets/04640fcf2e156487bf0a270e.mp4";</script><script>const prologueCityArt=new Image();
 const prologuePostArt=new Image();
 const prologueSideArt=new Image();
 prologueCityArt.src=DISTRICT_PROLOGUE_ART;
@@ -11881,7 +11993,6 @@ function prologueVideoScene(assetsReady,done){
   });
 }
 
-const OPENING_VIDEO_URI="./assets/opening.mp4";
 // Full-story opening film: new campaign -> film -> the written prologue.
 // Any playback problem goes straight to the prologue so the game can always start.
 function openingFilm(assetsReady){
@@ -12182,7 +12293,7 @@ const opening=[
 const ending=[
  [1,"세라. 나, 오늘 야간 근무 못 나갈 것 같아."],
  [0,"……내일도 못 나갈걸."],
- [1,"그럼 결근 신고는 해야지. 배수로에 옛날 통신기가 하나 있어.\n거기서 다른 구역에도 명단 얘길 알리자."],
+ [1,"그럼 결근 신고는 해야지. 배수로 너머 언덕에 옛날 통신기가 하나 있어.\n거기서 다른 구역에도 명단 얘길 알리자."],
  [2,"잠깐만요. 제 손바닥에 이 자국……\n아까 그 집행관의 목덜미에도 똑같은 게 있었어요."],
  [0,"……가면서 얘기하자. 리나, 길을 안내해 줘."]
 ];
