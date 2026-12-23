@@ -351,6 +351,10 @@ main:has(dialog[open]) #wheel button{pointer-events:none}
 .prologueVideoWrap{position:absolute;inset:0;background:#050a16;overflow:hidden}
 .prologueVideoWrap video{display:block;width:100%;height:100%;object-fit:cover}
 .prologueVideoWrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#060c1cf0,transparent 34%,transparent 80%,#060c1c75)}
+.openingScene{background:#000}
+.openingScene video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#curtain .openingScene .menu{position:absolute;z-index:2;top:26px;right:30px;bottom:auto;left:auto;display:flex;gap:10px;margin:0;opacity:.72;transition:opacity .2s}
+#curtain .openingScene .menu:hover,#curtain .openingScene .menu:focus-within{opacity:1}
 .cityPrologue.videoMode .cityPlayback{visibility:visible}
 .cityPrologue.videoMode .cityDialogue i{display:none}
 .cityPrologue.videoMode.paused .prologueVideoWrap video{filter:brightness(.78)}
@@ -10371,6 +10375,55 @@ function prologueVideoScene(assetsReady,done){
   });
 }
 
+const OPENING_VIDEO_URI="./assets/opening.mp4";
+// Full-story opening film: new campaign -> film -> the written prologue.
+// Any playback problem goes straight to the prologue so the game can always start.
+function openingFilm(assetsReady){
+  screen(`<section class="scene openingScene"><video playsinline preload="auto"></video><div class="menu"></div></section>`);
+  const scene=curtain.querySelector(".openingScene"),video=scene.querySelector("video");
+  let leaving=false,hiddenPause=false;
+  video.muted=muted;
+  const sound=button("",()=>{video.muted=!video.muted;label()});
+  const label=()=>{sound.textContent=video.muted?"소리 켜기":"음소거"};
+  label();
+  button("건너뛰기",leave);
+  const onHide=()=>{
+    if(!scene.isConnected){document.removeEventListener("visibilitychange",onHide);return}
+    if(document.hidden){hiddenPause=!video.paused;video.pause()}
+    else if(hiddenPause&&!leaving){hiddenPause=false;video.play().catch(()=>{})}
+  };
+  document.addEventListener("visibilitychange",onHide);
+  function leave(){
+    if(leaving)return;
+    leaving=true;document.removeEventListener("visibilitychange",onHide);
+    video.pause();
+    fadeBlack(()=>{
+      if(!scene.isConnected)return;
+      video.removeAttribute("src");video.load();
+      loadStory(illustratedPrologue);
+    },320);
+  }
+  return new Promise(resolve=>{
+    let settled=false;
+    const timer=setTimeout(fallback,12000);
+    function begin(){
+      if(settled)return;settled=true;clearTimeout(timer);
+      assetsReady?.();resolve();
+      video.play().catch(()=>{video.muted=true;label();video.play().catch(leave)});
+    }
+    function fallback(){
+      if(settled){leave();return}
+      settled=true;clearTimeout(timer);leaving=true;
+      document.removeEventListener("visibilitychange",onHide);
+      illustratedPrologue(assetsReady).then(resolve,resolve);
+    }
+    video.addEventListener("canplay",begin,{once:true});
+    video.addEventListener("error",()=>{if(!leaving)fallback()});
+    video.addEventListener("ended",leave,{once:true});
+    video.src=OPENING_VIDEO_URI;
+  });
+}
+
 function illustratedPrologue(assetsReady,done=()=>startStage(0)){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(!reduced&&typeof PROLOGUE_VIDEO_URI==="string"&&PROLOGUE_VIDEO_URI){
@@ -10475,7 +10528,7 @@ function newCampaign(){
  saveFinalChoice(null);
  checkpoint=0;chapterOpen=1;
  saveParty();saveJobs();saveStage(1);unlockStage(1);
- pickDifficulty(()=>loadStory(illustratedPrologue));
+ pickDifficulty(()=>loadStory(openingFilm));
 }
 function screen(content){
  cancelFormation();playing=false;modal.close();advance=null;
