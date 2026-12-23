@@ -777,6 +777,49 @@ footer{height:168px;padding:0 0 19px;background:linear-gradient(transparent,#081
 #curtain .speech.hubGuest p{width:100%;max-width:1190px}
 #curtain .speech.hubGuest i{right:48px}
 #curtain .hubBust{border-color:#d9b877;box-shadow:0 0 0 4px #b8925f40;background:radial-gradient(ellipse at 49% 32%,#5b7aa6,#1b2a4a 68%)}
+/* 마을: 장소 고르기 */
+.town .townDip{position:absolute;inset:0;z-index:1;background:#0b1024;opacity:0;pointer-events:none;transition:opacity .28s}
+.town.dipped .townDip{opacity:1}
+.town .townPlaces,.town .townPurse{display:none}
+.town.mapping .townPlaces{display:block}
+.town:not(.mapping) .hubNotes{display:none}
+#curtain .town .townPlace{position:absolute;z-index:2;transform:translate(-50%,-100%);display:block;padding:8px 18px 9px;border:2px solid #ffdf80;border-radius:10px;background:#101d3cee;color:#fff;text-align:center;white-space:nowrap;line-height:1.3;height:auto;min-height:0}
+#curtain .town .townPlace:after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid #0000;border-top-color:#ffdf80;border-bottom:0}
+.town .townPlace b{font-size:25px}
+#curtain .town button small,#curtain .town .townTrain small{margin:0;letter-spacing:0;text-shadow:none;font-weight:500;line-height:1.35}
+#curtain .town .townPlace small{display:block;font-size:18px;color:#cfdcf5}
+.town .townPlace i{position:absolute;right:-13px;top:-15px;width:30px;height:30px;border-radius:50%;background:#e2542f;color:#fff;font:900 20px/30px Pre,sans-serif}
+.town .townPlace i:before{content:"!"}
+.town .townPlace.seen{border-color:#8fa3c8}
+.town .townPlace.seen i{background:#2d8a5f}.town .townPlace.seen i:before{content:"✓"}
+.town .townPlace.exit i{display:none}
+.town .ready .townPlace.exit{box-shadow:0 0 22px #ffd45e}
+#curtain .town .townPlace:hover,#curtain .town .townPlace:focus-visible{z-index:3;background:#ffe3a6;color:#16283f;outline:none}
+#curtain .town .townPlace:hover small,#curtain .town .townPlace:focus-visible small{color:#3c4a63}
+.town.mapping .townPurse,.town.shopping .townPurse{display:flex;position:absolute;z-index:2;left:34px;bottom:26px;gap:18px;padding:10px 20px;background:#0b1530d9;border:1px solid #d6ac6e88;border-radius:8px;font-size:19px;color:#dbe6fa}
+.town .townPurse b{color:#ffe28a}
+.town.mapping .hubHint{left:auto;right:34px;transform:none}
+.town .townPanel{position:absolute;z-index:5;right:44px;top:84px;width:800px;max-height:790px;overflow:auto;padding:24px 30px;background:#101d3c;border:2px solid #ffdf80;border-radius:12px;color:#fff}
+.town .townPanel[hidden]{display:none}
+.town .townPanel h3{margin:0;font-size:30px;color:#ffe28a}
+.town .townNote{margin:8px 0 14px;font-size:20px;line-height:1.5;color:#dbe6fa}.town .townNote b{color:#ffe28a}
+.town .townList{display:grid;gap:11px}
+#curtain .town .townItem{display:grid;grid-template-columns:1fr auto;gap:3px 14px;width:100%;padding:12px 18px;border:2px solid #6f86b4;border-radius:9px;background:#1a2b54;color:#fff;font-size:20px;line-height:1.4;text-align:left;word-break:keep-all}
+.town .townItem b{font-size:24px}.town .townItem em{font-style:normal;color:#ffe28a}
+.town .townItem span,.town .townItem small{grid-column:1/-1;color:#d5e1f8;font-size:20px}
+.town .townItem .goal{color:#fff;font-weight:700}#curtain .town .townItem small{font-size:18px;color:#a9d8c4}
+#curtain .town .townItem.chosen{border-color:#ffd45e;background:#3a3a55}
+#curtain .town .townPanel button[aria-disabled=true]{opacity:.5}
+#curtain .town .townPanel button:hover,#curtain .town .townPanel button:focus-visible{outline:3px solid #ffe3a6;outline-offset:1px}
+.town .townTrain{display:grid;grid-template-columns:76px 1fr 66px 66px;gap:12px;align-items:center;padding:9px 12px;border-radius:9px;background:#1a2b54;font-size:20px}
+.town .townTrain img{width:76px;height:76px;object-fit:cover;object-position:50% 8%;border-radius:8px;background:#2b3f70}
+.town .townTrain b{font-size:23px}.town .townTrain em{font-style:normal;color:#ffe28a}
+.town .townTrain .bar{height:9px;margin:5px 0;border-radius:5px;background:#0b1530;overflow:hidden}.town .townTrain .bar i{display:block;height:100%;background:#7fe3b4}
+#curtain .town .townTrain small{display:block;font-size:18px;color:#cfdcf5}
+#curtain .town .townTrain button{padding:0;height:58px;text-align:center;font-size:32px}
+.town .townFoot{display:flex;justify-content:flex-end;gap:12px;margin-top:16px}
+#curtain .town .townFoot button{padding:16px 34px;font-size:26px}
+#intro .townBrief{color:#ffe9b8}#intro .townBrief b{color:#ffd45e;margin-right:8px}
 /* 엔딩 */
 #curtain .ending.scene{background:#04060d}
 .endingPlates,.endingShade{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -3897,13 +3940,13 @@ const comrades=(battle,member)=>battle.preview?null:battle.units.find(v=>!v.team
 function talentAttack(battle,u,v,combo,rear){
   if(battle.preview||u.team)return 1;
   const chief=comrades(battle,0);
-  return (chief&&chief!==u&&dist(square(chief),square(u))<=2?1.08:1)*
+  return (battle.clock<45&&townGear("stone")?1.15:1)*(chief&&chief!==u&&dist(square(chief),square(u))<=2?1.08:1)*
     (u.member===2&&combo>1?1.15:1)*(u.member===SORA_ID&&rear?1.15:1);
 }
 // 아군이 받는 피해 배수: 난이도, 직업 특기, 곁에 선 동료의 특기
 function talentGuard(battle,u,v){
   if(battle.preview||v.team)return 1;
-  let k=enemyForce();
+  let k=enemyForce()*(battle.clock<45&&townGear("blanket")?.85:1);
   if(jobs[v.member]==="전사"&&u&&!behind(u,v))k*=.9;
   const beside=w=>w&&w!==v&&dist(square(w),square(v))===1;
   const rina=comrades(battle,1),yujin=comrades(battle,3);
@@ -3918,6 +3961,7 @@ function standFast(battle,v,damage){
   return v.hp-1;
 }
 function talentReact(battle,v){
+  townBread(battle,v);
   if(battle.preview||v.team||battle.mikaUsed||!v.hp||v.hp>=v.max*.5)return;
   const mika=comrades(battle,MIKA_ID);
   if(!mika)return;
@@ -3999,6 +4043,7 @@ const LEVEL_LINES=["힘이 차오르는 게 느껴져요.","나, 조금 강해�
 function gainExp(i,n,why){
   if(!tally||tally.done||i>3||n<=0)return;
   const u=game.units[i];if(!u.hp)return;
+  if(townGear("candy"))n=Math.round(n*1.2);
   const p=party[u.member],previousLv=p.lv;p.exp+=n;tally.exp[i]+=n;
   floatText(u,"EXP +"+n,"#9ff7c9",17,34,.9,why==="kill"?22:0);
   while(p.exp>=expNeed(p.lv)){
@@ -4091,6 +4136,7 @@ function endBattle(){
       tally.reserve={count:waiting.length,gain};saveParty();
     }
   }
+  tally.town=settleTown();
   tally.done=true;
   unlockStage(curStage+2);
   tally.rank=battleRank();tally.mvp=mvpIndex();
@@ -4106,7 +4152,7 @@ function showResult(){
   const t=Math.floor(game.clock),time=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
   box.innerHTML=`<div class="win"><small class="stage">${stageNow().id}　${stageNow().title}</small><h1>VICTORY</h1><div class="rank r${tally.rank}"><small>평가</small><b>${tally.rank}</b></div>
     <p class="sum">전투 시간 ${time} · 난이도 ${DIFFICULTIES[difficulty].label}${tally.rank==="S"?"":"<br>"+rankGuide()}</p>
-    <div class="rcards"></div>${tally.reserve?`<p class="reserveExp">대기 인원 ${tally.reserve.count}명 · 훈련 EXP 각 +${tally.reserve.gain}</p>`:""}<div class="menu"></div></div>`;
+    <div class="rcards"></div>${tally.reserve?`<p class="reserveExp">대기 인원 ${tally.reserve.count}명 · 훈련 EXP 각 +${tally.reserve.gain}</p>`:""}${(tally.town??[]).map(t=>`<p class="reserveExp">${t}</p>`).join("")}<div class="menu"></div></div>`;
   const cards=box.querySelector(".rcards");
   const bars=[];
   for(let i=0;i<4;i++){
@@ -4166,7 +4212,7 @@ function battleIntro(then,positioned=false){
     <div class="core"><small>${st.id}　${st.title}</small><h1>전투 개시</h1>
     <dl><div class="w"><dt>승리 조건</dt><dd>${st.win}</dd></div>
     <div class="l"><dt>패배 조건</dt><dd>${st.lose}</dd></div></dl>
-    <p>${limit}</p>${learnCue}</div><button class="skip" hidden>전투 시작</button>`;
+    <p>${limit}</p>${learnCue}${townBrief()}</div><button class="skip" hidden>전투 시작</button>`;
   box.setAttribute("aria-label","전투 준비");
   box.setAttribute("role","dialog");
   box.setAttribute("aria-modal","true");
@@ -9939,55 +9985,7 @@ const INTERLUDES={
     [3,"수문 밖에 천막촌이 있다는 기록은 없었습니다. 기록에 없는 사람들이겠군요."],
     [1,"그럼 우리랑 같은 처지네. 9구역으로 가는 길부터 물어보자."],
     [0,"각자 숨 돌리고, 아는 걸 모아 와. 해가 다 뜨기 전에 출발한다."]],
-  talk:[
-    {who:"elder",name:"우물가 할머니",at:"well",note:"언덕 위 불빛이 9구역 중계소다. 매일 밤 누군가 켜 둔다.",
-      lines:[
-        ["npc","물부터 마셔. 벽 안에서 나온 사람들은 꼭 목이 말라 있더라고."],
-        [0,"고맙습니다. 저희는…… 7구역에서 왔습니다."],
-        ["npc","번호는 됐어. 여기선 그런 거 안 물어. 이름이 뭐야?"],
-        [0,"세라입니다. 이쪽은 리나, 하린, 유진."],
-        ["npc","그래, 세라. 저 언덕 위에 불빛 하나 보이지? 9구역 중계소야. 밤마다 누가 꼭 켜 놔. 아직 안 자고 기다린다는 뜻이지."]],
-      again:[["npc","물통 채워 가. 언덕길은 생각보다 길어."]]},
-    {who:"man",name:"노점 주인",at:"stall",note:"그저께 밤, 9구역 사람 열한 명이 한꺼번에 끌려갔다. 기록에는 '폐기'라고만 적혔다.",
-      lines:[
-        ["npc","빵 있어. 돈은 됐고, 소식이랑 바꾸자. 벽 안은 요즘 어때?"],
-        [1,"사람 이름이 명단에서 지워져요. 어제까지 옆에서 일하던 사람이요."],
-        ["npc","……여기도 똑같아. 그저께 밤에 9구역에서 열한 명이 한꺼번에 실려 갔어. 방송은 '폐기'래. 사람한테 폐기가 뭐야."],
-        [1,"무전에서 들은 열한 명이 그 사람들이구나."],
-        ["npc","트럭은 비어서 돌아왔는데 바퀴 자국은 깊었다더라. 난 그 사람들, 어딘가에 내려졌다고 봐."]],
-      again:[["npc","하나 더 가져가. 저 빨간 머리 아가씨, 아까부터 세 개째 보고만 있더라."]]},
-    {who:"lamp",name:"등불지기",at:"right",note:"집행관들이 전파 잡는 기계를 들고 언덕으로 올라갔다. 높은 곳을 먼저 차지하면 유리하다.",
-      lines:[
-        ["npc","쉿. 불빛 낮춰. 한 시간 전에 집행관들이 언덕으로 올라갔어."],
-        [3,"몇 명이었습니까? 장비는요."],
-        ["npc","어두워서 다는 못 셌어. 귀에 대는 기계랑 긴 안테나를 들고 있었어. 뭘 엿듣는 사람들 같았어."],
-        [3,"감청반입니다. 언덕 위를 먼저 차지하면 아래가 전부 내려다보입니다. 거꾸로, 저희가 올라가면 저희가 유리합니다."],
-        ["npc","올라갈 거면 무사히 내려와. 나, 매일 여기서 등불 세거든. 하나라도 줄면 싫어."]],
-      again:[["npc","오늘은 네 개 더 세어 둘게. 너희 거."]]},
-    {who:"kid",name:"천막촌 아이",at:"center",
-      lines:[
-        ["npc","누나 손, 왜 빨개? 뜨거워?"],
-        [2,"어…… 조금. 만지면 안 돼. 나도 이게 뭔지 잘 모르거든."],
-        ["npc","우리 할머니는 손 시린 사람한테 그런 손이 좋대."],
-        [2,"……그래? 그럼 할머니 손은 내가 잡아 드려도 되겠다."],
-        ["npc","응! 근데 누나, 하늘 처음 봐? 계속 위만 보고 걷다가 아까 넘어졌잖아."],
-        [2,"그, 그건 비밀이야!"]],
-      again:[["npc","저기 별 하나 남았다. 해 뜨면 없어지는 거 아니래. 안 보이는 거래."]]},
-    {spot:"게시판",at:"board",
-      lines:[
-        [1,"사람 찾는 종이다. ……열한 장이 나란히 붙어 있어."],
-        [1,"'키 큰 편', '왼손잡이', '노래를 못함'. 번호는 하나도 없고 전부 이런 말뿐이야."],
-        [0,"그게 맞지. 찾는 사람은 번호로 기억하지 않으니까."],
-        [1,"맨 아래 종이엔 누가 작은 별을 그려 놨어. 아이가 그린 것 같아."]]},
-    {who:2,at:"m1",name:"하린",lines:[
-        [2,"대장님. 초소에서 그 집행관이 한 말, 계속 생각나요. 저도 코어로 돌아가게 된다는 거요."],
-        [0,"돌아가고 싶어?"],
-        [2,"아니요! 전 여기가 좋아요. 빵도 있고…… 하늘도 있고요."],
-        [0,"그럼 됐어. 네가 고른 거니까, 나머지는 같이 지키면 돼."]]},
-    {who:3,at:"m2",name:"유진",lines:[
-        [3,"벽을 등지고 있으니 이상합니다. 늘 지키던 쪽이었는데요."],
-        [0,"후회해?"],
-        [3,"아닙니다. 다만 근무 일지를 안 써도 되니 손이 심심하군요. 대신 이 사람들 얼굴을 외워 두고 있습니다."]]}],
+  talk:[],   // 1막 거점은 마을 방식이다: town-story.js의 TOWNS
   leave:[
     [1,"통신기 챙겼어. 언덕에 가까워지면 그 9구역 목소리가 다시 잡힐 거야."],
     [0,"불빛이 방금 깜빡였어. 기다리는 사람이 있다는 거야. 가자."]]},
@@ -10329,6 +10327,498 @@ const INTERLUDES={
     [1,"하늘 끝이 밝아져. 우리, 매번 이 시간에 움직이네."],
     [0,"그래서 이름이 여명이잖아. 마지막 문이야. 같이 열자."]]}
 };
+// ── 마을: 장소를 골라 들어가는 거점(파랜드 택틱스식). 모든 장소에 볼거리나 할 일이 있다. ──
+// 장면 대본: [화자,대사] 또는 {go:{누구:[x,y]},run} {mood:[누구,"!"]} {hop:누구} {face:{누구:방향}} {shake:누구} {wait:ms}
+const TOWNS={
+1:{start:[640,745],camp:{elder:[838,640],man:[470,640],lamp:[1168,700],kid:[985,690]},
+  cast:{elder:{name:"우물가 할머니",folk:0},man:{name:"노점 주인",folk:1},lamp:{name:"등불지기",folk:2},kid:{name:"천막촌 아이",folk:3}},
+  leave:[
+    [1,"통신기 챙겼어. 언덕에 가까워지면 그 9구역 목소리가 다시 잡힐 거야."],
+    [2,"저 빵 부스러기 묻었어요? 안 묻었죠?"],
+    [3,"왼쪽 볼입니다."],
+    [0,"불빛이 방금 깜빡였어. 기다리는 사람이 있다는 거야. 가자."]],
+  places:[
+    {id:"well",name:"우물가",tip:"할머니에게 9구역 이야기를 듣는다",mark:[738,566],to:"well",view:[400,371,1.7],main:true,
+      note:"언덕 위 불빛이 9구역 중계소다. 매일 밤 누군가 켜 둔다.",
+      cast:{elder:[838,668,1],0:[1010,742,1],1:[1090,700,1],2:[1180,745,1],3:[1255,700,1]},
+      scene:[
+        {mood:[2,"!"]},[2,"물이다! 대장님, 바깥에 물이 있어요!"],
+        {go:{2:[905,724]},run:true},{hop:2},
+        ["elder","천천히 마셔. 벽 안에서 나온 사람들은 꼭 목이 말라 있더라고."],
+        {mood:[2,"?"]},[2,"근데 할머니, 이거 버튼이 어디 있어요?"],
+        ["elder","버튼?"],
+        [2,"물 나오는 버튼이요. 안에서는 벽을 누르면 나왔거든요."],
+        {mood:["elder","…"]},["elder","……줄을 당겨. 두 손으로."],
+        {shake:2},[2,"으으으응……! 물이, 이렇게, 무거운 거였어요?!"],
+        {go:{3:[960,700]}},[3,"제가 하겠습니다."],{shake:3},{mood:[3,"땀"]},[3,"……무겁군요."],
+        {mood:[1,"♪"]},[1,"경비대 최고의 방패가 두레박에 졌어."],
+        {go:{0:[930,752]}},[0,"고맙습니다, 할머니. 저희는 7구역에서 왔습니다. 저는 경비대 번호로……"],
+        ["elder","번호는 됐어. 여기선 그런 거 안 물어. 이름이 뭐야?"],
+        {mood:[0,"…"]},[0,"……세라입니다. 이쪽은 리나, 하린, 유진."],
+        ["elder","그래, 세라. 좋은 이름이네. 누가 지어 줬어?"],
+        [0,"그건…… 물어본 적이 없습니다."],
+        ["elder","그럼 살면서 천천히 알아봐. 이름은 도망 안 가."],
+        {face:{elder:0,0:2}},["elder","저 언덕 위에 불빛 하나 보이지? 9구역 중계소야. 밤마다 누가 꼭 켜 놔. 아직 안 자고 기다린다는 뜻이지."],
+        {mood:[1,"!"]},[1,"무전에서 들은 그 목소리야. 9구역까지 오라던."],
+        [0,"그럼 우리를 기다리는 불일지도 모르겠네."]],
+      again:[
+        ["elder","물통은 채웠어? 언덕길은 생각보다 길어."],{hop:2},[2,"이제 혼자서도 당길 수 있어요! 반 통까지는요!"],
+        ["kid","언니 손, 왜 빨개? 뜨거워?"],
+        [2,"어…… 조금. 만지면 안 돼. 나도 이게 뭔지 잘 모르거든."],
+        ["kid","우리 할머니는 손 시린 사람한테 그런 손이 좋대."],
+        {mood:[2,"!"]},[2,"……그래? 그럼 할머니 손은 내가 잡아 드려도 되겠다."],
+        {hop:"kid"},["kid","응! 근데 언니, 하늘 처음 봐? 계속 위만 보고 걷다가 아까 넘어졌잖아."],
+        {mood:[2,"땀"]},[2,"그, 그건 비밀이야!"]]},
+    {id:"stall",name:"빵 노점",tip:"다음 전투에 쓸 물건을 고른다",mark:[455,488],to:"stall",view:[240,345,1.7],panel:"shop",
+      note:"그저께 밤, 9구역 사람 열한 명이 한꺼번에 끌려갔다. 방송은 '폐기'라고 했다.",
+      cast:{man:[560,640,0],2:[690,690,1],1:[960,700,1],0:[1050,660,1]},
+      scene:[
+        {mood:[2,"♥"]},[2,"……"],
+        ["man","아가씨, 그 빵 벌써 다섯 번째 쳐다보는 거 알아?"],
+        {hop:2},[2,"보, 보기만 했어요! 냄새도 조금만 맡았어요!"],
+        {go:{1:[780,705]}},[1,"미안해요. 얘가 배급 말고 다른 음식은 처음 봐서요."],
+        {mood:["man","…"]},["man","……빵을 처음 봐? 그럼 이건 그냥 가져가."],
+        {mood:[2,"!"]},{go:{2:[635,672]},run:true},[2,"진짜요?! 이거 진짜 제 거예요? 번호 안 적어도 돼요?"],
+        {wait:350},{mood:[2,"♥"]},{hop:2},[2,"따뜻해! 리나 언니, 이거 안이 비어 있어요! 불량품이에요?"],
+        [1,"그건 원래 그런 거야. 나도 라디오에서 들었어."],
+        {go:{0:[870,665]}},[0,"값은 치르겠습니다. 초소에서 챙겨 온 보급품이 있어요."],
+        ["man","그거면 충분해. 돈보다 낫지. 그리고 소식도 하나 주고. 벽 안은 요즘 어때?"],
+        [1,"사람 이름이 명단에서 지워져요. 어제까지 옆에서 일하던 사람이요."],
+        {mood:["man","…"]},["man","……여기도 똑같아. 그저께 밤에 9구역에서 열한 명이 한꺼번에 실려 갔어. 방송은 '폐기'래. 사람한테 폐기가 뭐야."],
+        ["man","트럭은 비어서 돌아왔는데 바퀴 자국은 깊었다더라. 난 그 사람들, 어딘가에 내려졌다고 봐."],
+        [0,"……찾겠습니다. 이름을 아는 데까지 전부요."],
+        ["man","그럼 든든하게 챙겨 가. 골라 봐."]],
+      again:[["man","또 왔네. 빨간 머리 아가씨, 이번엔 몇 번 쳐다볼 거야?"],{mood:[2,"땀"]},[2,"안 볼게요! 눈 감고 있을게요!"]]},
+    {id:"board",name:"게시판",tip:"천막촌 사람들의 부탁을 듣는다",mark:[1228,590],to:"board",view:[655,371,1.7],panel:"favor",
+      note:"집행관들이 전파 잡는 기계를 들고 언덕으로 올라갔다. 높은 곳을 먼저 차지하면 유리하다.",
+      cast:{kid:[1010,690,0],lamp:[1330,720,1],1:[860,735,0],0:[780,700,0]},
+      scene:[
+        {go:{1:[1085,725]}},[1,"사람 찾는 종이야. ……열한 장이 나란히 붙어 있어."],
+        [1,"'키 큰 편', '왼손잡이', '노래를 못함'. 번호는 하나도 없고 전부 이런 말뿐이야."],
+        {go:{0:[930,735]}},[0,"그게 맞지. 찾는 사람은 번호로 기억하지 않으니까."],
+        {mood:["kid","!"]},["kid","언니들, 이거 내가 붙였다! 풀도 내가 만들었어!"],
+        {hop:"kid"},["kid","근데 손이 붙었어. 어제부터."],
+        {mood:[1,"땀"]},[1,"……어제부터?"],
+        {go:{lamp:[1240,735]},run:true},["lamp","쉿! 불빛 낮춰요. 한 시간 전에 집행관들이 언덕으로 올라갔어요."],
+        {mood:[0,"!"]},[0,"몇 명이었습니까?"],
+        ["lamp","어두워서 다는 못 셌어요. 귀에 대는 기계랑 긴 안테나를 들고 있었어요. 뭘 엿듣는 사람들 같았어요."],
+        [0,"감청반이군요. 언덕 위를 먼저 차지하면 아래가 전부 보입니다. 거꾸로, 우리가 올라가면 우리가 유리하고요."],
+        ["lamp","올라갈 거면 꼭 다 같이 내려와요. 나, 매일 밤 등불을 세거든요. 하나라도 줄면 잠이 안 와요."],
+        ["kid","나도 부탁 있어! 나도!"],{hop:"kid"},
+        [1,"인기 많네, 대장님. 게시판에 적힌 것부터 볼까?"]],
+      again:[["kid","언니, 손 떨어졌다! 물에 담그니까 떨어졌어!"],{mood:[1,"♪"]},[1,"다행이다. 풀은 이제 조금만 쓰자."]]},
+    {id:"tent",name:"빌린 천막",tip:"동료와 쉬면서 경험치를 나눈다",mark:[628,392],to:"m1",view:[430,235,1.8],panel:"train",
+      cast:{3:[1050,520,1],2:[850,515,0],1:[770,545,0],0:[1180,560,1]},
+      scene:[
+        [1,"천막은 빌렸는데 담요가 하나야. 사람은 넷이고."],
+        {mood:[2,"!"]},[2,"제가 데우면 되잖아요! 손 이렇게 하고……"],{wait:300},{mood:[2,"땀"]},
+        [2,"……어, 담요에서 연기 나요."],
+        {hop:1},[1,"꺼! 꺼! 하나뿐이라고 했잖아!"],
+        {go:{0:[915,575]},run:true},[0,"하린, 날 봐. 숨 쉬고. 천천히."],
+        {wait:500},[2,"……됐다. 꺼졌어요. 구멍은 조금 났는데."],
+        [1,"환기도 되고 좋네."],
+        {mood:[3,"…"]},[0,"유진, 거기 서 있지 말고 들어와. 오늘 하루 종일 섰잖아."],
+        [3,"습관입니다. 벽을 등지고 있으니 이상하군요. 늘 지키던 쪽이었는데요."],
+        [0,"후회해?"],
+        [3,"아닙니다. 근무 일지를 안 쓰니 손이 심심할 뿐입니다. 대신 이 사람들 얼굴을 외우고 있습니다."],
+        {go:{2:[985,530]}},[2,"유진 언니, 저는요? 제 얼굴도 외웠어요?"],
+        [3,"하린은 외울 필요가 없습니다. 볼에 빵이 묻은 사람을 찾으면 됩니다."],
+        {hop:2},{mood:[1,"♪"]},[1,"유진이 농담을 했어. 방금 들었지? 역사적인 밤이야."],
+        [2,"대장님, 초소에서 그 집행관이 한 말요. 제가 결국 코어로 돌아가게 된다는 거."],
+        [0,"돌아가고 싶어?"],
+        [2,"아니요! 여기가 좋아요. 빵도 있고…… 하늘도 있고요."],
+        [0,"그럼 됐어. 네가 고른 거니까, 나머지는 같이 지키면 돼."],
+        {wait:300},[0,"자, 해 뜰 때까지 오늘 싸움을 되짚어 보자. 누구부터 봐 줄까?"]],
+      again:[{mood:[3,"…"]},[3,"담요 구멍은 꿰맸습니다. 별 모양으로 나 있어서 그대로 두자는 의견이 많았습니다."]]}]}
+};
+// 노점 물건: 다음 전투 한 번. 지면 그대로 남는다.
+const TOWN_GOODS={
+  bread:{name:"따뜻한 빵",cost:2,info:"동료 한 명이 처음으로 체력 절반 아래가 되면 바로 25% 회복"},
+  stone:{name:"숫돌",cost:3,info:"전투 시작 45초 동안 아군 공격 피해 15% 증가"},
+  blanket:{name:"두꺼운 담요",cost:3,info:"전투 시작 45초 동안 아군이 받는 피해 15% 감소"},
+  candy:{name:"별사탕",cost:2,info:"이번 전투에서 얻는 경험치 20% 증가"}
+};
+// 부탁: 다음 전투에서 이기면 결과가 정해진다. mail은 성공했을 때 다음 거점에 도착하는 소식.
+const TOWN_FAVORS={
+  1:[
+    {id:"lamp",who:"등불지기",title:"등불은 하나도 줄지 않게",goal:"다음 전투에서 아무도 쓰러지지 않고 승리",test:()=>game.units.slice(0,4).every(u=>u.hp),exp:60,
+      ask:"매일 밤 세는 등불에 네 개를 더할게요. 네 개 다 돌아와 줘요.",
+      mail:[1,"천막촌에서 쪽지가 왔어. '등불 네 개, 전부 확인. 오랜만에 푹 잤어요.'"]},
+    {id:"bread",who:"노점 주인",title:"빵이 식기 전에",goal:act=>"다음 전투를 "+clockText(townPar(act))+" 안에 승리",test:act=>game.clock<=townPar(act),exp:50,
+      ask:"한 판 더 구워 둘게. 식기 전에 끝내고 가져가.",
+      mail:[2,"노점 아저씨가 빵을 보냈어요! 아직 따뜻해요! ……하나는 오는 길에 없어졌대요. 제가 그런 거 아니에요."]},
+    {id:"fire",who:"천막촌 아이",title:"빨간 언니 불꽃 보여 줘",goal:"다음 전투에서 하린이 적을 한 명 이상 쓰러뜨리기",test:()=>game.units.some((u,i)=>i<4&&u.member===2&&tally.kills[i]>0),exp:40,
+      ask:"언덕에서 반짝하면 나 여기서 볼 거야! 안 자고 볼 거야!",
+      mail:[2,"그 꼬마가 그림을 보냈어요. 이거…… 저예요? 머리가 불이고 팔이 네 개인데요?"]}]
+};
+// ── 마을 진행: 지도에서 장소를 고르고, 장소마다 상황극과 할 일이 있다 ──
+const TOWN_KEY="eve.town.v1",TOWN_BAG=2;
+const freshTown=()=>({supplies:0,pool:0,goods:[],favor:null,mail:[],visits:{}});
+let town=freshTown();
+try{
+  const s=JSON.parse(localStorage.getItem(TOWN_KEY));
+  if(s&&typeof s==="object")town={supplies:Math.max(0,s.supplies|0),pool:Math.max(0,s.pool|0),
+    goods:(Array.isArray(s.goods)?s.goods:[]).filter(id=>Object.hasOwn(TOWN_GOODS,id)).slice(0,TOWN_BAG),
+    favor:TOWN_FAVORS[s.favor?.act]?.some(f=>f.id===s.favor.id)?s.favor:null,
+    mail:Array.isArray(s.mail)?s.mail.filter(l=>Array.isArray(l)&&typeof l[1]==="string"):[],
+    visits:s.visits&&typeof s.visits==="object"?s.visits:{}};
+}catch{}
+function saveTown(){if(!rehearsal)try{localStorage.setItem(TOWN_KEY,JSON.stringify(town))}catch{}}
+function clearTown(){town=freshTown();saveTown()}
+// 준비물과 부탁은 새로 나아가는 전투에만 쓴다. 다시 하기·연습 전투에서는 줄지도 듣지도 않는다.
+const townLive=()=>!rehearsal&&chapterOpen===curStage+1;
+const townGear=id=>townLive()&&town.goods.includes(id);
+const favorStage=act=>STAGES.findIndex(s=>s.act===act+1);
+const townPar=act=>Math.ceil(stagePar(STAGES[favorStage(act)])*1.4/10)*10;
+const favorText=(f,act)=>typeof f.goal==="function"?f.goal(act):f.goal;
+const liveFavor=()=>townLive()&&town.favor&&favorStage(town.favor.act)===curStage?TOWN_FAVORS[town.favor.act].find(f=>f.id===town.favor.id):null;
+function townBread(battle,v){
+  if(battle.preview||v.team||battle.breadUsed||!v.hp||v.hp>=v.max*.5||!townGear("bread"))return;
+  battle.breadUsed=true;
+  const n=Math.min(v.max-v.hp,Math.round(v.max*.25));
+  v.hp+=n;battle.effect("heal",v,{damage:n});
+  floatText(v,"따뜻한 빵 +"+n,"#ffe0a0",22,36,1.4,20);
+}
+function townBrief(){
+  if(!townLive())return "";
+  const f=liveFavor(),bag=town.goods.map(id=>TOWN_GOODS[id].name).join(", ");
+  return (f?`<p class="townBrief"><b>부탁</b> ${favorText(f,town.favor.act)}</p>`:"")+(bag?`<p class="townBrief"><b>준비물</b> ${bag}</p>`:"");
+}
+function trainMember(list,id,n){
+  const m=list[id],from=m.lv;m.exp+=n;
+  while(m.exp>=expNeed(m.lv)){m.exp-=expNeed(m.lv);m.lv++}
+  return m.lv-from;
+}
+// 처음 이긴 전투의 뒷정리: 부탁 결과, 쓴 준비물, 다음 거점에서 쓸 보급품
+function settleTown(){
+  if(!townLive())return [];
+  const said=[],f=liveFavor(),rank=battleRank(),act=stageNow().act||1;
+  if(f){
+    if(f.test(town.favor.act)){
+      const crew=availableMembers(curStage);
+      for(const id of crew)trainMember(party,id,f.exp);
+      town.mail.push(f.mail);said.push(`부탁 성공 · ${f.title} — 모두 EXP +${f.exp}`);saveParty();
+    }else said.push(`이루지 못한 부탁 · ${f.title}`);
+    town.favor=null;
+  }
+  town.goods=[];
+  if(TOWNS[act]){
+    const got=rank==="S"?2:1,exp=rank==="S"?40:rank==="A"?30:20;
+    town.supplies+=got;town.pool+=exp;said.push(`보급품 +${got} · 훈련 EXP +${exp} (막이 끝나면 거점에서 써요)`);
+  }
+  saveTown();return said;
+}
+async function playTown(act,done,assetsReady,preview=false){
+  const hub=INTERLUDES[act],plan=TOWNS[act],map=HUB_MAPS[hub.art];
+  // 미리보기는 연습용 주머니와 성장 기록을 따로 써서 저장을 건드리지 않는다
+  const bag=preview?{...freshTown(),supplies:6,pool:100}:town,roll=preview?party.map(p=>({...p})):party;
+  const keep=()=>{if(!preview){saveTown();saveParty()}};
+  if(!bag.visits[act]){bag.visits[act]={seen:[]};if(!preview){bag.supplies+=3;bag.pool+=100}keep()}
+  const seen=bag.visits[act].seen;
+  const ys=map.floor.flat().map(p=>p[1]),low=Math.min(...ys),high=Math.max(...ys);
+  const scale=y=>map.scale[0]+(map.scale[1]-map.scale[0])*clamp((y-low)/(high-low));
+  screen(`<section class="scene hub town entering"><canvas width="1600" height="900" tabindex="0" aria-label="${hub.place}"></canvas>
+    <div class="townDip"></div><div class="caption">${hub.place}</div>
+    <aside class="hubNotes"><h3></h3><ol></ol></aside>
+    <nav class="townPlaces" aria-label="갈 곳"></nav><div class="townPurse"></div>
+    <div class="hubHint" role="status"></div><div class="townPanel" hidden></div>
+    ${sceneDialogueMarkup}<div class="menu"></div>
+    <div class="hubAsk" role="dialog" aria-label="출발 확인" hidden><p></p><div><button type="button"></button><button type="button"></button></div></div>
+    <div class="placeCard"><small>${hub.sub}</small><b>${hub.place}</b></div></section>`);
+  const scene=curtain.querySelector(".town"),$t=q=>scene.querySelector(q),canvas=$t("canvas"),c=canvas.getContext("2d");
+  const speech=$t(".speech"),hint=$t(".hubHint"),ask=$t(".hubAsk"),panel=$t(".townPanel"),places=$t(".townPlaces");
+  const art=loadArt(HUB_ART[hub.art]);
+  const crew=[0,1,2,3,...(act>=2?[4]:[]),...(act>=3?[5]:[]),...(act>=5?[6]:[])];
+  const party0=[[0,0],[-46,22],[46,16],[-92,2],[92,-6],[-24,46],[30,44]];
+  const folk={};
+  for(const id of crew)folk[id]={who:id,look:id,name:names[id]};
+  for(const [key,p] of Object.entries(plan.cast))folk[key]={...p,key};
+  const home=()=>{
+    crew.forEach((id,i)=>Object.assign(folk[id],{x:plan.start[0]+party0[i][0],y:plan.start[1]+party0[i][1],dir:i===1?0:i%2,goal:null,moving:false,hidden:false}));
+    for(const [key,[x,y]] of Object.entries(plan.camp))Object.assign(folk[key],{x,y,dir:x>800?1:0,goal:null,moving:false,hidden:false});
+  };
+  home();
+  let mode="arrive",place=null,cut=null,talking=null,wake=null,leaving=false,last=0,now0=0;
+  let cam={x:0,y:0,z:1},shot=null;
+  const speaker=id=>typeof id==="string"?"npc":id;
+  const lines=[...bag.mail,...hub.arrive,...plan.leave,...plan.places.flatMap(p=>[...p.scene,...(p.again??[])])].filter(Array.isArray);
+  const showLine=sceneDialogue(scene,lines.map(([id,...r])=>[speaker(id),...r]),()=>null);
+  const bust=document.createElement("canvas");
+  bust.className="enemyBust hubBust";bust.width=bust.height=156;bust.hidden=true;bust.setAttribute("aria-hidden","true");
+  speech.prepend(bust);
+  const alive=()=>scene.isConnected&&!leaving;
+  const poke=()=>{const w=wake;wake=null;w?.()};
+  // 정한 시간이 지나거나 화면을 누르면 풀린다. ms가 없으면 누를 때까지 기다린다.
+  const hold=ms=>new Promise(done=>{
+    const timer=ms==null?0:setTimeout(()=>{if(wake===end)wake=null;done()},ms);
+    const end=()=>{clearTimeout(timer);done()};wake=end;
+  });
+  function quiet(){
+    talking=null;speech.hidden=true;$t(".broadcast").hidden=true;scene.classList.remove("talking");
+    for(const f of scene.querySelectorAll(".figure"))f.hidden=true;
+  }
+  function sayLine([id,text,label]){
+    talking=id;scene.classList.add("talking");showLine(speaker(id),text,label);
+    const guest=typeof id==="string";
+    bust.hidden=!guest;speech.classList.toggle("hubGuest",guest);
+    if(!guest)return;
+    const p=folk[id],b=bust.getContext("2d"),[sx,sy,w,h]=FIXTURE_CELLS["folk"+p.folk+"0"],k=p.folk===3?2:1.75;
+    b.clearRect(0,0,156,156);b.imageSmoothingQuality="high";b.drawImage(fixtureSheet,sx,sy,w,h,78-w*k/2,18,w*k,h*k);
+    speech.querySelector("b").textContent=p.name;
+  }
+  // 대본을 한 줄씩 연기한다. 넘기기를 누르면 cut이 바뀌어 남은 줄을 건너뛴다.
+  async function perform(script){
+    const mine=cut={};
+    const on=()=>alive()&&cut===mine;
+    for(const s of script){
+      if(!on())break;
+      if(Array.isArray(s)){sayLine(s);await hold();continue}
+      if(s.mood){const p=folk[s.mood[0]];p.mood=s.mood[1];p.moodAt=now0;tone(880,1180,.07,"sine",.03)}
+      if(s.hop!=null)folk[s.hop].hopAt=now0;
+      for(const [id,dir] of Object.entries(s.face??{}))folk[id].dir=dir;
+      if(s.shake!=null){quiet();folk[s.shake].shakeAt=now0;await hold(650)}
+      if(s.go){
+        quiet();
+        const movers=Object.entries(s.go).map(([id,at])=>{const p=folk[id];p.goal=at;p.pace=s.run?330:170;return p});
+        const far=Math.max(...movers.map(p=>Math.hypot(p.goal[0]-p.x,p.goal[1]-p.y)/p.pace));
+        await hold(far*1000+60);
+        for(const p of movers)if(p.goal){[p.x,p.y]=p.goal;p.goal=null;p.moving=false}
+      }
+      if(s.wait){quiet();await hold(s.wait)}
+    }
+    if(cut===mine)cut=null;
+    quiet();
+  }
+  const dip=async()=>{scene.classList.add("dipped");await new Promise(r=>setTimeout(r,idleReduced.matches?60:300))};
+  const undip=()=>scene.classList.remove("dipped");
+  const allSeen=()=>plan.places.every(p=>seen.includes(p.id));
+  function refresh(){
+    const notes=plan.places.filter(p=>p.note),got=notes.filter(p=>seen.includes(p.id));
+    $t(".hubNotes h3").textContent=`수첩 ${got.length} / ${notes.length}`;
+    $t(".hubNotes ol").replaceChildren(...got.map(p=>{const li=document.createElement("li");li.textContent=p.note;return li}));
+    $t(".townPurse").innerHTML=`<span>보급품 <b>${bag.supplies}</b></span><span>훈련 EXP <b>${bag.pool}</b></span><span>준비물 <b>${bag.goods.length} / ${TOWN_BAG}</b></span><span>부탁 <b>${bag.favor?.act===act?"1":"0"}</b></span>`;
+    for(const b of places.children)if(b.dataset.id)b.classList.toggle("seen",seen.includes(b.dataset.id));
+    places.classList.toggle("ready",allSeen());
+  }
+  function spotButton(id,name,tip,x,y,action){
+    const b=document.createElement("button");
+    b.type="button";b.className="townPlace";b.dataset.id=id;b.style.left=x+"px";b.style.top=y+"px";
+    b.innerHTML=`<i aria-hidden="true"></i><b>${name}</b><small>${tip}</small>`;
+    b.onclick=e=>{e.stopPropagation();if(mode==="map")action()};
+    places.append(b);
+  }
+  for(const p of plan.places)spotButton(p.id,p.name,p.tip,...p.mark,()=>enter(p));
+  spotButton("",hub.exit,"다음 전투로 떠난다",map.at.exit[0],map.at.exit[1]-26,wantLeave);
+  places.lastChild.classList.add("exit");
+  function openMap(focusId){
+    mode="map";place=null;scene.classList.add("mapping");refresh();
+    hint.textContent=preview?"미리보기예요. 여기서 고른 것은 저장되지 않아요.":allSeen()?`다 둘러봤어요. ${hub.exit}로 떠나거나 다시 들러도 돼요.`:"가고 싶은 곳을 고르세요.";
+    ([...places.children].find(b=>b.dataset.id===focusId)??places.firstChild).focus({preventScroll:true});
+    skipLabel();
+  }
+  async function enter(p){
+    mode="scene";place=p;scene.classList.remove("mapping");hint.textContent="";canvas.focus({preventScroll:true});skipLabel();
+    tone(520,700,.12);
+    await dip();if(!alive())return;
+    const [vx,vy,vz]=p.view,again=seen.includes(p.id),script=again?p.again??[]:p.scene;
+    home();
+    // 장면에 나오는 사람만 남긴다. 동료는 화면 가장자리 쪽에서 걸어 들어온다.
+    for(const [id,q] of Object.entries(folk))if(!p.cast[id])q.hidden=true;
+    const mid=vx+800/vz;
+    for(const [id,[x,y,dir]] of Object.entries(p.cast)){
+      const q=folk[id];
+      if(q.who!=null){q.x=x+(x>mid?120:-120);q.y=y;q.goal=[x,y];q.pace=190;q.after=dir}
+      else Object.assign(q,{x,y,dir});
+    }
+    cam={x:vx+18,y:vy+10,z:vz*.96};shot={x:vx,y:vy,z:vz};
+    undip();
+    await hold(720);if(!alive())return;
+    for(const id of Object.keys(p.cast)){const q=folk[id];if(q.goal){[q.x,q.y]=q.goal;q.goal=null}if(q.after!=null){q.dir=q.after;q.after=null}q.moving=false}
+    await perform(script);
+    if(!alive())return;
+    if(!again){seen.push(p.id);if(p.note)tone(650,980,.24);keep()}
+    refresh();
+    if(p.panel){mode="panel";skipLabel();({shop:shopPanel,favor:favorPanel,train:trainPanel})[p.panel]()}
+    else back();
+  }
+  async function back(){
+    const id=place?.id;mode="scene";panel.hidden=true;scene.classList.remove("shopping");canvas.focus({preventScroll:true});
+    await dip();if(!alive())return;
+    home();cam={x:0,y:0,z:1};shot=null;undip();openMap(id);
+  }
+  function openPanel(title,note,body,foot){
+    panel.innerHTML=`<h3>${title}</h3><p class="townNote">${note}</p><div class="townList"></div><div class="townFoot"></div>`;
+    scene.classList.add("shopping");panel.hidden=false;
+    panel.querySelector(".townList").append(...body);
+    panel.querySelector(".townFoot").append(...(foot??[]),make("button","main","나가기",back));
+  }
+  function make(tag,cls,html,action){
+    const e=document.createElement(tag);e.className=cls;e.innerHTML=html;
+    if(tag==="button"){e.type="button";e.onclick=ev=>{ev.stopPropagation();action?.()}}
+    return e;
+  }
+  const refocus=(q,i)=>(panel.querySelectorAll(q)[i]??panel.querySelector(".main")).focus({preventScroll:true});
+  function shopPanel(at=0){
+    const items=Object.entries(TOWN_GOODS).map(([id,g],i)=>{
+      const mine=bag.goods.includes(id),full=!mine&&bag.goods.length>=TOWN_BAG,poor=!mine&&bag.supplies<g.cost;
+      const b=make("button","townItem"+(mine?" chosen":""),`<b>${g.name}</b><em>${mine?"챙김":"보급품 "+g.cost}</em><span>${g.info}</span>${full?"<small>가방이 가득 찼어요</small>":poor?"<small>보급품이 모자라요</small>":""}`,()=>{
+        if(mine){bag.goods=bag.goods.filter(q=>q!==id);bag.supplies+=g.cost}
+        else{if(full||poor)return;bag.goods=[...bag.goods,id];bag.supplies-=g.cost}
+        tone(mine?600:700,mine?430:1050,.12);keep();refresh();shopPanel(i);
+      });
+      b.setAttribute("aria-pressed",String(mine));if(full||poor)b.setAttribute("aria-disabled","true");
+      return b;
+    });
+    openPanel("빵 노점",`보급품 <b>${bag.supplies}</b> · 가방 <b>${bag.goods.length} / ${TOWN_BAG}</b><br>다음 전투에서 한 번 써요. 지면 없어지지 않아요. 다시 누르면 돌려줘요.`,items);
+    refocus(".townItem",at);
+  }
+  function favorPanel(at=0){
+    const items=TOWN_FAVORS[act].map((f,i)=>{
+      const mine=bag.favor?.act===act&&bag.favor.id===f.id;
+      const b=make("button","townItem"+(mine?" chosen":""),`<b>${f.title}</b><em>${mine?"맡음":f.who}</em><span>“${f.ask}”</span><span class="goal">${favorText(f,act)}</span><small>성공하면 모두 EXP +${f.exp}, 다음 거점에 소식이 와요</small>`,()=>{
+        bag.favor=mine?null:{act,id:f.id};tone(mine?600:700,mine?430:1050,.12);keep();refresh();favorPanel(i);
+      });
+      b.setAttribute("aria-pressed",String(mine));return b;
+    });
+    openPanel("천막촌 사람들의 부탁","한 가지만 맡을 수 있어요. 안 맡아도 괜찮아요.",items);
+    refocus(".townItem",at);
+  }
+  function trainPanel(share=crew.map(()=>0),result="",at=-1){
+    const step=20,left=bag.pool-share.reduce((a,b)=>a+b,0);
+    const rows=crew.map((id,i)=>{
+      const m=roll[id],trial=[{...m}],up=trainMember(trial,0,share[i]),t=trial[0];
+      const row=make("div","townTrain",`<img alt="" src="${memberPortrait(id)}"><div><b>${names[id]}</b> <em>Lv ${m.lv}${up?` → ${t.lv}`:""}</em>
+        <div class="bar"><i style="width:${Math.min(100,t.exp/expNeed(t.lv)*100)}%"></i></div><small>EXP ${t.exp} / ${expNeed(t.lv)}${share[i]?`　(+${share[i]})`:""}</small></div>`);
+      const less=make("button","","−",()=>{if(share[i])trainPanel(share.map((n,k)=>k===i?n-Math.min(step,n):n),"",i*2)});
+      const more=make("button","","+",()=>{if(left>0)trainPanel(share.map((n,k)=>k===i?n+Math.min(step,left):n),"",i*2+1)});
+      less.setAttribute("aria-label",names[id]+" 덜 주기");more.setAttribute("aria-label",names[id]+" 더 주기");
+      less.setAttribute("aria-disabled",String(!share[i]));more.setAttribute("aria-disabled",String(!left));
+      row.append(less,more);return row;
+    });
+    const go=make("button","train","이대로 훈련한다",()=>{
+      if(!share.some(Boolean))return;
+      const ups=crew.map((id,i)=>trainMember(roll,id,share[i])?`${names[id]} Lv ${roll[id].lv}`:"").filter(Boolean);
+      bag.pool=left;keep();refresh();tone(523,1046,.18,"triangle");
+      trainPanel(undefined,ups.length?"레벨이 올랐어요! "+ups.join(", "):"훈련을 마쳤어요.");
+    });
+    go.setAttribute("aria-disabled",String(!share.some(Boolean)));
+    openPanel("오늘 싸움 되짚기",result||`나눠 줄 훈련 EXP <b>${left}</b><br>남긴 것은 다음 거점에서 쓸 수 있어요.`,rows,[go]);
+    if(at>=0)refocus(".townTrain button",at);else refocus(".main",0);
+  }
+  function wantLeave(){
+    mode="ask";ask.hidden=false;
+    const missed=plan.places.filter(p=>!seen.includes(p.id)).map(p=>p.name);
+    ask.querySelector("p").textContent=(missed.length?`아직 안 가 본 곳: ${missed.join(", ")}`:"준비가 끝났어요.")+`\n다음 목적지 · ${hub.next}`;
+    const [go,stay]=ask.querySelectorAll("button");
+    go.textContent="출발한다";stay.textContent="더 둘러본다";
+    go.onclick=async e=>{
+      e.stopPropagation();ask.hidden=true;mode="scene";scene.classList.remove("mapping");hint.textContent="";canvas.focus({preventScroll:true});skipLabel();
+      await perform(plan.leave);if(alive())finish();
+    };
+    stay.onclick=e=>{e.stopPropagation();ask.hidden=true;openMap("")};
+    (missed.length?stay:go).focus({preventScroll:true});
+  }
+  function finish(){
+    if(leaving)return;
+    leaving=true;poke();quiet();ask.hidden=true;panel.hidden=true;scene.classList.remove("mapping","shopping");scene.classList.add("leaving");
+    window.removeEventListener("keydown",onKey,true);
+    fadeBlack(()=>{if(scene.isConnected)done()},500);
+  }
+  function onKey(e){
+    if(!scene.isConnected){window.removeEventListener("keydown",onKey,true);return}
+    if(phonePortrait||$("#stage").inert)return;
+    const turn={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.code];
+    if(turn){
+      // 방향키는 누른 쪽에서 가장 가까운 단추로 옮겨 간다
+      e.preventDefault();e.stopImmediatePropagation();
+      const box=mode==="map"?places:mode==="panel"?panel:mode==="ask"?ask:null;if(!box)return;
+      const all=[...box.querySelectorAll("button")],from=document.activeElement,mid=b=>{const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]};
+      if(!all.includes(from)){all[0]?.focus({preventScroll:true});return}
+      const [fx,fy]=mid(from);
+      const next=all.filter(b=>b!==from).map(b=>{const [x,y]=mid(b),a=(x-fx)*turn[0]+(y-fy)*turn[1],o=Math.abs((x-fx)*turn[1])+Math.abs((y-fy)*turn[0]);return {b,a,s:a+o*2}}).filter(q=>q.a>4).sort((a,b)=>a.s-b.s)[0];
+      next?.b.focus();return;
+    }
+    if(e.code==="Escape"&&mode==="panel"){e.preventDefault();e.stopImmediatePropagation();back();return}
+    if(!["Space","Enter"].includes(e.code))return;
+    if(e.target.tagName==="BUTTON"){e.stopImmediatePropagation();return}
+    e.preventDefault();e.stopImmediatePropagation();
+    if(!e.repeat)poke();
+  }
+  window.addEventListener("keydown",onKey,true);
+  scene.onclick=e=>{if(!e.target.closest("button,.hubAsk,.townPanel"))poke()};
+  $t(".hubNotes").onclick=e=>{e.stopPropagation();$t(".hubNotes").classList.toggle("shut")};
+  const skip=button("",()=>{
+    if(mode==="map"){finish();return}
+    if(cut){cut=null;poke()}
+  });
+  function skipLabel(){skip.textContent=mode==="map"?"마을 건너뛰기":"장면 넘기기";skip.hidden=mode==="panel"}
+  skipLabel();
+  function drawMood(p,k){
+    const age=now0-p.moodAt;if(!p.mood||age>1.7)return;
+    const pop=idleReduced.matches?1:Math.min(1,age/.13)*(age<.24?1.18:1),x=p.x+15*k,y=p.y-(p.folk===3?58:69)*k;
+    c.save();c.globalAlpha=clamp((1.7-age)/.3);c.translate(x,y);c.scale(pop,pop);
+    if(p.mood==="땀"){
+      c.fillStyle="#a9e2ff";c.strokeStyle="#24406b";c.lineWidth=1.6;
+      c.beginPath();c.moveTo(0,-9);c.quadraticCurveTo(9,4,0,7);c.quadraticCurveTo(-9,4,0,-9);c.fill();c.stroke();
+    }else{
+      c.fillStyle="#fffaf0";c.strokeStyle="#2a2140";c.lineWidth=1.6;
+      c.beginPath();c.roundRect(-13,-15,26,23,8);c.fill();c.stroke();
+      c.beginPath();c.moveTo(-8,7);c.lineTo(-11,14);c.lineTo(-1,8);c.fill();
+      c.font="900 17px Pre, sans-serif";c.textAlign="center";c.textBaseline="middle";
+      c.fillStyle={"!":"#d8432f","♥":"#e2507d","♪":"#2f7fc4"}[p.mood]??"#2a2140";c.fillText(p.mood,0,-3);
+    }
+    c.restore();
+  }
+  function tick(dt){
+    if(shot){const k=1-Math.exp(-dt*3.2);for(const q of ["x","y","z"])cam[q]+=(shot[q]-cam[q])*k}
+    for(const p of Object.values(folk)){
+      p.moving=false;
+      if(!p.goal)continue;
+      const dx=p.goal[0]-p.x,dy=p.goal[1]-p.y,d=Math.hypot(dx,dy),s=p.pace*dt;
+      if(d<=s){[p.x,p.y]=p.goal;p.goal=null;continue}
+      p.x+=dx/d*s;p.y+=dy/d*s;p.moving=true;if(Math.abs(dx)>4)p.dir=Number(dx<0);
+    }
+  }
+  function draw(t){
+    c.setTransform(1,0,0,1,0,0);
+    c.fillStyle="#26304a";c.fillRect(0,0,1600,900);
+    c.setTransform(cam.z,0,0,cam.z,-cam.x*cam.z,-cam.y*cam.z);
+    if(art.naturalWidth){c.imageSmoothingQuality="high";c.drawImage(art,0,0,1600,900)}
+    const cast=Object.values(folk).filter(p=>!p.hidden).sort((a,b)=>a.y-b.y);
+    for(const p of cast){
+      const k=scale(p.y),hop=now0-p.hopAt,shake=now0-p.shakeAt;
+      if(talking!=null&&(p.who===talking||p.key===talking)){c.strokeStyle="#ffe5a9";c.lineWidth=2;c.beginPath();c.ellipse(p.x,p.y,23*k,8*k,0,0,Math.PI*2);c.stroke()}
+      c.save();
+      if(!idleReduced.matches){
+        if(hop<.5)c.translate(0,-Math.abs(Math.sin(hop/.25*Math.PI))*13);
+        if(shake<.6)c.translate(Math.sin(shake*46)*2.4,0);
+      }
+      drawHubPerson(c,p,t,scale);c.restore();
+    }
+    for(const p of cast)drawMood(p,scale(p.y));
+    c.setTransform(1,0,0,1,0,0);
+    hubWeather(c,hub.fx,idleReduced.matches?3:t);
+  }
+  await storyArtReady(scene,art,fixtureSheet);
+  if(!canvas.isConnected)return;
+  assetsReady?.();
+  const t0=performance.now();last=t0;
+  (function loop(now){
+    if(!canvas.isConnected||curtain.hidden)return;
+    requestAnimationFrame(loop);
+    const dt=Math.min(.05,(now-last)/1000);last=now;now0=(now-t0)/1000;
+    tick(dt);draw(now0);
+  })(t0);
+  // loadStory는 이 함수가 끝나야 화면을 여니, 도착 장면은 따로 이어 간다
+  setTimeout(async()=>{
+    if(!alive())return;
+    scene.classList.remove("entering");
+    if(!seen.length)await perform([...bag.mail,...hub.arrive]);
+    if(!alive())return;
+    if(bag.mail.length){bag.mail=[];keep()}
+    openMap();
+  },2000);
+}
 const HUB_KEY="eve.hub.v1";
 const HUB_FOLK={elder:0,man:1,lamp:2,kid:3};
 const HUB_CELL=20,HUB_W=80,HUB_H=45;
@@ -10446,7 +10936,9 @@ function drawHubPerson(c,p,t,scale){
   function still(){return idleReduced.matches}
 }
 async function playHub(act,done,assetsReady,preview=false){
-  const hub=INTERLUDES[act],map=HUB_MAPS[hub.art],scale=y=>{
+  if(TOWNS[act])return playTown(act,done,assetsReady,preview);
+  // 앞 거점에서 들어준 부탁의 소식이 먼저 도착한다
+  const mail=preview?[]:town.mail.slice(),hub=INTERLUDES[act],map=HUB_MAPS[hub.art],scale=y=>{
     const ys=map.floor.flat().map(p=>p[1]),low=Math.min(...ys),high=Math.max(...ys);
     return map.scale[0]+(map.scale[1]-map.scale[0])*clamp((y-low)/(high-low));
   };
@@ -10487,7 +10979,7 @@ async function playHub(act,done,assetsReady,preview=false){
   const notes=[],total=hub.talk.filter(t=>t.note).length;
   let mode="arrive",path=[],target=null,talk=null,step=0,near=null,last=0,trail=[],keys=new Set(),leaving=false,noteFlash=0;
   const speakerId=(p,id)=>id==="npc"?(p?.talk.who==="elena"?ELENA_ID:p?.talk.look==="rex"?11:"npc"):id;
-  const all=[...hub.arrive,...hub.leave,...talks.flatMap(p=>[...p.talk.lines,...(p.talk.again??[])].map(([id,...r])=>[speakerId(p,id),...r]))];
+  const all=[...mail,...hub.arrive,...hub.leave,...talks.flatMap(p=>[...p.talk.lines,...(p.talk.again??[])].map(([id,...r])=>[speakerId(p,id),...r]))];
   const showLine=sceneDialogue(scene,all,()=>null);
   const bust=document.createElement("canvas");
   bust.className="enemyBust hubBust";bust.width=bust.height=156;bust.hidden=true;bust.setAttribute("aria-hidden","true");
@@ -10679,7 +11171,8 @@ async function playHub(act,done,assetsReady,preview=false){
   setTimeout(()=>{
     if(!scene.isConnected||leaving)return;
     scene.classList.remove("entering");
-    converse(hub.arrive,null,()=>{
+    converse([...mail,...hub.arrive],null,()=>{
+      if(mail.length){town.mail=[];saveTown()}
       for(const p of people)if(p.arriving){p.route=hubPath(open,p,p.home);if(p.route.length)p.route[p.route.length-1]={...p.home};else p.route=[{...p.home}]}
       hint.textContent=touchGame?"가고 싶은 곳이나 사람을 누르세요. ! 표시는 다음 전투의 정보예요.":"바닥이나 사람을 클릭하거나 방향키로 움직이고, 스페이스로 말을 걸어요. ! 표시는 다음 전투의 정보예요.";
       canvas.focus({preventScroll:true});
@@ -11567,7 +12060,7 @@ function newCampaign(){
  saveSeraUpgrade(null);
  saveFinalChoice(null);
  checkpoint=0;chapterOpen=1;markHub(0);
- saveParty();saveJobs();saveStage(1);unlockStage(1);
+ clearTown();saveParty();saveJobs();saveStage(1);unlockStage(1);
  pickDifficulty(()=>loadStory(openingFilm));
 }
 function screen(content){
