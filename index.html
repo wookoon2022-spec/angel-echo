@@ -2533,7 +2533,7 @@ function drawUnit(u){if(u.raid){drawRaidActor(u);return}
   if(!fall)ellipse(x,y+1,24,8,"#1b0f1e50");
   if(cast&&u.role===0&&!a.enemySkill)Pixels.effect(ctx,"cast",x,y,elapsed*1.5%1);
   if(a?.type==="charge"||charge?.u===u)Pixels.effect(ctx,"gather",x,y,(clock*1.8)%1);
-  if(!$("#intro")&&u===hero()&&!u.team){ctx.save();ctx.filter="drop-shadow(0 0 1.5px #dba4ff) drop-shadow(0 0 1px #b570ff)";Pixels.actor(ctx,u.member,dir,state,frame,x,y);ctx.restore()}else {ctx.save();if(u.mark)ctx.filter="drop-shadow(0 0 4px #ff5a4a) drop-shadow(0 0 2px #ffb0a0)";if(u.team&&(charge?unitAt(u,charge.cell):target(pointer).unit===u))ctx.filter="drop-shadow(0 0 3px #fff59b) drop-shadow(0 0 2px white)";Pixels.actor(ctx,u.team?(u.look??7):u.member,dir,state,frame,x,y,bossSpriteScale(u));ctx.restore()}
+  if(!$("#intro")&&u===hero()&&!u.team){ctx.save();ctx.filter="drop-shadow(0 0 1.5px #dba4ff) drop-shadow(0 0 1px #b570ff)";Pixels.actor(ctx,u.member,dir,state,frame,x,y);ctx.restore()}else {ctx.save();if(u.mark&&!bossLook(u))ctx.filter="drop-shadow(0 0 4px #ff5a4a) drop-shadow(0 0 2px #ffb0a0)";if(u.team&&(charge?unitAt(u,charge.cell):target(pointer).unit===u))ctx.filter="drop-shadow(0 0 3px #fff59b) drop-shadow(0 0 2px white)";if(!drawBossActor(u,dir,state,frame,x,y))Pixels.actor(ctx,u.team?(u.look??7):u.member,dir,state,frame,x,y,bossSpriteScale(u));ctx.restore()}
   if(!fall&&u.guard)guardDome(x,y,u.guard==="iron",elapsed);
   if(!fall&&u.flame>elapsed)Pixels.effect(ctx,"burn",x+(dir%2?-30:30),y-32,(elapsed*2)%1);
 }
@@ -2561,7 +2561,7 @@ function castClock(x,y,cast){
 function unitLabel(u,placed){
   if(u.raid)return;
   const b=project(actorFoot(u)),x=b.x,y=b.y,active=selected===u.i,col=u.faction===COUNCIL_FACTION?stageNow().rule.truce?"#7be3b0":"#ffb96e":u.team?"#ff6757":"#5ddcff";
-  const height=u.footprint?bossSpriteScale(u)*(u.look==="caron"?73:67)+11:140;
+  const height=bossLook(u)?bossTall(u)+16:u.footprint?bossSpriteScale(u)*(u.look==="caron"?73:67)+11:140;
   let top=Math.max(80,y-height),left=x-26;
   if(u.footprint&&y-height<80)left+=x<800?-94:94;
   for(let i=0;i<4;i++){
@@ -5593,8 +5593,8 @@ function enemySpellChoices(unit,packed,distance){
 
 function warmEnemyArt(stage){
   const appearances=[...(stage.foes??[]),stage.rule.boss,...(stage.rule.reserve?.foes??[])];
-  const looks=new Set(appearances.map(f=>f?.look).filter(look=>typeof look==="string"));
-  return [...looks].map(Pixels.enemySheet).filter(Boolean);
+  const looks=new Set(appearances.filter(f=>!bossLook(f)).map(f=>f?.look).filter(look=>typeof look==="string"));
+  return [...looks].map(Pixels.enemySheet).concat(warmBossArt(stage)).filter(Boolean);
 }
 const ENEMY_SKILL_DATA={
   "looks": {
@@ -9201,8 +9201,9 @@ function playScene(stage,lines,done,opt={}){
           const h=178*scale,w=h*sprite.naturalWidth/sprite.naturalHeight;
           c.drawImage(sprite,x-w/2,y-h,w,h);
         }else{
+          const boss=bossLook(enemy);
           const spriteScale=enemy?.footprint?3.3:2.65*normalActorArtScale(look);
-          Pixels.actor(c,look,d,moving&&!enemy?"walk":"idle",frame??0,x,y,spriteScale*scale);
+          if(!boss||!drawBossFigure(c,boss,{x,y:y+6*scale,tall:bossTall(enemy)*scale,dir:d}))Pixels.actor(c,look,d,moving&&!enemy?"walk":"idle",frame??0,x,y,spriteScale*scale);
         }
         c.restore();
       }
@@ -9522,7 +9523,7 @@ function updateWeatherHud(){
   const text=game.result?"":[weather?weatherNames[weather]+" · "+condition+" 이동력 2 소모":"",fireLabel,fixtureHud()].filter(Boolean).join("　·　");
   if(weatherHud.textContent!==text)weatherHud.textContent=text;
 }
-const RAID_ART={"marshal":"./assets/b5c2aa14159394e4150936f9.webp","marshal-wind":"./assets/c74b06a99524c75bf103f7db.webp","core":"./assets/658aed4f559c181f30f93cea.webp","executor":"./assets/7ff8fe0eeda194a33b0e7053.webp","executor-wind":"./assets/241fb957bf80049fdd8bd57e.webp","plow":"./assets/aeb10ee61e795466a819a313.webp","plow-wind":"./assets/cfe34fe1654b8bfc1d99a9de.webp","walker":"./assets/cbbb5ebbe30946ca3d793eec.webp","walker-wind":"./assets/25c607208e4f8ed68f580658.webp","guardian":"./assets/07aa17b965c2d45e7f3f78e1.webp","guardian-wind":"./assets/eeb1d25e53f451a82344900c.webp"};const raidImages=new Map();
+const RAID_ART={"plow":"./assets/aeb10ee61e795466a819a313.webp","plow-wind":"./assets/cfe34fe1654b8bfc1d99a9de.webp","walker":"./assets/cbbb5ebbe30946ca3d793eec.webp","walker-wind":"./assets/25c607208e4f8ed68f580658.webp"},BOSS_ART={"bran":{"w":474,"h":419,"x":145,"y":402,"tall":340,"head":8,"src":"./assets/f4a3858d12a391a3ac53b86c.webp"},"caron":{"w":615,"h":385,"x":269,"y":370,"tall":353,"head":32,"src":"./assets/ed00854fd9563b918894c988.webp"},"core":{"w":483,"h":413,"x":242,"y":392,"tall":370,"head":0,"src":"./assets/4768c1317cb6d28296a5876e.webp"},"executor":{"w":529,"h":422,"x":236,"y":408,"tall":313,"head":4,"src":"./assets/31daa8929f0ddbd73ace44fa.webp"},"guardian":{"w":478,"h":403,"x":187,"y":388,"tall":363,"head":14,"src":"./assets/b6930ee5cabe9a4b2122c93e.webp"},"marshal":{"w":540,"h":417,"x":225,"y":402,"tall":362,"head":8,"src":"./assets/ba85adbee02ec33f82a207c1.webp"},"mero":{"w":574,"h":413,"x":274,"y":395,"tall":352,"head":2,"src":"./assets/2a00fb814359f54947bbd6b5.webp"},"seth":{"w":581,"h":405,"x":276,"y":390,"tall":358,"head":-4,"src":"./assets/532a3a9e82c1e8ab61b1a44c.webp"},"vitra":{"w":485,"h":419,"x":236,"y":405,"tall":304,"head":16,"src":"./assets/191d47fe7abc873fa1e5bce4.webp"},"yujin-echo":{"w":628,"h":402,"x":290,"y":388,"tall":360,"head":18,"src":"./assets/1c2238ffe23e743e52cf145e.webp"}};const raidImages=new Map();
 function raidImage(name){
   if(!name||!RAID_ART[name])return null;
   if(!raidImages.has(name)){
@@ -9531,9 +9532,7 @@ function raidImage(name){
   return raidImages.get(name);
 }
 function warmRaidArt(stage){
-  const art=stage.rule.boss?.raid?.art;
-  if(art)raidImage(art+"-wind");
-  return raidImage(art);
+  return bossSheet(stage.rule.boss?.raid?.art);
 }
 const raidCenter=u=>({x:u.x+(u.footprint-1)/2,y:u.y+(u.footprint-1)/2});
 const distanceToBody=(p,u)=>u.footprint?Math.min(...unitTiles(u).map(q=>dist(p,q))):dist(p,square(u));
@@ -9557,8 +9556,8 @@ function attackTile(u,target,kind,spell=0){
 
 function raidUnder(p){
   return game.units.filter(u=>u.footprint&&u.hp).map(u=>({u,b:project(actorFoot(u)),
-    h:u.raid?(u.footprint===2?280:365):bossSpriteScale(u)*63})).filter(({b,h})=>
-    p.y<=b.y+23&&p.y>=b.y-h&&Math.abs(p.x-b.x)<h*.31).sort((a,b)=>b.b.y-a.b.y)[0]?.u;
+    h:bossLook(u)?bossTall(u):bossSpriteScale(u)*63})).filter(({b,h})=>
+    p.y<=b.y+23&&p.y>=b.y-h&&Math.abs(p.x-b.x)<h*.33).sort((a,b)=>b.b.y-a.b.y)[0]?.u;
 }
 
 function capRaidDamage(battle,target,damage){
@@ -9671,37 +9670,105 @@ function drawRaidGround(s){
   ctx.restore();
 }
 
-function drawRaidActor(u){
-  const p=project(raidCenter(u)),s=game.siege,key=u.raid.art;
-  const wind=s?.raidStrike?raidImage(key+"-wind"):null;
-  const img=wind?.naturalWidth?wind:raidImage(key),body=key!=="core";
-  const height=body?(u.footprint===2?320:412):350;
-  if(img?.naturalWidth){
-    const width=height*img.naturalWidth/img.naturalHeight;
-    const shield=s?.raidShield;
-    ctx.save();
-    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-    if(shield)ctx.filter="drop-shadow(0 0 12px #74f4ff) drop-shadow(0 0 3px #c3ffff)";
-    else if(u.hp&&game.clock-u.hurt<.21)ctx.filter="brightness(1.44)";
-    ctx.drawImage(img,p.x-width*(body?211/460:.5),body?p.y-height*(425/448):p.y-height+32,width,height);
-    ctx.restore();
+// 보스 전용 그림: 가로 서기·준비·공격, 세로 앞·뒤 (코어만 여섯 상태). 병사 그림을 늘려 쓰지 않는다.
+const bossImages=new Map();
+function bossSheet(name){
+  if(!name||!BOSS_ART[name])return null;
+  if(!bossImages.has(name)){const img=new Image();img.src=BOSS_ART[name].src;bossImages.set(name,img)}
+  return bossImages.get(name);
+}
+function bossLook(u){
+  const name=u?.raid?u.raid.art:u?.footprint?u.look:null;
+  return name&&BOSS_ART[name]?name:null;
+}
+// 발끝에서 머리끝까지의 키. 날개와 무기는 이보다 더 뻗는다.
+const bossTall=u=>u.raid?.art==="core"?350:u.footprint>=3?312:u.look==="vitra"?232:252;
+function warmBossArt(stage){
+  const names=new Set(),seen=new Set();
+  (function walk(v){
+    if(!v||typeof v!=="object"||seen.has(v))return;
+    seen.add(v);const name=bossLook(v);if(name)names.add(name);
+    for(const part of Object.values(v))walk(part);
+  })(stage.rule);
+  return [...names].map(bossSheet).filter(Boolean);
+}
+function drawBossFigure(c,name,{x,y,tall,dir=0,pose=0,cell=null,lift=0,lean=0,squash=1}){
+  const art=BOSS_ART[name],img=bossSheet(name);
+  if(!img?.naturalWidth)return false;
+  const k=tall/art.tall,index=cell??pose+(dir>>1)*3;
+  c.save();
+  c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+  c.translate(x,y-lift);
+  if(cell===null&&dir&1)c.scale(-1,1);
+  c.rotate(lean);c.scale(k/Math.sqrt(squash),k*squash);
+  c.drawImage(img,index%3*art.w,Math.floor(index/3)*art.h,art.w,art.h,-art.x,-art.y,art.w,art.h);
+  c.restore();
+  return true;
+}
+function bossMotion(u,state,frame){
+  const still=idleReduced.matches,phase=(u.i??0)*1.7;
+  if(!u.hp){
+    const t=clamp((visualBattleTime()-u.death)/.45);
+    return {pose:0,lean:-.16*t,squash:1-.16*t};
   }
+  if(state==="walk"){const step=still?0:Math.sin(clock*9+phase);return {pose:0,lift:Math.abs(step)*7,lean:step*.022}}
+  if(state==="attack"||state==="skill"){
+    if(frame<6)return {pose:1,squash:still?1:1-.025*Math.min(1,frame/4)};
+    return {pose:2,squash:1.015};
+  }
+  return {pose:0,squash:still?1:1+.011*Math.sin(clock*2.1+phase)};
+}
+// 두 칸 이상 차지하는 대장. 그림이 준비되지 않았으면 false를 돌려 기존 그림을 쓴다.
+function drawBossActor(u,dir,state,frame,x,y){
+  const name=u.team?bossLook(u):null;
+  if(!name)return false;
+  const motion=bossMotion(u,state,frame);
+  ctx.save();
+  if(u.hp&&game.clock-u.hurt<.21)ctx.filter=(ctx.filter==="none"?"":ctx.filter+" ")+"brightness(1.4)";
+  const drawn=drawBossFigure(ctx,name,{x,y:y+8,tall:bossTall(u),dir,...motion});
+  ctx.restore();
+  return drawn;
+}
+// 광역 공격을 준비하지 않을 때는 가까운 아군 쪽을 본다.
+function raidFacing(u,busy){
+  const here=project(raidCenter(u)),near=game.units.filter(v=>v.hp&&!v.team).map(v=>project(displayPosition(v)));
+  let dir=u.raidDir??0;
+  if(near.length&&!busy){
+    const p=near.sort((a,b)=>Math.hypot(a.x-here.x,2*(a.y-here.y))-Math.hypot(b.x-here.x,2*(b.y-here.y)))[0];
+    const left=Math.abs(p.x-here.x)<50?dir&1:Number(p.x<here.x);
+    dir=left+(near.every(v=>v.y<here.y-50)?2:0);
+  }
+  return u.raidDir=busy?dir&1:dir;
+}
+function drawRaidActor(u){
+  const p=project(raidCenter(u)),s=game.siege,name=bossLook(u),tall=bossTall(u),phase=s?.raidStep??0;
+  const strike=u.hp&&s?.raidStrike,after=u.hp&&s?.raidAftermath&&game.clock<s.raidAftermath.until,shield=s?.raidShield;
+  const motion=bossMotion(u,after?"attack":strike?"attack":"idle",after?8:strike?4:0);
+  if(name==="core"){
+    motion.cell=!u.hp||phase>=2?5:shield?3:after?2:strike?1:phase?4:0;motion.lean=0;
+  }
+  const dir=name==="core"?0:raidFacing(u,!u.hp||strike||after);
+  ctx.save();
+  if(shield)ctx.filter="drop-shadow(0 0 12px #74f4ff) drop-shadow(0 0 3px #c3ffff)";
+  else if(u.hp&&game.clock-u.hurt<.21)ctx.filter="brightness(1.44)";
+  drawBossFigure(ctx,name,{x:p.x,y:p.y+(name==="core"?34:14),tall,dir,...motion});
+  ctx.restore();
   if(!u.hp)return;
-  const phase=s?.raidStep??0;
-  if(s?.raidStrike||s?.raidShield||phase>=2){
-    const color=s?.raidShield?"#aaffff":s?.raidStrike?raidColor[s.raidStrike.shape]:"#ff8681";
-    const t=idleReduced.matches?0:clock,cy=p.y-height*.51;
+  if(strike||shield||phase>=2){
+    const color=shield?"#aaffff":strike?raidColor[strike.shape]:"#ff8681";
+    const t=idleReduced.matches?0:clock,cy=p.y-tall*.55;
     for(let i=0;i<9;i++){
       const a=i*tau/9+t*(phase>=2?1.4:.65),h=Math.sin(a);
-      ellipse(p.x+Math.cos(a)*(height*.36),cy+h*23,2.5+h,2,color);
+      ellipse(p.x+Math.cos(a)*(tall*.46),cy+h*23,2.5+h,2,color);
     }
   }
 }
-function drawRaidPortrait(c,u){
-  const art=raidImage(u.raid.art);
-  if(!art?.naturalWidth)return;
-  const h=169,w=h*art.naturalWidth/art.naturalHeight;
-  c.drawImage(art,(144-w)/2,-7,w,h);
+// 대사 창 얼굴: 머리와 어깨가 창 가운데에 오게 맞춘다.
+function drawBossPortrait(c,u,dir=0){
+  const name=bossLook(u),{width,height}=c.canvas,art=BOSS_ART[name];
+  if(name==="core")return drawBossFigure(c,name,{x:width/2,y:height*.97,tall:height*.9,cell:0});
+  const tall=height*1.62,shift=art.head*tall/art.tall*(dir&1?-1:1);
+  return drawBossFigure(c,name,{x:width/2-shift,y:height*.1+tall,tall,dir});
 }
 
 const raidHud=document.createElement("div");
@@ -9973,7 +10040,7 @@ function showSiegeScene(lines,actor,caption,onDone=null){
     if(speaker){
       const c=portrait.getContext("2d");
       c.clearRect(0,0,144,144);
-      if(speaker.raid)drawRaidPortrait(c,speaker);
+      if(bossLook(speaker))drawBossPortrait(c,speaker);
       else Pixels.actor(c,speaker.look??7,1,"idle",0,72,234,3.45);
     }
     siegeScene.querySelector("b").textContent=name;
