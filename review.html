@@ -90,6 +90,17 @@ main{min-width:0;max-width:1140px}
 .chapter-end .next{margin-top:4px;font-size:.78rem}
 .hub-art{display:block;width:100%;height:auto;border-radius:6px;margin:8px 0}
 .hub-notes{margin:6px 0;padding-left:20px;font-size:.88rem}
+/* 거점 미리보기 */
+.hub-view{margin:10px 0}.hub-stage{position:relative}.hub-view img{display:block;width:100%;height:auto;border-radius:6px}
+.hub-tag{position:absolute;transform:translateX(-50%);padding:1px 7px;border:1.5px solid #fff9;border-radius:9px;background:#17323ce8;color:#fff;font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap;text-decoration:none}
+a.hub-tag:hover,a.hub-tag:focus-visible{z-index:2;outline:2px solid #ffd45e}
+.hub-tag.me,.hub-key.me{background:#2456b8}.hub-tag.crew,.hub-key.crew{background:#1c6b5a}.hub-tag.npc,.hub-key.npc{background:#7a4a22}.hub-tag.spot,.hub-key.spot{background:#5a4684}.hub-tag.exit,.hub-key.exit{background:#8a6a12}
+.hub-tag.key{border-color:#ffd45e}
+.hub-view figcaption{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;margin-top:6px;font-size:.8rem;color:#415960}
+.hub-key{padding:1px 8px;border-radius:9px;color:#fff;font-weight:700}
+@media(max-width:850px){.hub-scroll{overflow-x:auto}.hub-stage{width:820px}.hub-view figcaption:before{content:"옆으로 밀어서 전체를 볼 수 있어요.";flex-basis:100%}.hub-view:has(.hub-talk) figcaption:before{content:none}}
+details[id^=hub-]{scroll-margin:90px}
+/* 거점 미리보기 끝 */
 .endings{display:grid;gap:12px}
 .ending{border:1px solid var(--line);border-radius:8px;padding:14px}
 .ending h3{margin:0 0 4px;font-size:1.1rem;color:#1b5250}
@@ -576,7 +587,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">리나</span> <p>그럼 첫 야간 근무는 세라가 서. 나 오늘 진짜 많이 일했거든.</p></li>
 </ol></div></details>
 </article>
-<!--hub--><section class="chapter-end dialogue-only hub" id="hub-1" data-review="ending"><h3>막간 거점 · 수문 밖 천막촌</h3><img class="hub-art" src="./assets/hub-dawn.webp" alt="수문 밖 천막촌" loading="lazy" width="1376" height="768"><p>막간 · 새벽 다섯 시 반. 직접 걸어 다니며 이야기를 듣고, ‘언덕길’로 나가면 9구역 중계소(으)로 이어진다.</p>
+<!--hub--><section class="chapter-end dialogue-only hub" id="hub-1" data-review="ending"><h3>막간 거점 · 수문 밖 천막촌</h3><p>막간 · 새벽 다섯 시 반　·　다음 전투: 9구역 중계소</p><figure class="hub-view"><div class="hub-scroll"><div class="hub-stage"><img src="./assets/9cba4f3e72c8658ce7731ad8.webp" alt="수문 밖 천막촌 게임 화면" loading="lazy" width="1600" height="900"><span class="hub-tag me" style="left:36.44%;top:85.00%">세라 (조작)</span><a class="hub-tag crew" style="left:50.50%;top:60.00%" href="#hub-1-t5">하린</a><a class="hub-tag crew" style="left:63.75%;top:61.22%" href="#hub-1-t6">유진</a><a class="hub-tag npc key" style="left:40.50%;top:68.67%" href="#hub-1-t1">노점 주인</a><a class="hub-tag npc" style="left:60.19%;top:72.44%" href="#hub-1-t3">천막촌 아이</a><a class="hub-tag npc key" style="left:46.44%;top:75.00%" href="#hub-1-t0">우물가 할머니</a><a class="hub-tag npc key" style="left:66.88%;top:84.33%" href="#hub-1-t2">등불지기</a><span class="hub-tag crew" style="left:28.56%;top:87.44%">리나</span><a class="hub-tag spot" style="left:76.75%;top:67.11%" href="#hub-1-t4">게시판</a><span class="hub-tag exit" style="left:82.38%;top:38.11%">출구 · 언덕길</span></div></div><figcaption><span class="hub-key me">조작하는 세라</span><span class="hub-key crew">동료</span><span class="hub-key npc">주민·NPC</span><span class="hub-key spot">살펴볼 곳</span><span class="hub-key exit">다음 전투로</span><span>노란 테두리는 전투 정보를 주는 곳이에요. 이름을 누르면 대사가 열려요.</span></figcaption></figure><figure class="hub-view"><img class="hub-talk" src="./assets/e87f8ede8725f32577146912.webp" alt="수문 밖 천막촌에서 말을 건 화면" loading="lazy" width="1200" height="675"><figcaption>말을 걸었을 때의 화면</figcaption></figure>
 <ul class="hub-notes"><li>언덕 위 불빛이 9구역 중계소다. 매일 밤 누군가 켜 둔다.</li><li>그저께 밤, 9구역 사람 열한 명이 한꺼번에 끌려갔다. 기록에는 &#x27;폐기&#x27;라고만 적혔다.</li><li>집행관들이 전파 잡는 기계를 들고 언덕으로 올라갔다. 높은 곳을 먼저 차지하면 유리하다.</li></ul>
 <details class="phase" open><summary><span class="label">도착</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">하린</span> <p>와…… 진짜 바깥이에요. 천장이 없어요, 대장님.</p></li>
@@ -584,7 +595,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">리나</span> <p>그럼 우리랑 같은 처지네. 9구역으로 가는 길부터 물어보자.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>각자 숨 돌리고, 아는 걸 모아 와. 해가 다 뜨기 전에 출발한다.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">우물가 할머니 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-1-t0" class="phase"><summary><span class="label">우물가 할머니 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">우물가 할머니</span> <p>물부터 마셔. 벽 안에서 나온 사람들은 꼭 목이 말라 있더라고.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>고맙습니다. 저희는…… 7구역에서 왔습니다.</p></li>
 <li class="line"><span class="speaker council">우물가 할머니</span> <p>번호는 됐어. 여기선 그런 거 안 물어. 이름이 뭐야?</p></li>
@@ -592,7 +603,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">우물가 할머니</span> <p>그래, 세라. 저 언덕 위에 불빛 하나 보이지? 9구역 중계소야. 밤마다 누가 꼭 켜 놔. 아직 안 자고 기다린다는 뜻이지.</p></li>
 <li class="line"><span class="speaker council">우물가 할머니</span> <p>물통 채워 가. 언덕길은 생각보다 길어.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">노점 주인 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-1-t1" class="phase"><summary><span class="label">노점 주인 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">노점 주인</span> <p>빵 있어. 돈은 됐고, 소식이랑 바꾸자. 벽 안은 요즘 어때?</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>사람 이름이 명단에서 지워져요. 어제까지 옆에서 일하던 사람이요.</p></li>
 <li class="line"><span class="speaker council">노점 주인</span> <p>……여기도 똑같아. 그저께 밤에 9구역에서 열한 명이 한꺼번에 실려 갔어. 방송은 &#x27;폐기&#x27;래. 사람한테 폐기가 뭐야.</p></li>
@@ -600,7 +611,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">노점 주인</span> <p>트럭은 비어서 돌아왔는데 바퀴 자국은 깊었다더라. 난 그 사람들, 어딘가에 내려졌다고 봐.</p></li>
 <li class="line"><span class="speaker council">노점 주인</span> <p>하나 더 가져가. 저 빨간 머리 아가씨, 아까부터 세 개째 보고만 있더라.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">등불지기 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-1-t2" class="phase"><summary><span class="label">등불지기 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">등불지기</span> <p>쉿. 불빛 낮춰. 한 시간 전에 집행관들이 언덕으로 올라갔어.</p></li>
 <li class="line"><span class="speaker ally">유진</span> <p>몇 명이었습니까? 장비는요.</p></li>
 <li class="line"><span class="speaker council">등불지기</span> <p>어두워서 다는 못 셌어. 귀에 대는 기계랑 긴 안테나를 들고 있었어. 뭘 엿듣는 사람들 같았어.</p></li>
@@ -608,7 +619,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">등불지기</span> <p>올라갈 거면 무사히 내려와. 나, 매일 여기서 등불 세거든. 하나라도 줄면 싫어.</p></li>
 <li class="line"><span class="speaker council">등불지기</span> <p>오늘은 네 개 더 세어 둘게. 너희 거.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">천막촌 아이</span><small>6줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-1-t3" class="phase"><summary><span class="label">천막촌 아이</span><small>6줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">천막촌 아이</span> <p>누나 손, 왜 빨개? 뜨거워?</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>어…… 조금. 만지면 안 돼. 나도 이게 뭔지 잘 모르거든.</p></li>
 <li class="line"><span class="speaker council">천막촌 아이</span> <p>우리 할머니는 손 시린 사람한테 그런 손이 좋대.</p></li>
@@ -617,19 +628,19 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">하린</span> <p>그, 그건 비밀이야!</p></li>
 <li class="line"><span class="speaker council">천막촌 아이</span> <p>저기 별 하나 남았다. 해 뜨면 없어지는 거 아니래. 안 보이는 거래.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">살펴보기 · 게시판</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-1-t4" class="phase"><summary><span class="label">살펴보기 · 게시판</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">리나</span> <p>사람 찾는 종이다. ……열한 장이 나란히 붙어 있어.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>&#x27;키 큰 편&#x27;, &#x27;왼손잡이&#x27;, &#x27;노래를 못함&#x27;. 번호는 하나도 없고 전부 이런 말뿐이야.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>그게 맞지. 찾는 사람은 번호로 기억하지 않으니까.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>맨 아래 종이엔 누가 작은 별을 그려 놨어. 아이가 그린 것 같아.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">하린</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-1-t5" class="phase"><summary><span class="label">하린</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">하린</span> <p>대장님. 초소에서 그 집행관이 한 말, 계속 생각나요. 저도 코어로 돌아가게 된다는 거요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>돌아가고 싶어?</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>아니요! 전 여기가 좋아요. 빵도 있고…… 하늘도 있고요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>그럼 됐어. 네가 고른 거니까, 나머지는 같이 지키면 돼.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">유진</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-1-t6" class="phase"><summary><span class="label">유진</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">유진</span> <p>벽을 등지고 있으니 이상합니다. 늘 지키던 쪽이었는데요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>후회해?</p></li>
 <li class="line"><span class="speaker ally">유진</span> <p>아닙니다. 다만 근무 일지를 안 써도 되니 손이 심심하군요. 대신 이 사람들 얼굴을 외워 두고 있습니다.</p></li>
@@ -795,7 +806,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 </article>
 <section class="chapter-end dialogue-only" id="ending-2" data-review="ending"><h3>막 결말 · 여명 기사단</h3><p>9구역 주민들은 피난로를 지켰고, 실종자 장부는 여러 손으로 전해졌다.
 세라 일행은 북부 수경 구역에서 들려온 구조 요청에 응답한다.</p><p class="next">다음 이야기　·　얼어붙은 구역</p></section>
-<!--hub--><section class="chapter-end dialogue-only hub" id="hub-2" data-review="ending"><h3>막간 거점 · 북부행 승강장</h3><img class="hub-art" src="./assets/hub-station.webp" alt="북부행 승강장" loading="lazy" width="1376" height="768"><p>막간 · 눈 오는 아침. 직접 걸어 다니며 이야기를 듣고, ‘재배소 가는 길’로 나가면 얼어붙은 수경 재배소(으)로 이어진다.</p>
+<!--hub--><section class="chapter-end dialogue-only hub" id="hub-2" data-review="ending"><h3>막간 거점 · 북부행 승강장</h3><p>막간 · 눈 오는 아침　·　다음 전투: 얼어붙은 수경 재배소</p><figure class="hub-view"><div class="hub-scroll"><div class="hub-stage"><img src="./assets/599023aca80eb604909b5243.webp" alt="북부행 승강장 게임 화면" loading="lazy" width="1600" height="900"><span class="hub-tag me" style="left:49.62%;top:94.00%">세라 (조작)</span><a class="hub-tag npc key" style="left:35.56%;top:44.67%" href="#hub-2-t0">화물차 기관사</a><a class="hub-tag crew" style="left:60.56%;top:49.00%" href="#hub-2-t5">유진</a><a class="hub-tag crew" style="left:47.00%;top:50.00%" href="#hub-2-t4">소라</a><a class="hub-tag npc key" style="left:37.00%;top:67.11%" href="#hub-2-t1">수프 끓이는 할머니</a><a class="hub-tag npc" style="left:52.31%;top:71.89%" href="#hub-2-t3">피난 온 아이</a><a class="hub-tag npc key" style="left:67.94%;top:76.56%" href="#hub-2-t2">의료반 심부름꾼</a><a class="hub-tag crew" style="left:58.81%;top:85.33%" href="#hub-2-t6">하린</a><span class="hub-tag crew" style="left:41.88%;top:95.33%">리나</span><span class="hub-tag exit" style="left:80.44%;top:28.44%">출구 · 재배소 가는 길</span></div></div><figcaption><span class="hub-key me">조작하는 세라</span><span class="hub-key crew">동료</span><span class="hub-key npc">주민·NPC</span><span class="hub-key spot">살펴볼 곳</span><span class="hub-key exit">다음 전투로</span><span>노란 테두리는 전투 정보를 주는 곳이에요. 이름을 누르면 대사가 열려요.</span></figcaption></figure><figure class="hub-view"><img class="hub-talk" src="./assets/4544474aef1ad450a8587e60.webp" alt="북부행 승강장에서 말을 건 화면" loading="lazy" width="1200" height="675"><figcaption>말을 걸었을 때의 화면</figcaption></figure>
 <ul class="hub-notes"><li>수송차 한 대가 수경 재배소에 섰다. 사람을 내린 뒤 빈 차로 돌아왔다.</li><li>재배소 연못은 꽁꽁 얼었다. 얼음 위에서는 미끄러지고, 불로 녹이면 웅덩이가 된다.</li><li>검역대가 환자 명단을 빼앗고 침상으로 모인다. 침상 곁에 적이 붙지 못하게 막아야 한다.</li></ul>
 <details class="phase" open><summary><span class="label">도착</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">소라</span> <p>저수조에서 나온 분들이 여기까지 먼저 와 계시네요. 다들 무사해요.</p></li>
@@ -803,7 +814,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">유진</span> <p>북부는 난방이 멈추면 반나절을 못 버팁니다. 여기서 정보를 모으고 바로 움직여야 합니다.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>구조 무전을 보낸 미카라는 사람이 재배소에 있어. 길과 상황을 아는 사람을 찾아보자.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">화물차 기관사 · 전투 정보</span><small>6줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-2-t0" class="phase"><summary><span class="label">화물차 기관사 · 전투 정보</span><small>6줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">화물차 기관사</span> <p>북쪽 노선은 사흘째 짐이 없어. 그런데도 차는 계속 다니라더군. 이상하지 않아?</p></li>
 <li class="line"><span class="speaker ally">소라</span> <p>그 차에…… 사람이 타고 있었나요? 어린아이도 있었을 거예요.</p></li>
 <li class="line"><span class="speaker council">화물차 기관사</span> <p>……탔지. 문이 잠겨 있어서 난 노크 소리만 들었어. 재배소에서 내리고, 돌아올 땐 조용했어.</p></li>
@@ -812,7 +823,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">소라</span> <p>소은이예요. 어릴 때부터 문은 꼭 세 번 두드려요. ……고마워요, 기억해 주셔서.</p></li>
 <li class="line"><span class="speaker council">화물차 기관사</span> <p>다음에 또 노크 소리가 들리면, 그땐 차를 세울 거야. 명령이 뭐든.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">수프 끓이는 할머니 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-2-t1" class="phase"><summary><span class="label">수프 끓이는 할머니 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">수프 끓이는 할머니</span> <p>재배소로 간다고? 내가 거기서 삼십 년 토마토를 키웠어. 가운데 연못부터 조심해.</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>얼었어요? 그럼 건너가기 쉬운 거 아니에요?</p></li>
 <li class="line"><span class="speaker council">수프 끓이는 할머니</span> <p>얼음 위에선 멈추고 싶어도 한 발 더 가. 젊은 사람들이 꼭 거기서 엉덩방아를 찧지.</p></li>
@@ -820,7 +831,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">수프 끓이는 할머니</span> <p>발은 안 미끄러지지. 대신 물에 젖은 채로 번개 치는 데 서 있으면 큰일 나. 그건 적도 마찬가지고.</p></li>
 <li class="line"><span class="speaker council">수프 끓이는 할머니</span> <p>한 그릇씩 먹고 가. 빈속에 북쪽 바람 맞으면 마음부터 얼어.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">의료반 심부름꾼 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-2-t2" class="phase"><summary><span class="label">의료반 심부름꾼 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">의료반 심부름꾼</span> <p>미카 언니가 보내서 왔어요. 약을 받아 가야 하는데 검역대가 길을 막아서……</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>재배소 안에 환자가 몇 명이나 있어?</p></li>
 <li class="line"><span class="speaker council">의료반 심부름꾼</span> <p>못 움직이는 분이 셋이요. 검역대가 이름을 적어 가더니, 다음엔 침대째 옮긴다고 했어요.</p></li>
@@ -828,7 +839,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">의료반 심부름꾼</span> <p>미카 언니는 사흘째 안 잤어요. 만나면…… 꼭 앉으라고 해 주세요. 제 말은 안 들어요.</p></li>
 <li class="line"><span class="speaker council">의료반 심부름꾼</span> <p>붕대는 이쪽에 챙겨 뒀어요. 제가 뒤따라갈게요!</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">피난 온 아이</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-2-t3" class="phase"><summary><span class="label">피난 온 아이</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">피난 온 아이</span> <p>아저씨들이 우리 문 열어 줬지! 물소리 나는 데서!</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>아저씨는 한 명도 없는데? 뭐, 어쨌든 우리가 열었지.</p></li>
 <li class="line"><span class="speaker council">피난 온 아이</span> <p>나 이제 이름표 있어. 저 누나가 써 줬어. 봐, &#x27;여명 기사단 예비 대원&#x27;.</p></li>
@@ -836,18 +847,18 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">소라</span> <p>정식은 아니에요. 키가 창보다 커지면 받아 준다고 했어요.</p></li>
 <li class="line"><span class="speaker council">피난 온 아이</span> <p>나 오늘 벌써 이만큼 컸어.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">소라</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-2-t4" class="phase"><summary><span class="label">소라</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">소라</span> <p>중계소에서 매일 밤 불을 켰어요. 소은이가 돌아올 때 길을 잃을까 봐요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>이제는 네가 찾으러 가는 쪽이네.</p></li>
 <li class="line"><span class="speaker ally">소라</span> <p>네. 기다리는 것보다 이게 나아요. 무섭긴 한데…… 다리가 움직이니까요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">유진</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-2-t5" class="phase"><summary><span class="label">유진</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">유진</span> <p>북부는 예전에 근무했던 곳입니다. 눈 냄새가 그대로군요.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>너 북부 출신이었어? 삼 년을 같이 일했는데 처음 듣는다.</p></li>
 <li class="line"><span class="speaker ally">유진</span> <p>……좋은 기억만 있는 곳은 아니라서요. 때가 되면 말씀드리겠습니다.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>그래. 재촉은 안 해. 대신 혼자 삼키지는 마.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">하린</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-2-t6" class="phase"><summary><span class="label">하린</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">하린</span> <p>북쪽으로 올수록 손바닥이 이상해요. 뜨거운 게 아니라…… 누가 멀리서 부르는 것 같아요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>심해지면 바로 말해. 참는 건 임무에 없어.</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>네. 대신 수프는 제가 데울게요. 이럴 때 쓰라고 있는 손 같거든요.</p></li>
@@ -1020,7 +1031,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 </article>
 <section class="chapter-end dialogue-only" id="ending-3" data-review="ending"><h3>막 결말 · 완충 지대로</h3><p>수경 구역 주민들이 터널을 빠져나왔고, 기록보관소의 사본도 살아남았다.
 보존 의회의 엘레나가 완충 지대에서 만나자고 한다.</p><p class="next">다음 이야기　·　갈라진 인류, 보존 의회</p></section>
-<!--hub--><section class="chapter-end dialogue-only hub" id="hub-3" data-review="ending"><h3>막간 거점 · 완충 지대 대상 쉼터</h3><img class="hub-art" src="./assets/hub-oasis.webp" alt="완충 지대 대상 쉼터" loading="lazy" width="1376" height="768"><p>막간 · 늦은 오후. 직접 걸어 다니며 이야기를 듣고, ‘교섭장 가는 길’로 나가면 완충 지대 교섭(으)로 이어진다.</p>
+<!--hub--><section class="chapter-end dialogue-only hub" id="hub-3" data-review="ending"><h3>막간 거점 · 완충 지대 대상 쉼터</h3><p>막간 · 늦은 오후　·　다음 전투: 완충 지대 교섭</p><figure class="hub-view"><div class="hub-scroll"><div class="hub-stage"><img src="./assets/001ae8e3d306e370113983fe.webp" alt="완충 지대 대상 쉼터 게임 화면" loading="lazy" width="1600" height="900"><span class="hub-tag me" style="left:77.81%;top:79.33%">세라 (조작)</span><a class="hub-tag npc key" style="left:49.31%;top:37.11%" href="#hub-3-t0">전지 상인</a><a class="hub-tag npc key" style="left:31.00%;top:50.89%" href="#hub-3-t2">국경 노인</a><a class="hub-tag crew" style="left:72.88%;top:52.78%" href="#hub-3-t6">하린</a><a class="hub-tag crew" style="left:61.62%;top:55.00%" href="#hub-3-t5">유진</a><a class="hub-tag crew" style="left:40.88%;top:59.67%" href="#hub-3-t4">미카</a><a class="hub-tag npc key" style="left:81.69%;top:63.44%" href="#hub-3-t1">의회 경비병</a><span class="hub-tag crew" style="left:69.38%;top:79.78%">리나</span><span class="hub-tag crew" style="left:85.69%;top:81.11%">소라</span><a class="hub-tag spot" style="left:44.38%;top:78.44%" href="#hub-3-t3">고장 난 트럭</a><span class="hub-tag exit" style="left:70.44%;top:18.11%">출구 · 교섭장 가는 길</span></div></div><figcaption><span class="hub-key me">조작하는 세라</span><span class="hub-key crew">동료</span><span class="hub-key npc">주민·NPC</span><span class="hub-key spot">살펴볼 곳</span><span class="hub-key exit">다음 전투로</span><span>노란 테두리는 전투 정보를 주는 곳이에요. 이름을 누르면 대사가 열려요.</span></figcaption></figure><figure class="hub-view"><img class="hub-talk" src="./assets/0fbd5afc27a9651e026b7a5a.webp" alt="완충 지대 대상 쉼터에서 말을 건 화면" loading="lazy" width="1200" height="675"><figcaption>말을 걸었을 때의 화면</figcaption></figure>
 <ul class="hub-notes"><li>엘레나는 병동 하나의 전력을 지키려고 의회의 모든 거래를 한다.</li><li>교섭장의 깃발 두 곳을 지키는 동안은 싸울 뜻이 없다는 표시가 된다.</li><li>모래에 구덩이가 많다. 넓은 가운데 길보다 양옆 길로 돌아가면 덜 둘러싸인다.</li></ul>
 <details class="phase" open><summary><span class="label">도착</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">하린</span> <p>어제는 눈밭이었는데 오늘은 모래밭이에요. 장화에서 물이랑 모래가 같이 나와요.</p></li>
@@ -1028,7 +1039,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">유진</span> <p>보존 의회의 초대입니다. 함정일 가능성도 생각해야 합니다.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>그래서 먼저 들르는 거야. 의장이 어떤 사람인지, 만나기 전에 다른 입으로 들어 보자.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">전지 상인 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-3-t0" class="phase"><summary><span class="label">전지 상인 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">전지 상인</span> <p>의회가 요즘 전지를 싹 쓸어 가. 값도 안 깎고. 무기 만들려는 줄 알았지.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>무기가 아니었어요?</p></li>
 <li class="line"><span class="speaker council">전지 상인</span> <p>배달을 가 봤더니 병동이더라고. 숨 쉬는 기계가 줄줄이 있는데, 의장이 직접 전지를 갈고 있었어.</p></li>
@@ -1036,7 +1047,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">전지 상인</span> <p>착한 사람인지는 몰라. 그 전기를 누구한테 얻어 오는지도 아무도 안 묻고. 다만 그 손은 기름투성이였어.</p></li>
 <li class="line"><span class="speaker council">전지 상인</span> <p>전지는 다 팔렸어. 별 모양 과자는 남았는데, 가져갈래?</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">의회 경비병 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-3-t1" class="phase"><summary><span class="label">의회 경비병 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">의회 경비병</span> <p>멈춰. 무기는…… 아니, 됐다. 쉼터에서는 나도 손님이니까.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>우리는 여명 기사단이다. 내일 의장을 만나러 간다.</p></li>
 <li class="line"><span class="speaker council">의회 경비병</span> <p>알고 있다. 교섭장에는 깃발이 두 곳 있다. 그 자리를 지키고 서 있으면, 싸우러 온 게 아니라는 뜻이다.</p></li>
@@ -1044,7 +1055,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">의회 경비병</span> <p>……우리 대장은 북부 정전 때 부하를 많이 잃었다. 장부를 보면 참지 못할 수도 있어. 그래도 깃발은 지켜 줘. 부탁이다.</p></li>
 <li class="line"><span class="speaker council">의회 경비병</span> <p>쉬어라. 내일은 서로 이름을 부를 수 있으면 좋겠군.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">국경 노인 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-3-t2" class="phase"><summary><span class="label">국경 노인 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">국경 노인</span> <p>여긴 원래 바다였단다. 전쟁 전에는 배가 다녔지.</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>할머니는 전쟁도 보셨어요?</p></li>
 <li class="line"><span class="speaker council">국경 노인</span> <p>우리 할머니가 보셨지. 사람들이 하도 싸우니까 기계한테 대신 골라 달라고 했대. 처음엔 다들 고맙다고 했다더라.</p></li>
@@ -1052,23 +1063,23 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">국경 노인</span> <p>고르는 게 힘들었던 거야. 그 마음은 알겠는데, 그 뒤로는 아무도 고를 줄을 모르게 됐지. 참, 교섭장 마당에는 꺼진 구덩이가 있으니 옆길로 다니렴.</p></li>
 <li class="line"><span class="speaker council">국경 노인</span> <p>오늘 저녁 뭐 먹을지는 네가 골라 보렴. 그런 것부터 하는 거야.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">살펴보기 · 고장 난 트럭</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-3-t3" class="phase"><summary><span class="label">살펴보기 · 고장 난 트럭</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">소라</span> <p>짐칸 안쪽에 긁은 자국이 있어요. ……별이에요.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>천막촌 게시판에 있던 거랑 같은 별이야.</p></li>
 <li class="line"><span class="speaker ally">소라</span> <p>소은이는 이름 대신 별을 그려요. &#x27;여기 왔다&#x27;는 뜻이에요. 의회 쪽으로 간 게 맞아요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">미카</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-3-t4" class="phase"><summary><span class="label">미카</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">미카</span> <p>저, 앉으라는 말을 하루에 다섯 번 들었어요. 기사단은 원래 이래요?</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>원래 그래요. 유진은 더 심해요. 열두 번은 할 거예요.</p></li>
 <li class="line"><span class="speaker ally">미카</span> <p>……그럼 여섯 번째엔 앉을게요. 누가 제 차례를 챙겨 주는 거, 오랜만이라서요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">유진</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-3-t5" class="phase"><summary><span class="label">유진</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">유진</span> <p>의회 경비대에 북부 출신이 많다고 합니다.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>아는 사람이 있을 수도 있겠네.</p></li>
 <li class="line"><span class="speaker ally">유진</span> <p>있다면, 저를 반기지는 않을 겁니다. 정전이 난 날 저는 초소에 없었습니다.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>거기엔 이유가 있었겠지. 내일 네가 하고 싶을 때 말해. 난 네 옆에 서 있을게.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">하린</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-3-t6" class="phase"><summary><span class="label">하린</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">하린</span> <p>낙인이 신호를 받는 거라면, 저는 라디오 같은 걸까요?</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>라디오는 듣기 싫다고 못 끄지. 넌 끌 수 있잖아.</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>아! 그러네요. 그럼 저는…… 스위치 달린 라디오예요.</p></li>
@@ -1242,7 +1253,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 </article>
 <section class="chapter-end dialogue-only" id="ending-4" data-review="ending"><h3>막 결말 · 망령의 기억</h3><p>정예 집행관 카이를 생포했다. 그의 기억에는 이브의 명령으로 설명되지 않는 장면이 남아 있다.
 그사이 이브는 보존 의회 온건파를 처분하기 시작했다.</p><p class="next">다음 이야기　·　망령의 기억과 동맹</p></section>
-<!--hub--><section class="chapter-end dialogue-only hub" id="hub-4" data-review="ending"><h3>막간 거점 · 시계방 은신처</h3><img class="hub-art" src="./assets/hub-hideout.webp" alt="시계방 은신처" loading="lazy" width="1376" height="768"><p>막간 · 비 그친 밤. 직접 걸어 다니며 이야기를 듣고, ‘수용소 가는 골목’로 나가면 처형장 구출전(으)로 이어진다.</p>
+<!--hub--><section class="chapter-end dialogue-only hub" id="hub-4" data-review="ending"><h3>막간 거점 · 시계방 은신처</h3><p>막간 · 비 그친 밤　·　다음 전투: 처형장 구출전</p><figure class="hub-view"><div class="hub-scroll"><div class="hub-stage"><img src="./assets/6d04a99956f8a735ce92bee8.webp" alt="시계방 은신처 게임 화면" loading="lazy" width="1600" height="900"><span class="hub-tag me" style="left:44.38%;top:95.56%">세라 (조작)</span><a class="hub-tag npc key" style="left:72.56%;top:56.56%" href="#hub-4-t1">의회의 전령</a><a class="hub-tag crew" style="left:60.19%;top:59.67%" href="#hub-4-t6">유진</a><a class="hub-tag crew" style="left:47.88%;top:74.33%" href="#hub-4-t3">소라</a><a class="hub-tag crew key" style="left:73.94%;top:78.44%" href="#hub-4-t0">카이</a><a class="hub-tag crew" style="left:62.88%;top:80.00%" href="#hub-4-t4">미카</a><a class="hub-tag npc key" style="left:35.94%;top:84.67%" href="#hub-4-t2">시계방 주인</a><a class="hub-tag crew" style="left:54.94%;top:91.89%" href="#hub-4-t5">하린</a><span class="hub-tag crew" style="left:35.25%;top:94.89%">리나</span><span class="hub-tag exit" style="left:69.38%;top:35.33%">출구 · 수용소 가는 골목</span></div></div><figcaption><span class="hub-key me">조작하는 세라</span><span class="hub-key crew">동료</span><span class="hub-key npc">주민·NPC</span><span class="hub-key spot">살펴볼 곳</span><span class="hub-key exit">다음 전투로</span><span>노란 테두리는 전투 정보를 주는 곳이에요. 이름을 누르면 대사가 열려요.</span></figcaption></figure><figure class="hub-view"><img class="hub-talk" src="./assets/7d8429ded9467517025ed971.webp" alt="시계방 은신처에서 말을 건 화면" loading="lazy" width="1200" height="675"><figcaption>말을 걸었을 때의 화면</figcaption></figure>
 <ul class="hub-notes"><li>수용소의 감방은 세 갈래 통로 끝에 하나씩 있다. 가운데 단을 잡으면 어디로든 도우러 갈 수 있다.</li><li>이브는 협력하던 의회 사람들까지 &#x27;이전 협력자&#x27;로 분류를 바꿨다. 수감자들은 걸음이 느리다.</li><li>수용소의 문은 수동 해제 장치로 열린다. 문마다 잠깐 멈춰 서서 돌려야 한다.</li></ul>
 <details class="phase" open><summary><span class="label">도착</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">소라</span> <p>여기 시계방 주인이 예전에 중계소 부품을 고쳐 줬어요. 뒷마당은 하룻밤 빌려준대요.</p></li>
@@ -1250,7 +1261,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">리나</span> <p>우리를 쫓던 사람이 우리 담요를 덮고 있네. 세상일 참.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>의회 온건파가 수용소로 끌려갔어. 카이가 아는 게 있을 거야. 묻되, 다그치지는 마.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">카이 · 전투 정보</span><small>6줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-4-t0" class="phase"><summary><span class="label">카이 · 전투 정보</span><small>6줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">카이</span> <p>……왜 묶어 두고 담요를 덮어 주지? 둘 중 하나만 해.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>묶은 건 걱정돼서고, 덮은 건 추워 보여서야.</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>비합리적이군. ……발목이 시린 것까지 봤나.</p></li>
@@ -1259,7 +1270,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">카이</span> <p>이번엔 열리는 걸 세고 싶군.</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>담요는 됐다. ……아니, 두고 가.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">의회의 전령 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-4-t1" class="phase"><summary><span class="label">의회의 전령 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">의회의 전령</span> <p>엘레나 의장님이 보내서 왔습니다. 어제부터 의원 여섯 분과 연락이 끊겼습니다.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>이브랑 손잡았던 사람들이잖아요. 왜 자기 편을 잡아가요?</p></li>
 <li class="line"><span class="speaker council">의회의 전령</span> <p>편이라고 생각한 건 우리뿐이었던 겁니다. 분류표에는 이제 &#x27;이전 협력자&#x27;라고 되어 있습니다.</p></li>
@@ -1267,7 +1278,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">의회의 전령</span> <p>다들 오래 갇혀 걸음이 느릴 겁니다. 부디 앞길을 먼저 비워 주십시오.</p></li>
 <li class="line"><span class="speaker council">의회의 전령</span> <p>의장님은 병동에 계십니다. 오늘도 직접 전지를 갈고 계시겠지요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">시계방 주인 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-4-t2" class="phase"><summary><span class="label">시계방 주인 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">시계방 주인</span> <p>그 수용소 자물쇠, 내가 젊을 때 만들었어. 평생 제일 부끄러운 물건이지.</p></li>
 <li class="line"><span class="speaker ally">소라</span> <p>그럼 여는 법도 아세요?</p></li>
 <li class="line"><span class="speaker council">시계방 주인</span> <p>정전에 대비해서 손으로 돌리는 장치를 하나씩 숨겨 뒀지. 윗사람들 몰래. 문마다 있어.</p></li>
@@ -1275,23 +1286,23 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">시계방 주인</span> <p>허허. 시계는 말이다, 멈춘 것보다 다시 가는 게 더 듣기 좋은 법이야.</p></li>
 <li class="line"><span class="speaker council">시계방 주인</span> <p>째깍째깍. 서두르진 말고, 늦지는 말고.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">소라</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-4-t3" class="phase"><summary><span class="label">소라</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">소라</span> <p>전표에서 별을 찾았어요. 수용소 칸에 그려져 있었어요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>내일이면 만날 수 있어.</p></li>
 <li class="line"><span class="speaker ally">소라</span> <p>만나면 뭐라고 하죠? 늦어서 미안하다고 하면…… 울 것 같은데.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>세 번 노크해. 그거면 알 거야.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">미카</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-4-t4" class="phase"><summary><span class="label">미카</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">미카</span> <p>카이 씨 맥박은 사람이랑 똑같아요. 겁먹으면 빨라지고, 안심하면 느려져요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>지금은요?</p></li>
 <li class="line"><span class="speaker ally">미카</span> <p>아까 담요 덮어 줬을 때 제일 느렸어요. 본인한테는 비밀이에요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">하린</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-4-t5" class="phase"><summary><span class="label">하린</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">하린</span> <p>카이 씨도 저처럼 코어 목소리를 듣는대요. 근데 저 사람은 그게 목소리인지도 몰랐대요. 자기 생각인 줄 알고.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>무섭겠다. 어디까지가 자기인지 모르면.</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>그래서 말해 줬어요. 저도 헷갈릴 땐 하기 싫은 것부터 세어 본다고요. 싫은 건 확실히 제 거거든요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">유진</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-4-t6" class="phase"><summary><span class="label">유진</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">유진</span> <p>아델에게 변명은 하지 않았습니다. 하지만 대장님께는 말씀드려야 할 것 같습니다.</p></li>
 <li class="line"><span class="speaker ally">유진</span> <p>정전이 난 날, 아래층에 아이가 갇혔다는 소리를 듣고 초소를 비웠습니다. 돌아왔을 때는 동료들이……</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>유진.</p></li>
@@ -1433,7 +1444,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 </article>
 <section class="chapter-end dialogue-only" id="ending-5" data-review="ending"><h3>막 결말 · 다시 쓴 명단</h3><p>소은과 의회 온건파는 피난처에 도착했다. 카이는 자기 이름으로 출전했고, 그를 따라온 집행관들도 함께 남았다.
 여명 기사단과 보존 의회는 중앙 방벽으로 가는 길을 함께 연다.</p><p class="next">다음 이야기　·　강철의 성채 외곽</p></section>
-<!--hub--><section class="chapter-end dialogue-only hub" id="hub-5" data-review="ending"><h3>막간 거점 · 새벽 피난처</h3><img class="hub-art" src="./assets/hub-refuge.webp" alt="새벽 피난처" loading="lazy" width="1376" height="768"><p>막간 · 해 질 녘. 직접 걸어 다니며 이야기를 듣고, ‘성채로 가는 길’로 나가면 중앙 방벽 돌파전(으)로 이어진다.</p>
+<!--hub--><section class="chapter-end dialogue-only hub" id="hub-5" data-review="ending"><h3>막간 거점 · 새벽 피난처</h3><p>막간 · 해 질 녘　·　다음 전투: 중앙 방벽 돌파전</p><figure class="hub-view"><div class="hub-scroll"><div class="hub-stage"><img src="./assets/a96faba48f96776b5fa54a49.webp" alt="새벽 피난처 게임 화면" loading="lazy" width="1600" height="900"><span class="hub-tag me" style="left:30.31%;top:64.67%">세라 (조작)</span><a class="hub-tag crew" style="left:45.25%;top:56.89%" href="#hub-5-t5">카이</a><a class="hub-tag npc key" style="left:62.69%;top:60.56%" href="#hub-5-t1">렉스</a><a class="hub-tag npc" style="left:52.81%;top:66.22%" href="#hub-5-t0">소은</a><a class="hub-tag crew" style="left:40.88%;top:68.67%" href="#hub-5-t7">미카</a><a class="hub-tag npc key" style="left:67.62%;top:71.22%" href="#hub-5-t2">엘레나</a><a class="hub-tag npc key" style="left:34.88%;top:73.11%" href="#hub-5-t3">텃밭 할머니</a><a class="hub-tag crew" style="left:73.25%;top:80.56%" href="#hub-5-t6">하린</a><span class="hub-tag crew" style="left:20.62%;top:64.22%">소라</span><span class="hub-tag crew" style="left:27.25%;top:70.56%">유진</span><span class="hub-tag crew" style="left:21.50%;top:71.22%">리나</span><a class="hub-tag spot" style="left:85.94%;top:69.33%" href="#hub-5-t4">이름 판</a><span class="hub-tag exit" style="left:62.69%;top:28.11%">출구 · 성채로 가는 길</span></div></div><figcaption><span class="hub-key me">조작하는 세라</span><span class="hub-key crew">동료</span><span class="hub-key npc">주민·NPC</span><span class="hub-key spot">살펴볼 곳</span><span class="hub-key exit">다음 전투로</span><span>노란 테두리는 전투 정보를 주는 곳이에요. 이름을 누르면 대사가 열려요.</span></figcaption></figure><figure class="hub-view"><img class="hub-talk" src="./assets/b4e0631368fdd53ea850a31e.webp" alt="새벽 피난처에서 말을 건 화면" loading="lazy" width="1200" height="675"><figcaption>말을 걸었을 때의 화면</figcaption></figure>
 <ul class="hub-notes"><li>방벽 포대는 두 문이 번갈아 쏜다. 아군이 있어도 쏜다. 포격이 끝난 직후가 움직일 때다.</li><li>보급로 끝의 마당에는 양쪽에 포대 제어기가 있다. 한 곳만 꺼도 그쪽 포격이 멈춘다.</li><li>관문 너머 회랑은 거울로 되어 있어 마법이 되돌아온다. 주문보다 칼이 낫다.</li></ul>
 <details class="phase" open><summary><span class="label">도착</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">리나</span> <p>식탁이 이만큼 길어졌어. 우리 넷이 먹던 게 엊그제 같은데.</p></li>
@@ -1441,7 +1452,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">하린</span> <p>당연하죠! 이름표도 붙여 놨어요. 제가 썼어요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>내일 아침이면 성채로 간다. 오늘은 다들 배부르게 먹고, 하고 싶은 말은 미루지 마.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">소은</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-5-t0" class="phase"><summary><span class="label">소은</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">소은</span> <p>언니가 만날 말하던 세라 대장님이다! 진짜로 머리가 하얘!</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>네가 소은이구나. 별 덕분에 찾았어. 네 별을 네 개나 봤어.</p></li>
 <li class="line"><span class="speaker council">소은</span> <p>다섯 개 그렸는데! 하나는 못 찾았네. 히히.</p></li>
@@ -1449,7 +1460,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">소은</span> <p>비밀! 다 끝나고 돌아오면 알려 줄게. 그러니까 꼭 돌아와야 해.</p></li>
 <li class="line"><span class="speaker council">소은</span> <p>약속이다? 별 하나 남았어.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">렉스 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-5-t1" class="phase"><summary><span class="label">렉스 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">렉스</span> <p>……왔나. 쫓던 쪽이 밥을 얻어먹고 있으니 할 말이 없군.</p></li>
 <li class="line"><span class="speaker ally">유진</span> <p>설거지는 하셨다고 들었습니다. 그럼 됐습니다.</p></li>
 <li class="line"><span class="speaker council">렉스</span> <p>방벽 포대 얘기를 하지. 두 문이 번갈아 쏜다. 쏘는 줄은 정해져 있고, 거기 자기 편이 서 있어도 쏜다.</p></li>
@@ -1457,7 +1468,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">렉스</span> <p>나도 그 줄에 서 본 적이 있다. 살고 싶으면 부서진 벽 바로 아래로 붙어. 그리고 쏜 직후에 뛰어.</p></li>
 <li class="line"><span class="speaker council">렉스</span> <p>무기는 저쪽에 두었다. 당분간은 냄비를 들 생각이다.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">엘레나 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-5-t2" class="phase"><summary><span class="label">엘레나 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">엘레나</span> <p>지도를 보고 계셨군요. 이 보급로는 제가 이브와 거래하던 시절에 쓰던 길이에요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>그 길로 우리가 들어가는군요.</p></li>
 <li class="line"><span class="speaker council">엘레나</span> <p>마당 양쪽에 제어기가 있어요. 하나만 꺼도 절반은 조용해집니다. ……이 길을 이렇게 쓰게 될 줄은 몰랐어요.</p></li>
@@ -1465,7 +1476,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">엘레나</span> <p>이제 전지를 갈아 줄 손이 스무 명이에요. 예전엔 제 두 손뿐이었는데. 진작 부탁할 걸 그랬어요.</p></li>
 <li class="line"><span class="speaker council">엘레나</span> <p>저는 바깥을 지키겠습니다. 이번에는 거래가 아니라 약속이에요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">텃밭 할머니 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-5-t3" class="phase"><summary><span class="label">텃밭 할머니 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">텃밭 할머니</span> <p>젊을 때 성채에서 유리를 닦았단다. 관문을 지나면 온통 거울이야.</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>예쁘겠다……</p></li>
 <li class="line"><span class="speaker council">텃밭 할머니</span> <p>예쁘긴. 불빛을 쏘면 그대로 돌아와. 닦다가 내 등불에 내가 눈이 멀 뻔했지.</p></li>
@@ -1473,23 +1484,23 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">텃밭 할머니</span> <p>그럴 게다. 거울 앞에서는 손으로 하는 게 최고야. 감자 하나 줄까? 이것도 손으로 캔 거란다.</p></li>
 <li class="line"><span class="speaker council">텃밭 할머니</span> <p>내년 봄에는 토마토도 심을 거야. 먹으러 와야지?</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">살펴보기 · 이름 판</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-5-t4" class="phase"><summary><span class="label">살펴보기 · 이름 판</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">리나</span> <p>피난처에 온 사람들 이름이야. 번호 칸은 아예 없애 버렸대.</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>집행관들 이름도 있군. &#x27;첫눈&#x27;, &#x27;왼발&#x27;, &#x27;아직 못 정함&#x27;.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>마지막 사람은 천천히 정하라고 내가 자리를 넓게 비워 뒀어.</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>……좋은 이름이다. &#x27;아직 못 정함&#x27;.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">카이</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-5-t5" class="phase"><summary><span class="label">카이</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">카이</span> <p>수프가 뜨겁다고 말했더니 다들 웃더군. 이유를 모르겠어.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>네가 처음으로 불평을 했거든.</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>그게 웃을 일인가. ……내일도 해 보지.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">하린</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-5-t6" class="phase"><summary><span class="label">하린</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">하린</span> <p>모닥불을 제가 붙였어요! 한 번에요. 아무도 안 놀랐고요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>봤어. 불 크기가 딱 좋더라.</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>예전엔 이 불이 꺼졌으면 했는데…… 오늘은 다들 이 주위로 모이네요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">미카</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-5-t7" class="phase"><summary><span class="label">미카</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">미카</span> <p>오늘 진료는 끝났어요. 환자 수보다 설거지할 그릇이 더 많은 날은 처음이에요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>그럼 같이 해요. 제가 닦을게요.</p></li>
 <li class="line"><span class="speaker ally">미카</span> <p>대장님이요? 아까 유진 씨가 대장님한테는 그릇 맡기지 말라던데요. 세 개 깨셨다고.</p></li>
@@ -1678,7 +1689,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 </article>
 <section class="chapter-end dialogue-only" id="ending-6" data-review="ending"><h3>막 결말 · 벽 너머의 이름들</h3><p>중앙 방벽과 두 관문을 넘어왔다. 이브가 남긴 기록은 지워지지 않았고, 세라 일행은 서로의 이름을 부르며 환각 구역을 빠져나왔다.
 문 뒤에서 중앙 탑의 승강기가 내려오고 있다.</p><p class="next">다음 이야기　·　중앙 탑 상승전</p></section>
-<!--hub--><section class="chapter-end dialogue-only hub" id="hub-6" data-review="ending"><h3>막간 거점 · 중앙 탑 아래 광장</h3><img class="hub-art" src="./assets/hub-tower.webp" alt="중앙 탑 아래 광장" loading="lazy" width="1376" height="768"><p>막간 · 한밤. 직접 걸어 다니며 이야기를 듣고, ‘승강기’로 나가면 서버룸 방어전(으)로 이어진다.</p>
+<!--hub--><section class="chapter-end dialogue-only hub" id="hub-6" data-review="ending"><h3>막간 거점 · 중앙 탑 아래 광장</h3><p>막간 · 한밤　·　다음 전투: 서버룸 방어전</p><figure class="hub-view"><div class="hub-scroll"><div class="hub-stage"><img src="./assets/1905a4c74d9b4028f42ae209.webp" alt="중앙 탑 아래 광장 게임 화면" loading="lazy" width="1600" height="900"><span class="hub-tag me" style="left:23.25%;top:80.56%">세라 (조작)</span><a class="hub-tag crew" style="left:54.94%;top:54.00%" href="#hub-6-t6">카이</a><a class="hub-tag npc key" style="left:65.88%;top:58.67%" href="#hub-6-t2">집행관이었던 사람</a><a class="hub-tag crew" style="left:42.62%;top:58.67%" href="#hub-6-t4">리나</a><a class="hub-tag crew key" style="left:29.38%;top:65.56%" href="#hub-6-t0">미카</a><a class="hub-tag crew" style="left:54.94%;top:69.67%" href="#hub-6-t5">유진</a><span class="hub-tag crew" style="left:31.12%;top:82.33%">소라</span><span class="hub-tag crew" style="left:15.38%;top:83.00%">하린</span><a class="hub-tag spot key" style="left:79.56%;top:82.11%" href="#hub-6-t1">빛나는 단말기</a><a class="hub-tag spot" style="left:93.31%;top:65.00%" href="#hub-6-t3">부서진 천사상</a><span class="hub-tag exit" style="left:77.81%;top:31.22%">출구 · 승강기</span></div></div><figcaption><span class="hub-key me">조작하는 세라</span><span class="hub-key crew">동료</span><span class="hub-key npc">주민·NPC</span><span class="hub-key spot">살펴볼 곳</span><span class="hub-key exit">다음 전투로</span><span>노란 테두리는 전투 정보를 주는 곳이에요. 이름을 누르면 대사가 열려요.</span></figcaption></figure><figure class="hub-view"><img class="hub-talk" src="./assets/f1dcbdd422b2ab49a2779097.webp" alt="중앙 탑 아래 광장에서 말을 건 화면" loading="lazy" width="1200" height="675"><figcaption>말을 걸었을 때의 화면</figcaption></figure>
 <ul class="hub-notes"><li>원본 기록을 서버 네 대에 나눠 담는다. 두 대만 끝까지 지키면 전부 되살릴 수 있다.</li><li>탑 안의 적은 쓰러져도 마지막 상태로 다시 출력된다. 쫓아가지 말고 자리를 지켜야 한다.</li><li>배양실의 복제체는 동료의 기술을 흉내 낸다. 하지만 서로를 돕지는 않는다.</li></ul>
 <details class="phase" open><summary><span class="label">도착</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">세라</span> <p>출석. 리나, 하린, 유진, 소라, 미카, 카이.</p></li>
@@ -1686,7 +1697,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">카이</span> <p>승강기는 십 분 뒤에 다시 내려온다. 그 전에는 못 올라가.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>그럼 십 분 쉬자. 장비 확인하고, 위에 뭐가 있는지 아는 만큼 맞춰 봐.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">미카 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-6-t0" class="phase"><summary><span class="label">미카 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">미카</span> <p>검문소 명단, 중계소 기록, 재배소 환자 명부…… 여기까지 오면서 모은 걸 전부 묶었어요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>한 사람도 안 빠졌어요?</p></li>
 <li class="line"><span class="speaker ally">미카</span> <p>네. 서버 네 대에 나눠 담을 거예요. 두 대만 남아도 다시 맞출 수 있게요.</p></li>
@@ -1694,13 +1705,13 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">미카</span> <p>환자를 볼 때 배운 거예요. 제일 어려운 건 치료가 아니라 순서를 정하는 거였어요.</p></li>
 <li class="line"><span class="speaker ally">미카</span> <p>가방은 제가 멜게요. 무겁지 않아요. 사람 이름이니까요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">살펴보기 · 빛나는 단말기 · 전투 정보</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-6-t1" class="phase"><summary><span class="label">살펴보기 · 빛나는 단말기 · 전투 정보</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">소라</span> <p>화면이 켜져 있어요. &#x27;손실 개체, 마지막 저장 상태로 재출력&#x27;.</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>탑 안에서는 쓰러뜨려도 다시 나온다. 같은 얼굴로.</p></li>
 <li class="line"><span class="speaker ally">소라</span> <p>그럼 끝이 없잖아요.</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>쫓아가면 그렇지. 저쪽은 우리가 지칠 때까지 같은 걸 보낼 거다. 자리를 지키면 된다. ……그리고 저 안에 나와 같은 얼굴도 있을 거야.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">집행관이었던 사람 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-6-t2" class="phase"><summary><span class="label">집행관이었던 사람 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker council">집행관이었던 사람</span> <p>여기까지 따라왔습니다. 저는 &#x27;아직 못 정함&#x27;입니다. 이름 판에 있는.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>아! 자리 넓게 비워 둔 그분! 이름은 정했어요?</p></li>
 <li class="line"><span class="speaker council">집행관이었던 사람</span> <p>아직입니다. 위층 배양실에서 제가 만들어졌습니다. 거기 있는 것들은 여러분의 기술을 흉내 낼 겁니다.</p></li>
@@ -1708,24 +1719,24 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker council">집행관이었던 사람</span> <p>기술만요. 옆 사람이 쓰러져도 돌아보지 않습니다. 저도 그랬습니다. ……그게 다르다는 걸 피난처에서 알았습니다.</p></li>
 <li class="line"><span class="speaker council">집행관이었던 사람</span> <p>내려오실 때까지 불을 켜 두겠습니다. 그건 제가 정했습니다.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">살펴보기 · 부서진 천사상</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-6-t3" class="phase"><summary><span class="label">살펴보기 · 부서진 천사상</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">하린</span> <p>날개가 부러졌어요. 받침에 글자가 있어요. &#x27;고르지 않아도 되는 평화를&#x27;.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>처음엔 진심이었을 거야. 다들 너무 지쳐 있었을 테니까.</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>그래도 저는요, 고르고 싶어요. 틀려도요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">리나</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-6-t4" class="phase"><summary><span class="label">리나</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">리나</span> <p>환각 속에서 그날 검문소를 또 봤어. 줄 서 있던 내 뒷모습.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>내가 조금만 늦었으면……</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>안 늦었잖아. 그리고 이번엔 내가 먼저 문을 열었고. 이제 그 장면, 꿈에 나와도 안 무서울 것 같아.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>그럼 오늘 야간 근무는 네가 먼저 서.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>그거랑 그건 다르지!</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">유진</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-6-t5" class="phase"><summary><span class="label">유진</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">유진</span> <p>승강기 정원은 여섯 명이라고 적혀 있습니다. 저희는 일곱입니다.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>누가 남을 생각은 아니지?</p></li>
 <li class="line"><span class="speaker ally">유진</span> <p>아닙니다. 짐을 줄였습니다. 이번에는 전원 같이 올라갑니다.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">카이</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-6-t6" class="phase"><summary><span class="label">카이</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">카이</span> <p>나는 기억을 넘겨받았다. 원본이 저 위에 있다는 뜻이지.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>만나면 어떻게 할 거야?</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>이름을 물어보려고. 그쪽이 대답하면…… 싸우지 않아도 될지 모르니까.</p></li>
@@ -1930,14 +1941,14 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 </article>
 <section class="chapter-end dialogue-only" id="ending-7" data-review="ending"><h3>막 결말 · 마지막 문</h3><p>복제 설비가 멈췄고 일행은 각자의 증언을 기록했다. 탑 아래서 회수된 자료가 모든 구역으로 전달됐다.
 중앙 코어에는 세 갈래의 방어막이 남아 있다.</p><p class="next">다음 이야기　·　이브 코어, 마지막 선택</p></section>
-<!--hub--><section class="chapter-end dialogue-only hub" id="hub-7" data-review="ending"><h3>막간 거점 · 탑 꼭대기 유리 정원</h3><img class="hub-art" src="./assets/hub-garden.webp" alt="탑 꼭대기 유리 정원" loading="lazy" width="1376" height="768"><p>막간 · 동트기 전. 직접 걸어 다니며 이야기를 듣고, ‘코어로 가는 다리’로 나가면 외곽 방어막 해제전(으)로 이어진다.</p>
+<!--hub--><section class="chapter-end dialogue-only hub" id="hub-7" data-review="ending"><h3>막간 거점 · 탑 꼭대기 유리 정원</h3><p>막간 · 동트기 전　·　다음 전투: 외곽 방어막 해제전</p><figure class="hub-view"><div class="hub-scroll"><div class="hub-stage"><img src="./assets/268d2418d931828378b6dbe0.webp" alt="탑 꼭대기 유리 정원 게임 화면" loading="lazy" width="1600" height="900"><span class="hub-tag me" style="left:39.06%;top:85.33%">세라 (조작)</span><a class="hub-tag crew key" style="left:62.00%;top:52.44%" href="#hub-7-t1">유진</a><a class="hub-tag crew key" style="left:42.94%;top:54.00%" href="#hub-7-t3">하린</a><a class="hub-tag crew" style="left:33.81%;top:61.56%" href="#hub-7-t5">미카</a><a class="hub-tag crew key" style="left:67.62%;top:64.00%" href="#hub-7-t2">카이</a><a class="hub-tag crew" style="left:72.56%;top:71.22%" href="#hub-7-t0">리나</a><a class="hub-tag crew" style="left:30.31%;top:72.78%" href="#hub-7-t4">소라</a><a class="hub-tag spot" style="left:51.44%;top:30.56%" href="#hub-7-t6">창밖의 도시</a><span class="hub-tag exit" style="left:84.50%;top:30.67%">출구 · 코어로 가는 다리</span></div></div><figcaption><span class="hub-key me">조작하는 세라</span><span class="hub-key crew">동료</span><span class="hub-key npc">주민·NPC</span><span class="hub-key spot">살펴볼 곳</span><span class="hub-key exit">다음 전투로</span><span>노란 테두리는 전투 정보를 주는 곳이에요. 이름을 누르면 대사가 열려요.</span></figcaption></figure><figure class="hub-view"><img class="hub-talk" src="./assets/999f676f64622dea09e53c68.webp" alt="탑 꼭대기 유리 정원에서 말을 건 화면" loading="lazy" width="1200" height="675"><figcaption>말을 걸었을 때의 화면</figcaption></figure>
 <ul class="hub-notes"><li>방어막은 세 갈래 길 끝의 노드 세 곳에 동시에 서야 열린다. 길마다 포대, 얼음, 철문이 있다.</li><li>코어는 힘을 모아 전장 전체를 친다. 그때는 표시된 냉각 구역 안만 안전하다.</li><li>완전체 앞에서는 바깥 바닥부터 무너진다. 가장자리에 오래 서 있지 말자.</li></ul>
 <details class="phase" open><summary><span class="label">도착</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">소라</span> <p>탑 안에 정원이 있을 줄은 몰랐어요. 꽃이 아직 살아 있어요.</p></li>
 <li class="line"><span class="speaker ally">미카</span> <p>다들 앉으세요. 상처부터 볼게요. 이번엔 저도 앉을게요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>다음은 코어야. 그 전에 한 명씩, 하고 싶은 얘기가 있으면 들을게.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">리나</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-7-t0" class="phase"><summary><span class="label">리나</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">리나</span> <p>이 피아노, 건반 세 개가 안 나와. 그래도 노래는 돼.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>너 피아노도 칠 줄 알았어?</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>야간 근무 때 라디오로 배웠지. 네가 졸 때마다. ……세라, 나 그날 이후로 계속 묻고 싶었어. 무섭지 않았어?</p></li>
@@ -1945,7 +1956,7 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">리나</span> <p>봤어. 그래서 따라간 거야. 떨면서도 나오는 사람이라서.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>끝나면 완주할게. 안 나오는 건반은 네가 입으로 불러.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">유진 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-7-t1" class="phase"><summary><span class="label">유진 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">유진</span> <p>정찰 결과입니다. 길은 셋. 포대, 얼음, 철문. 끝에 노드가 하나씩 있습니다.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>하나씩 끌 수는 없고?</p></li>
 <li class="line"><span class="speaker ally">유진</span> <p>세 사람이 동시에 서야 합니다. 한 명이라도 늦으면 처음부터입니다.</p></li>
@@ -1953,14 +1964,14 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">유진</span> <p>예. 그리고 대장님, 그 아이 이름을 물으러 가기로 했습니다. 그러니 저는 반드시 내려갑니다.</p></li>
 <li class="line"><span class="speaker ally">유진</span> <p>갑옷 끈은 두 번 확인했습니다. 대장님 것도 풀려 있습니다.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">카이 · 전투 정보</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-7-t2" class="phase"><summary><span class="label">카이 · 전투 정보</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">카이</span> <p>그자의 기억이 조금 넘어왔다. 코어 앞에서 보초를 서던 기억.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>괜찮아?</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>쓸모 있는 부분만 말하지. 코어는 달아오르면 한꺼번에 뿜는다. 그때 바닥에 식는 자리가 생겨. 거기로 뛰어.</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>나머지 기억은…… 혼자 서 있었다는 것뿐이다. 아주 오래. 이제 내가 대신 기억해 두려고.</p></li>
 <li class="line"><span class="speaker ally">카이</span> <p>꽃 이름을 물었더니 아무도 모르더군. 내가 지어도 되나.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">하린 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-7-t3" class="phase"><summary><span class="label">하린 · 전투 정보</span><small>5줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">하린</span> <p>목소리가 이제 또렷해요. 이브가 아니라, 묶여 있는 집행관들이에요. 다들 &#x27;바닥이 무너진다&#x27;고 해요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>경고해 주는 거구나.</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>네. 마지막까지 누굴 도우려고 해요. 그래서 꼭 꺼내 주고 싶어요.</p></li>
@@ -1968,18 +1979,18 @@ footer{margin:22px 0;color:var(--muted);font-size:.8rem}
 <li class="line"><span class="speaker ally">하린</span> <p>대장님이 &#x27;날 봐&#x27;라고 했잖아요. 이제는요, 안 봐도 할 수 있어요. 그래도 봐 주세요.</p></li>
 <li class="line"><span class="speaker ally">하린</span> <p>손, 하나도 안 떨려요. 보세요!</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">소라</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-7-t4" class="phase"><summary><span class="label">소라</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">소라</span> <p>내려가는 길에 표시를 다 해 뒀어요. 분필로 별을요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>소은이한테 배운 거네.</p></li>
 <li class="line"><span class="speaker ally">소라</span> <p>네. &#x27;여기 왔다&#x27;가 아니라 &#x27;이쪽으로 돌아가&#x27;라는 뜻으로요. 언니 쪽 별은 그런 뜻이에요.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">미카</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-7-t5" class="phase"><summary><span class="label">미카</span><small>4줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">미카</span> <p>물이 말랐는데 분수 안에 동전이 있어요. 누가 소원을 빌었나 봐요.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>하나 던질래요?</p></li>
 <li class="line"><span class="speaker ally">미카</span> <p>소원은 됐고요, 약속으로 할게요. 여기 일곱 명, 내일 아침 회진 때 전부 자리에 있기.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>……네. 지킬게요, 선생님.</p></li>
 </ol></div></details>
-<details class="phase"><summary><span class="label">살펴보기 · 창밖의 도시</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
+<details id="hub-7-t6" class="phase"><summary><span class="label">살펴보기 · 창밖의 도시</span><small>3줄</small></summary><div class="phase-inner"><ol class="lines dialogue-lines">
 <li class="line"><span class="speaker ally">세라</span> <p>7구역이 저렇게 작았나. 저 안이 세상의 전부인 줄 알았는데.</p></li>
 <li class="line"><span class="speaker ally">리나</span> <p>검문소 불빛 보인다. 오늘 야간 근무는 누가 설까.</p></li>
 <li class="line"><span class="speaker ally">세라</span> <p>아침이 되면 물어보자. 이름부터.</p></li>
@@ -2496,6 +2507,11 @@ const resizeNav = () => {toc.open = !mobile.matches};
 resizeNav();
 mobile.addEventListener('change', resizeNav);
 toc.addEventListener('click', event => {if (mobile.matches && event.target.closest('a')) toc.open = false});
+// 거점 이름표를 누르면 그 사람의 대사를 연다
+document.addEventListener('click', event => {
+  const link = event.target.closest('a.hub-tag');
+  if (link) document.querySelector(link.getAttribute('href')).open = true;
+});
 const inspector = document.querySelector('#inspect');
 const inspectImage = inspector.querySelector('img');
 const inspectArea = inspector.querySelector('.inspect-scroll');
