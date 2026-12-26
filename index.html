@@ -1907,13 +1907,18 @@ function surface(p,dx,dy){if(typeof drainOnStage==="function"&&drainOnStage())re
   return {x:b.x+(dx-dy)*70,y:b.y+(dx+dy)*31+(level(p)===1&&!(window.stageFlat&&stageFlat())?rise*(p.x===offset+2?dx:dy):0)};
 }
 function nearest(p){if(typeof drainOnStage==="function"&&drainOnStage())return drainPickTile(p);
+  const found=[];
   for(const q of game.field){
     const b=project(q),x=(p.x-b.x)/70,y=p.y-b.y;
     const s=level(q)===1&&!(window.stageFlat&&stageFlat())?rise:0;
     const dx=(y+x*(q.y===offset+2?31+s:31))/(62+s);
-    if(Math.max(Math.abs(dx),Math.abs(dx-x))<=.50001)return q;
+    if(Math.max(Math.abs(dx),Math.abs(dx-x))<=.50001)found.push({q,d:Math.max(Math.abs(dx),Math.abs(dx-x))});
   }
-  return null;
+  if(found.length<2)return found[0]?.q??null;
+  // 높은 단의 윗면은 뒤쪽 낮은 칸을 가린다. 겹친 자리에서는 지금 고를 수 있는 칸을 먼저, 그다음 한가운데에 가까운 칸을 고른다.
+  const u=hero(),kind=charge?.kind||armed||modeOn(null);
+  const fits=found.filter(({q})=>ready(u)&&inRange(u,q,kind)),list=fits.length?fits:found;
+  return list.sort((a,b)=>a.d-b.d||b.q.x+b.q.y-a.q.x-a.q.y)[0].q;
 }
 // Keep every playable tile in view without scrolling into the unused margins.
 const viewX=x=>drainOnStage()?clamp(x,-252,252):stageMap()?.layout.wide?clamp(x,-520,520):clamp(x,-400,400),viewY=y=>drainOnStage()?clamp(y,-80,167):stageMap()?.layout.wide?clamp(y,-328,472):clamp(y,-238,310);
@@ -14888,8 +14893,9 @@ async function playTown(act,done,assetsReady,preview=false){
   assetsReady?.();
   const t0=performance.now();last=t0;
   (function loop(now){
-    if(!canvas.isConnected||curtain.hidden)return;
+    if(!canvas.isConnected)return;
     requestAnimationFrame(loop);
+    if(curtain.hidden){last=now;return}   // 거점에서 전직하는 동안은 쉬었다가 돌아오면 이어 그린다
     now=Math.max(now,last);const dt=Math.min(.05,(now-last)/1000);last=now;now0=(now-t0)/1000;
     tick(dt);idleLook(now0);draw(now0);
   })(t0);
