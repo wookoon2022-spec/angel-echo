@@ -1482,13 +1482,13 @@ const roster=[
 ];
 const spells=[
   {name:"불씨",range:5,cast:0,power:140,info:"한 칸에 즉시 140 피해"},
-  {name:"쌍뢰",range:5,cast:4,power:230,info:"붙어 있는 두 칸에 230 피해"},
-  {name:"별비",range:4,cast:5,power:270,info:"2 × 2칸에 각각 270 피해"},
-  {name:"뇌광",range:4,cast:0,power:111,info:"한 칸에 즉시 111 피해"},
+  {name:"쌍뢰",range:5,cast:4,power:260,info:"붙어 있는 두 칸에 각각 260 피해"},
+  {name:"별비",range:4,cast:5,power:300,info:"2 × 2칸에 각각 300 피해"},
+  {name:"뇌광",range:4,cast:0,power:200,info:"한 칸에 즉시 200 피해 · 물 위의 적에게 25% 더"},
   {name:"불의 검",support:true,range:7,cast:3,power:0,info:"아군 병사 한 명의 공격력 44초간 60% 증가"},
   {name:"별의 파동",range:0,cast:15,power:600,info:"자신 중심 4칸 이내 모든 적에게 600 피해"},
-  // 6~11번은 세라가 전직하면 뇌광 자리에 들어가는 전용 마법
-  {name:"여명탄",range:5,cast:1.2,power:190,info:"한 칸에 190 피해 · 그 칸을 2초 동안 밝혀요"},
+  // 6~11번은 세라가 전직하면 더해지는 전용 마법
+  {name:"여명탄",range:5,cast:1.2,power:230,info:"한 칸에 230 피해 · 그 칸을 2초 동안 밝혀요"},
   {name:"별의 소나기",range:5,cast:3,power:220,info:"2 × 2칸에 220 피해 · 1초 뒤 중심에 140 추가 피해"},
   {name:"해방의 검",support:true,range:3,cast:.4,power:0,ask:"검을 받을 동료를 선택하세요",info:"아군 한 명의 다음 일반 공격 두 번에 80 추가 피해"},
   {name:"귀환 표식",support:true,range:3,cast:.3,power:0,ask:"자리를 기록할 동료를 선택하세요",info:"동료의 자리를 기록해 3초 뒤 그 칸으로 되돌려요"},
@@ -1503,7 +1503,8 @@ const skills=[null,
   {name:"전력 베기",info:"공격력 30% 증가 · 행동 대기 30% 증가"}
 ];
 // 6막에서 고르는 별의 파동 강화: quick = 시전 9초, bind = 맞은 적의 행동 게이지 40% 감소
-// 오래 모으는 마법일수록 세다: 즉시 140 → 4초 230 → 5초 270 → 15초 600. 9초로 줄인 빠른 파동은 450.
+// 불씨는 멀리 닿고 빨리 돌아오는 기본 공격, 뇌광은 가까이서 세게 치고 조금 더 쉰다(쉬는 시간은 jobtree.js의 magicRest).
+// 오래 모으는 마법일수록 세다: 즉시 140·200 → 4초 260 → 5초 300 → 15초 600. 9초로 줄인 빠른 파동은 450.
 // 적이 쓰는 같은 마법은 전투 균형을 맞춘 예전 위력을 그대로 쓴다.
 const FOE_SPELL_POWER=[140,196,163,111,0,108];
 const spellPower=(u,id)=>u.team?FOE_SPELL_POWER[id]:id===5&&u.waveUpgrade==="quick"?450:spells[id].power;
@@ -1642,7 +1643,7 @@ class Battle{
   executeOrder(u,p,kind,c,spell){
     if(!this.canUse(u,p,kind,spell))return false;
     const special=kind==="skill",magic=kind==="magic",power=clamp(c);
-    u.ap=0;u.guard=false;u.wait=u.recover*restRate(u,kind);
+    u.ap=0;u.guard=false;u.wait=magic&&!u.team?magicRest(u.recover,spell):u.recover*restRate(u,kind);
     if(special&&u.art)return startArt(this,u,p);
     if(special){
       if(u.role<=1){if(u.art)return startArt(this,u,p);if(u.heal)return jobHeal(this,u,healTarget(this,u,p));u.wait*=2;u.guard="iron";this.effect("guard",u);return true}
@@ -2802,7 +2803,8 @@ const OBJECTIVE_SLOT='@목표@',rules='<dl>'+
 '<dt>목표</dt><dd>'+OBJECTIVE_SLOT+'</dd>'+
 '<dt>이동</dt><dd>아군을 선택하고 빈칸을 누르세요. 빈 땅을 끌면 지도를 둘러봅니다.</dd>'+
 '<dt>공격</dt><dd>적을 누르세요. 병사는 길게 누를수록 공격이 강해집니다. 적 체력바를 터치하면 정보를 봅니다.</dd>'+
-'<dt>조준</dt><dd>발사 1초 전부터는 겨눈 상대를 따라갑니다. 그 전에 벗어나도 가까이 있으면 스쳐서 절반을 맞습니다. 적의 공격도 같지만, 이름이 뜨는 적 기술은 붉은 칸을 벗어나면 피합니다.</dd>'+
+'<dt>조준</dt><dd>아군의 공격은 발사 1초 전부터 겨눈 적을 따라가고, 적이 그 전에 벗어나도 가까이 있으면 스쳐서 절반을 줍니다.</dd>'+
+'<dt>회피</dt><dd>적의 사거리 밖으로 나가면 공격을 피합니다. 발사 1초 전보다 일찍 움직이면 겨눈 칸만 벗어나도 피합니다. 이름이 뜨는 적 기술은 언제든 붉은 칸을 벗어나면 피합니다.</dd>'+
 '<dt>마법</dt><dd>마법을 고른 뒤 목표를 누르면 시전합니다. 머리 위의 이전을 누르면 스킬 목록으로 돌아갑니다.</dd>'+
 '<dt>방어</dt><dd>자신을 누르면 방향을 바꾸거나 방어할 수 있습니다. 방어는 피해 '+guardReduction("basic")+'% 감소에 대기 시간 절반, 철벽은 피해 '+guardReduction("iron")+'% 감소에 대기 시간 두 배입니다.</dd>'+
 '<dt>지형</dt><dd>고지에서 아래로 공격하면 높이 한 단계당 피해 +10%. 눈더미·모래더미·웅덩이는 이동력 2칸을 소모합니다. 불길은 진입 시 6, 머무르면 초당 12의 피해를 줍니다.</dd>'+
@@ -2948,7 +2950,7 @@ function tag(text,x,y,color){
   ctx.beginPath();ctx.roundRect(x-w/2,y-11,w,22,5);ctx.fill();ctx.stroke();
   ctx.fillStyle=color;ctx.fillText(text,x,y+1);ctx.restore();
 }
-function tile(p,fill,stroke,width=1.5){const clip=drainOnStage()&&drainClip(p);if(clip){ctx.save();clipDrainTerrain(ctx,p)}
+function tile(p,fill,stroke,width=1.5){if(drainOnStage()&&fill===palettes.move[1]&&isPlank(p.x,p.y))fill="#1c7dffb4";const clip=drainOnStage()&&drainClip(p);if(clip){ctx.save();clipDrainTerrain(ctx,p)}
   path([[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]].map(([x,y])=>surface(p,x*.47,y*.47)),stroke,width,fill);if(clip)ctx.restore();
 }
 function marker(u,a,p){if(a.enemySkill){enemySkillGround(u,a);return}
@@ -3281,17 +3283,17 @@ function skillIntel(u){
   if(u.art){
     const t=u.art;
     return {name:u.skill.name,type:t.aim==="foe"?"견제 기술":"지원 기술",tint:t.aim==="foe"?"attack":"support",icon:rune(kitRune(u)),stats:[
-      ["시전 시간",t.cast?t.cast+"초":"즉시"],["사거리",t.reach?t.reach+"칸":"자신"],["효과 범위",u.kitJob==="치유석"&&skillRank(u)>=3?"둘레 3칸":t.range],["효과",u.skill.info],["쓴 뒤 대기",restTime(u.recover*u.kitRest)+"초 · 일반 공격 "+restTime(u.recover*ATTACK_REST)+"초"]]};
+      ["시전 시간",t.cast?t.cast+"초":"즉시"],["사거리",t.reach?t.reach+"칸":"자신"],["효과 범위",u.kitJob==="치유석"&&skillRank(u)>=3?"둘레 3칸":t.range],["효과",u.skill.info],["쓴 뒤 대기",restTime(u.recover*u.kitRest)+"초 · 일반 공격 "+restTime(u.recover*attackRest(jobTierOf(u.job in JOBS?u.job:null)))+"초"]]};
   }
   if(u.heal){
     return {name:u.skill.name,type:"회복 기술",tint:"support",icon:rune(kitRune(u)),stats:[
       ["시전 시간","즉시"],["사거리",u.healRange+"칸"],["효과 범위",u.healWave?"아군과 둘레 "+(skillRank(u)>=3?3:2)+"칸 모두":"다친 아군 1명"],
-      ["회복량","최대 "+Math.round(u.heal*(u.lvMul||1))],["쓴 뒤 대기",restTime(u.recover*u.kitRest)+"초 · 일반 공격 "+restTime(u.recover*ATTACK_REST)+"초"]]};
+      ["회복량","최대 "+Math.round(u.heal*(u.lvMul||1))],["쓴 뒤 대기",restTime(u.recover*u.kitRest)+"초 · 일반 공격 "+restTime(u.recover*attackRest(jobTierOf(u.job in JOBS?u.job:null)))+"초"]]};
   }
   const extra=u.tech?.cast??(u.role===2?.75:0);
   return {name:u.skill.name,type:"공격 기술",tint:"attack",icon:rune(kitRune(u)),stats:[
     ["시전 시간",(windup(0)+extra).toFixed(2)+"~"+(windup(1)+extra).toFixed(2)+"초"],
-    ["사거리",techReach(u,"skill")+"칸"],["효과 범위",u.tech?.range??(u.role===2?"목표와 인접한 5칸":"1칸")],["효과",u.skill.info],...(u.kits?[["쓴 뒤 대기",restTime(u.recover*u.kitRest)+"초 · 일반 공격 "+restTime(u.recover*ATTACK_REST)+"초"]]:[])]};
+    ["사거리",techReach(u,"skill")+"칸"],["효과 범위",u.tech?.range??(u.role===2?"목표와 인접한 5칸":"1칸")],["효과",u.skill.info],...(u.kits?[["쓴 뒤 대기",restTime(u.recover*u.kitRest)+"초 · 일반 공격 "+restTime(u.recover*attackRest(jobTierOf(u.job in JOBS?u.job:null)))+"초"]]:[])]};
 }
 function skillIntelMarkup({name,type,tint,icon,stats}){
   return `<div class="skillIntel ${tint}"><div class="skillIntelHead"><span class="skillIntelIcon">${icon}</span>
@@ -4258,7 +4260,9 @@ function threatened(u,foes){
 }
 // 마법사가 지금 바로(시전 0초) 때릴 수 있는 마법
 function instant(u,e){
-  const ground=groundType(attackTile(u,e,"magic")),order=ground==="water"||ground==="wet"?[3,0,6]:[0,3,6];
+  const ground=groundType(attackTile(u,e,"magic")),wet=ground==="water"||ground==="wet";
+  // 센 뇌광을 먼저 쓰고, 불씨 한 번으로 쓰러질 적에게는 대기가 짧은 불씨를 쓴다
+  const order=!wet&&!e.guard&&e.hp<=spells[0].power*(u.lvMul||1)?[0,3,6]:[3,0,6];
   for(const s of order)if(game.canUse(u,attackTile(u,e,"magic",s),"magic",s))return s;
   return -1;
 }
@@ -5819,7 +5823,7 @@ function clipDrainTerrain(c,p){
 function drainPickTile(p){
   const worldX=(p.x+margin+camera.x-drain.x)*drainImageWidth/drain.w;
   const worldY=(p.y+margin+camera.y-drain.y)*drainImageHeight/drain.h;
-  if(!drainClear(worldX,worldY))return null;
+  const clear=drainClear(worldX,worldY);
   let best=null,distance=Infinity;
   for(const q of game.field){
     const b=drainSurfacePoint(q),sx=(p.x-b.x)/70,sy=p.y-b.y;
@@ -5828,13 +5832,14 @@ function drainPickTile(p){
     const a=stair&&q.x===6?31-rise/2:31,beta=stair&&q.x===12?31-rise/2:31;
     const dy=(sy-a*sx)/(a+beta),dx=dy+sx;
     if(Math.max(Math.abs(dx),Math.abs(dy))>.50001)continue;
-    if(!drainClip(q)?.some(poly=>insideDrainPolygon(worldX,worldY,poly)))continue;
+    // 레버로 내린 발판은 물 위에 떠 있어 땅 모양을 따지지 않고 칸 그대로 누를 수 있다.
+    if(!isPlank(q.x,q.y)&&(!clear||!drainClip(q)?.some(poly=>insideDrainPolygon(worldX,worldY,poly))))continue;
     const score=dx*dx+dy*dy;
     if(score<distance){best=q;distance=score}
   }
   // 다리 널판은 칸보다 조금 넓다. 널판 어디를 눌러도 가장 가까운 다리 칸으로 친다.
   const bridge=drainBridges.find(b=>insideDrainPolygon(worldX,worldY,b.deck));
-  if(!best&&bridge)for(const q of game.field)if(q.x===bridge.x&&q.y>=bridge.first&&q.y<=bridge.last){
+  if(!best&&clear&&bridge)for(const q of game.field)if(q.x===bridge.x&&q.y>=bridge.first&&q.y<=bridge.last){
     const b=drainSurfacePoint(q),score=((p.x-b.x)/70)**2+((p.y-b.y)/31)**2;
     if(score<distance){best=q;distance=score}
   }
@@ -5968,7 +5973,7 @@ const J=(base,over)=>({...JOBS[base],...(base==="기병"?horse:{}),tech:null,art
 Object.assign(JOBS,{
   "검투사":J("전사",{tier:2,hp:1.18,atk:1.24,steps:4,recover:7.5,gear:"쌍검",passive:"행동 대기 7.5초",
     desc:"두 자루 칼을 엇갈려 내리쳐 한 적을 몰아붙인다.",
-    tech:{power:.75,twin:.8,cast:.1,range:"1칸에 두 번"},skill:{name:"엇박자",info:"한 칸을 75% 피해로 두 번 베어요 · 두 번째 칼은 0.8초 뒤",strong:"한 칸을 90% 피해로 두 번 베어요 · 0.8초 뒤 두 번째 칼은 양옆 칸까지 닿아요"},
+    tech:{power:.85,twin:.8,pierce:true,cast:.1,range:"1칸에 두 번"},skill:{name:"엇박자",info:"한 칸을 85% 피해로 두 번 베어요 · 방어와 갑옷을 무시하고 방어를 풀어요 · 두 번째 칼은 0.8초 뒤",strong:"한 칸을 102% 피해로 두 번 베어요 · 방어와 갑옷을 무시하고 방어를 풀어요 · 0.8초 뒤 두 번째 칼은 양옆 칸까지 닿아요"},
     traits:["등 뒤 공격 피해 10% 증가","두 번째 베기가 양옆 칸까지 닿아요"]}),
   "중갑병":J("전사",{tier:2,hp:1.35,atk:1.13,steps:3,recover:8.5,armor:.16,gear:"대형 방패",passive:"받는 피해 16% 감소",
     desc:"이동을 줄이는 대신 동료 앞에 서서 길목을 오래 지킨다.",
@@ -5976,7 +5981,7 @@ Object.assign(JOBS,{
     traits:["둔화에 걸리지 않고 얼음에서 미끄러지지 않아요","엄호로 두 번까지 대신 맞아요"]}),
   "창기병":J("기병",{tier:2,hp:1.2,atk:1.22,range:2,steps:7,gear:"장창과 지상 탈것",passive:"이동 7칸 · 사거리 2칸 · 빠른 재이동",
     desc:"넓은 전장을 돌아가거나 한 칸 떨어진 적에게 창을 뻗는다.",
-    tech:{power:1.3,shape:"line",length:2,cast:.4,delay:1.6,range:"일직선 2칸"},skill:{name:"꿰뚫기",info:"바라보는 방향 두 칸을 130% 피해로 꿰뚫고 적의 행동을 1.6초 늦춰요"},
+    tech:{power:1.3,shape:"line",length:2,cast:.4,delay:1.6,rest:1,range:"일직선 2칸"},skill:{name:"꿰뚫기",info:"바라보는 방향 두 칸을 130% 피해로 꿰뚫고 적의 행동을 1.6초 늦춰요"},
     traits:["이동한 뒤 처음 받는 정면 피해 20% 감소","끝 칸의 적을 2초 동안 묶어요"]}),
   "비행기병":J("기병",{tier:2,hp:1.02,atk:1.18,steps:6,fly:2,gear:"활공 날개와 단창",passive:"이동 6칸 · 빠른 재이동",
     desc:"날개를 펴고 장애물 너머로 뛰어들어 적진을 흔든다.",
@@ -5984,11 +5989,11 @@ Object.assign(JOBS,{
     traits:["이동할 때 절벽과 상자, 적을 넘어 다녀요","착지하면 보호막 150을 얻어요"]}),
   "석궁병":J("궁병",{tier:2,hp:.9,atk:1.14,range:5,steps:3,recover:8.5,gear:"중석궁",passive:"사거리 5칸",
     desc:"자리 이동이 느린 대신 멀리 있는 적을 못 박아 둔다.",
-    tech:{power:1.45,root:2,cast:.9,range:"1칸"},skill:{name:"쇠못 화살",info:"145% 피해 · 맞은 적은 2초 동안 움직이지 못해요"},
+    tech:{power:1.45,root:2,cast:.9,rest:1,range:"1칸"},skill:{name:"쇠못 화살",info:"145% 피해 · 맞은 적은 2초 동안 움직이지 못해요",strong:"174% 피해 · 맞은 적은 3초 동안 움직이지 못해요 · 적의 방어를 풀어요"},
     traits:["방어 중인 적에게 피해 15% 증가","쇠못 화살이 적의 방어를 풀어요"]}),
   "마궁수":J("궁병",{tier:2,hp:.83,atk:1.18,range:4,steps:4,gear:"증폭궁",passive:"사거리 4칸 · 이동 4칸",
     desc:"빛으로 엮은 화살로 줄지어 선 적을 함께 꿰뚫는다.",
-    tech:{power:1.2,beam:.6,cast:.5,range:"목표까지 일직선"},skill:{name:"빛살",info:"목표에 120%, 사선에 놓인 다른 적에게 60% 피해"},
+    tech:{power:1.35,beam:.9,cast:.5,rest:1,range:"목표까지 일직선"},skill:{name:"빛살",info:"목표에 135%, 사선에 놓인 다른 적에게 90% 피해"},
     traits:["받는 마법 피해 15% 감소","꿰뚫은 적마다 마지막 타격 15% 증가(최대 45%)"]}),
   "치유사":J("수도사",{tier:2,hp:.95,atk:.88,heal:440,healRange:5,healWave:1,gear:"의료 지팡이",passive:"회복 사거리 5칸",
     desc:"멀리서도 다친 동료를 살피고, 곁의 동료까지 함께 돌본다.",
@@ -6035,7 +6040,7 @@ Object.assign(JOBS,{
     traits:["물과 험한 땅에서도 이동력을 더 쓰지 않아요","끌려온 적을 1.5초 동안 묶어요"]}),
   "바람기수":J("기병",{tier:3,hp:1.14,atk:1.28,steps:7,fly:1,gear:"구조용 날개",passive:"이동 7칸 · 날아서 이동",
     desc:"외딴곳에 남은 동료를 바람에 태워 데려온다.",
-    art:{aim:"self",reach:7,cast:.4,range:"둘레 7칸의 모두"},skill:{name:"공중 구조",info:"둘레 7칸 안의 동료와 주민을 모두 자기 곁으로 한꺼번에 데려와 보호막 200을 줘요 · 둘레 2칸의 적은 바람에 170% 피해를 입고 밀려나요"},
+    art:{aim:"self",reach:7,cast:.4,rest:1.35,range:"둘레 7칸의 모두"},skill:{name:"공중 구조",info:"둘레 7칸 안의 동료와 주민을 모두 자기 곁으로 한꺼번에 데려와 보호막 200을 줘요 · 둘레 2칸의 적은 바람에 170% 피해를 입고 밀려나요"},
     traits:["둔화에 걸리지 않아요","구조한 동료의 체력 240 회복"]}),
   "비룡기사":J("기병",{tier:3,hp:1.22,atk:1.38,steps:6,fly:1,gear:"비룡형 기동 장갑",passive:"이동 6칸 · 날아서 이동",
     desc:"하늘에서 내리꽂혀 적의 등 뒤를 차지한다.",
@@ -6086,7 +6091,7 @@ Object.assign(JOBS,{
     art:{aim:"cell",reach:6,cast:1.2,range:"가로 5칸 × 앞뒤 3칸"},skill:{name:"유빙",info:"가로 다섯 칸에 4초 동안 얼음벽을 세워요 · 벽과 앞뒤 칸의 적에게 185% 피해, 3초 동안 두 배 느리게 걸어요"},
     traits:["얼음 위에 서 있으면 행동 대기 1초 단축","벽이 사라질 때 옆 칸의 적에게 100% 피해"]})
 });
-// 세라: 2차에서 뇌광 자리에 전용 마법이 들어가고, 3차에서는 그 마법을 둔 채 하나가 더 늘어난다. spell은 engine.js의 spells 번호.
+// 세라: 2차에서 전용 마법이 기본 마법 하나를 대신하고, 3차에서는 그 마법을 둔 채 하나가 더 늘어난다. spell은 engine.js의 spells 번호.
 const sera=(tier,hp,spell,gear,desc,traits,line)=>({sera:true,role:0,tier,hp,spell,gear,desc,traits,passive:"전용 마법 「"+spells[spell].name+"」",skill:spells[spell],line0:line});
 Object.assign(JOBS,{
   "여명술사":sera(2,1.03,6,"태양 지팡이","어둠을 밀어내는 빛으로 적의 자리를 밝힌다.",["밝힌 칸의 적이 화살에 받는 피해 15% 증가","여명탄이 십자로 번져 둘레에 90 피해"],"해가 뜨는 쪽으로 가자."),
@@ -6100,9 +6105,12 @@ Object.assign(JOBS,{
 // 직업마다 강점과 약점이 뚜렷하도록 능력치를 한곳에서 맞춘다: [체력, 공격력, 이동, 사거리, 행동 대기(초), 받는 피해 감소]
 // 전사는 단단하고 묵직하게, 기병은 튼튼하고 멀리, 궁수는 약하지만 아주 멀리서, 술사는 넓고 강하게, 수도사는 동료를 살린다. 행동 대기는 모두 다르다.
 // 행동 대기에 곱하는 값. 일반 공격은 빨리 돌아오고, 기술은 셀수록 오래 쉰다.
-const ATTACK_REST=.7,SKILL_REST=[1,1,1.15,1.35],SUPPORT_REST=[1,1,.85,1.1];
-// 마법을 쓴 뒤 쉬는 시간: 메테오는 두 배
-const magicRest=(recover,id)=>recover*(id===METEOR?2:1);
+// 기술마다 따로 정하려면 tech.rest나 art.rest에 적는다. 3차는 기술이 훨씬 세져서 일반 공격도 더 빨리 돌아온다.
+const attackRest=tier=>tier>2?.6:.7;
+const SKILL_REST=[1,1,1.15,1.35],SUPPORT_REST=[1,1,.85,1.1];
+// 마법을 쓴 뒤 쉬는 시간: 기본 공격인 불씨는 짧고, 같은 즉시 마법이라도 센 뇌광은 길고, 메테오는 두 배
+const MAGIC_REST={0:.85,3:1.1};
+const magicRest=(recover,id)=>recover*(id===METEOR?2:MAGIC_REST[id]??1);
 const restTime=n=>Math.round(n*10)/10;
 const JOB_STATS={
   "전사":[1.3,1.2,4,1,8],"검투사":[1.15,1.42,5,1,7],"중갑병":[1.65,1,3,1,9.1,.25],
@@ -6119,7 +6127,7 @@ for(const [name,j] of Object.entries(JOBS)){
   const s=JOB_STATS[name];
   if(s){[j.hp,j.atk,j.steps,j.range,j.recover]=s;j.armor=s[5]??0}
   else j.recover=SERA_WAIT[name];
-  j.passive=j.passive.replace(/행동 대기 [\d.]+초/,"공격 뒤 대기 "+restTime(j.recover*ATTACK_REST)+"초").replace(/이동 \d+칸/,"이동 "+j.steps+"칸")
+  j.passive=j.passive.replace(/행동 대기 [\d.]+초/,"공격 뒤 대기 "+restTime(j.recover*attackRest(j.tier))+"초").replace(/이동 \d+칸/,"이동 "+j.steps+"칸")
     .replace(/(회복 )?사거리 \d+칸/,(m,heal)=>heal?m:"사거리 "+j.range+"칸").replace(/받는 피해 \d+% 감소/,"받는 피해 "+Math.round(j.armor*100)+"% 감소");
   j.tier??=1;
   const next=NEXT_JOBS[name]??[];
@@ -6173,7 +6181,7 @@ function applyJob(u,i,name=jobs[i],lv=party[i]?.lv??1){
   if(u.team)return;
   u.rank=jobRank(j?name:null,lv);
   if(!j)return;
-  if(j.sera){   // 세라: 2차에서 뇌광이, 3차에서 약한 마법 둘이 빠지고 전용 마법이 들어온다. 마법은 늘 여섯 개 이하다
+  if(j.sera){   // 세라: 2차에서 기본 마법 하나가, 3차에서 약한 마법 둘이 빠지고 전용 마법이 들어온다. 마법은 늘 여섯 개 이하다
     u.seraJob=name;u.max=u.hp=Math.round(u.max*j.hp);u.passive=j.passive;
     u.seraPast=JOBS[j.from]?.sera?j.from:null;if(u.spellIds)u.spellIds=seraSpells(name,u.spellIds);
     u.recover=u.wait=j.recover;
@@ -6236,12 +6244,13 @@ function autoHeal(party){
   return false;
 }
 
-// 전직하면 빠지는 약한 마법: 2차는 뇌광, 3차는 두 개 더. 바로 쓰는 마법이 하나는 남아야 해서 기록술사 계열은 불씨를 둔다
-const SERA_DROPS={"2차":[3],"여명술사":[3,0,1],"기록술사":[3,1,2]};
+// 전직하면 빠지는 마법. 여명술사는 여명탄이 뇌광을 대신한다. 기록술사는 새 마법이 공격이 아니라서 뇌광 대신 쌍뢰가 빠진다.
+// 3차는 두 개 더 빠지고 메테오가 들어온다. 바로 쓰는 마법이 하나는 남아야 해서 기록술사 계열은 불씨를 둔다
+const SERA_DROPS={2:{"여명술사":[3],"기록술사":[1]},3:{"여명술사":[3,0,1],"기록술사":[3,1,2]}};
 // 그 직업의 세라가 쓰는 마법. 배운 기본 마법에서 약한 것을 빼고 전용 마법을 더한다
 function seraSpells(name,learned=[0,1,2,3,4,5]){
   const j=JOBS[name];if(!j)return learned;
-  const third=j.tier>2,drops=SERA_DROPS[third?j.from:"2차"];
+  const third=j.tier>2,drops=SERA_DROPS[j.tier][third?j.from:name];
   return [...learned.filter(s=>s<6&&!drops.includes(s)),...(third?[JOBS[j.from].spell]:[]),j.spell,...(third?[METEOR]:[])];
 }
 const seraNew=name=>{const j=JOBS[name];return j?j.tier>2?[j.spell,METEOR]:[j.spell]:[]};
@@ -6304,9 +6313,9 @@ function promotionDesk(){
     for(const [n,b] of Object.entries(nodes)){b.setAttribute("aria-pressed",String(n===name));b.classList.toggle("onPath",path.includes(n))}
     for(const p of board.querySelectorAll("path"))p.classList.toggle("onPath",path.includes(p.dataset.to));
     const power=j&&!sera?Math.round(130*j.atk)+"~"+Math.round(205*j.atk):"";
-    const acts=sera?seraActions(name):[{name:"일반 공격",kind:"attack",label:"일반",info:`사거리 ${j.range}칸 · 피해 ${power}`,cast:windup(0),rest:j.recover*ATTACK_REST},...skillActions(name).map((a,n)=>{const k=jobKits(name)[n];return {...a,cast:k.heal?0:k.art?k.art.cast:windup(0)+(k.tech?.cast??0),rest:j.recover*k.rest}})];
+    const acts=sera?seraActions(name):[{name:"일반 공격",kind:"attack",label:"일반",info:`사거리 ${j.range}칸 · 피해 ${power}`,cast:windup(0),rest:j.recover*attackRest(j.tier)},...skillActions(name).map((a,n)=>{const k=jobKits(name)[n];return {...a,cast:k.heal?0:k.art?k.art.cast:windup(0)+(k.tech?.cast??0),rest:j.recover*k.rest}})];
     const facts=sera?[["체력",j?"+"+Math.round((j.hp-1)*100)+"%":"기본"],["마법",acts.length+"가지"]]:
-      [["체력",Math.round(1400*j.hp*(j.role===1?1.1:1))],["공격",power],["이동",j.steps+"칸"],["사거리",j.range+"칸"],["공격 대기",restTime(j.recover*ATTACK_REST)+"초"]];
+      [["체력",Math.round(1400*j.hp*(j.role===1?1.1:1))],["공격",power],["이동",j.steps+"칸"],["사거리",j.range+"칸"],["공격 대기",restTime(j.recover*attackRest(j.tier))+"초"]];
     const gone=sera&&j?seraSpells(j.tier>2?j.from:null).filter(s=>!seraSpells(name).includes(s)).map(s=>spells[s].name):[];
     detail.innerHTML=`<small>${path.length>1?path.slice(0,-1).join(" › ")+" ›":"1차 직업"}</small><h3>${name}</h3><p>${j?.desc??"불씨와 별빛을 다루며 기사단을 이끈다."}</p>
       <canvas width="800" height="508" aria-label="기술 시연"></canvas>
@@ -6469,20 +6478,20 @@ const spellRank=(u,id)=>u.seraPast&&JOBS[u.seraPast].spell===id?3:u.rank||1;   /
 // 기술을 고르면 그 묶음의 값(skill·tech·art·heal …)이 인물에게 올라가고, 행동이 끝나면 0번으로 돌아온다.
 const KIT_BOOST=1.2;
 const kitOf=(name,j=JOBS[name])=>({job:name,k:1,rank:0,skill:j.skill,tech:!j.heal&&j.tech||null,art:j.art||null,heal:j.heal||0,healRange:j.healRange||j.art?.reach||HEAL_RANGE,healWave:j.healWave||0,
-  rest:(j.heal||name==="치유석"||["ally","self"].includes(j.art?.aim)?SUPPORT_REST:SKILL_REST)[JOBS[name]?.tier??2]});
+  rest:!j.heal&&(j.tech?.rest||j.art?.rest)||(j.heal||name==="치유석"||["ally","self"].includes(j.art?.aim)?SUPPORT_REST:SKILL_REST)[JOBS[name]?.tier??2]});
 const ownKits=name=>[kitOf(name),...(JOBS[name].extra??[]).map(e=>kitOf(e.job,e))];
 const louder=n=>Math.round(n*KIT_BOOST*100)/100;
 function strongKit(kit,name){
   const {tech:t,skill}=kit,info=skill.strong??skill.info.replace(/(\d+)%/g,(m,n)=>Math.round(n*KIT_BOOST)+"%")+" · "+JOBS[name].traits[1].replace(/보호막 (\d+)/,(m,n)=>"보호막 "+Math.round(n*KIT_BOOST));
   return {...kit,k:KIT_BOOST,rank:3,strong:true,skill:{name:skill.name+"+",info},heal:Math.round(kit.heal*KIT_BOOST),
-    tech:t&&{...t,power:louder(t.power),...(t.beam?{beam:louder(t.beam)}:{})}};
+    tech:t&&{...t,power:louder(t.power),...(t.beam?{beam:louder(t.beam)}:{}),...(t.root?{root:t.root+1}:{})}};
 }
 const kitCache={};
 const jobKits=name=>kitCache[name]??=[...ownKits(name),...(JOBS[name].tier>2?ownKits(JOBS[name].from).map(k=>strongKit(k,JOBS[name].from)):[])];
 const skillActions=name=>jobKits(name).map((k,index)=>({...k.skill,index,kind:"skill",label:k.strong?"강화 기술":k.heal||k.job==="치유석"?"회복":k.art&&["ally","self"].includes(k.art.aim)?"지원 기술":"기술"}));
 const kitFields=(k,n)=>({skill:k.skill,tech:k.tech,art:k.art,heal:k.heal,healRange:k.healRange,healWave:k.healWave,kitJob:k.job,kitK:k.k,kitRank:k.rank,kitRest:k.rest,kit:n});
 // 행동을 마친 뒤 쉬는 시간의 배수: 적은 그대로, 아군은 일반 공격이면 짧고 기술이면 그 기술의 값
-const restRate=(u,kind)=>u.team?1:kind==="attack"?ATTACK_REST:kind==="skill"&&u.kits?u.kitRest:1;
+const restRate=(u,kind)=>u.team?1:kind==="attack"?attackRest(JOBS[u.job]?.tier):kind==="skill"&&u.kits?u.kitRest:1;
 function setKit(u,n){if(u.kits?.[n]&&u.kit!==n&&!u.task)Object.assign(u,kitFields(u.kits[n],n))}
 const kitView=(u,n)=>u.kits?.[n]?Object.assign(Object.create(u),kitFields(u.kits[n],n)):u;
 const kitHeld=u=>typeof hero==="function"&&u===hero()&&!!(armed||charge)||typeof pendingSkill!=="undefined"&&pendingSkill?.u===u;
@@ -6589,7 +6598,8 @@ function techCan(b,u,p){
 }
 const techReach=(u,kind)=>kind==="skill"&&u.tech?.reach||u.range;
 // ── 조준 추적 ──
-// 겨눈 적이 발사 직전에 비켜도 헛치지 않는다. 아군과 적의 일반 공격·기술·마법에 똑같이 적용한다.
+// 겨눈 상대가 발사 직전에 비켜도 헛치지 않는다. 일반 공격·기술·마법에 적용한다.
+// 적의 공격은 피할 수 있다: 1초 전보다 일찍 벗어나거나, 언제든 그 적의 사거리 밖으로 나가면 맞지 않는다.
 // 발사 AIM_LOCK초 전부터는 조준이 고정되어 적을 따라가고, 그보다 일찍 벗어난 적은 GRAZE_REACH칸 안이면 스쳐 맞는다.
 // 이름이 붙은 적의 기술(enemySkill)은 붉은 칸을 보고 피하는 공격이라 따라가지 않는다.
 const AIM_LOCK=1,GRAZE_REACH=2,GRAZE_DAMAGE=.5;
@@ -6611,10 +6621,13 @@ function followAim(b,u,a){
   const o=strikeOrigin(u,to);a.dir=direction(to.x-o.x,to.y-o.y,a.dir);if(!u.oriented)u.dir=a.dir;
   return true;
 }
+// 겨눈 상대가 옮겨 간 칸에 지금도 공격이 닿는가
+const stillReach=(b,u,v,a)=>b.canUse(Object.assign(Object.create(u),{task:null,ap:1}),nearTile(v,a),a.kind,a.spell);
 function trackAim(b,u,a,final=false){
   const v=a.aim;if(!aimAlive(u,v))return;
   const inside=a.area.some(q=>unitAt(v,q));
   if(inside){if(a.duration-a.t<=AIM_LOCK)a.locked=true}
+  else if(u.team&&(!a.locked||!stillReach(b,u,v,a))){if(final&&!a.area.some(q=>b.units.some(w=>w.hp&&hostile(u,w)&&unitAt(w,q))))note(b,v,"회피!","#a9f0ff")}
   else if(a.locked)followAim(b,u,a);
   else if(final&&!(v.mark2?.until>b.clock&&!u.team)&&dist(nearTile(v,a),a)<=GRAZE_REACH&&followAim(b,u,a)){a.graze=v;note(b,v,"스침","#d5dfef")}
 }
@@ -6662,7 +6675,7 @@ function techPower(b,u,v,a){
   if(t.pair&&skillRank(u)>=3&&a.area.every(q=>b.units.some(w=>w.hp&&hostile(u,w)&&unitAt(w,q))))k+=.4;
   return k;
 }
-const techPierce=(u,v,a)=>!a.echo&&u.tech&&(u.tech.pierce||u.kitJob==="공성사수"&&skillRank(u)>=3&&unitAt(v,a));
+const techPierce=(u,v,a)=>a.echo?a.sharp:u.tech&&(u.tech.pierce||u.kitJob==="공성사수"&&skillRank(u)>=3&&unitAt(v,a));
 function techHit(b,u,v,a){
   if(a.struck)a.struck.push(v);
   if(!u.team&&v.team&&seraCombo(b,u,v,a));
@@ -6695,7 +6708,7 @@ function techAfter(b,u,a,count){
   const t=u.tech,r=skillRank(u),p=vec(a),alive=run=>()=>{if(u.hp)run()};
   if(rankOf(u,"전사",3)&&count)u.wait=Math.max(3,u.wait-1);
   if(t.double)after(b,1,alive(()=>strikeAgain(b,u,[p],t.power,{c:a.c})));
-  if(t.twin)after(b,t.twin,alive(()=>strikeAgain(b,u,r>=3?rowTiles(u,p):[p],t.power,{c:a.c})));
+  if(t.twin)after(b,t.twin,alive(()=>strikeAgain(b,u,r>=3?rowTiles(u,p):[p],t.power,{c:a.c,sharp:t.pierce})));
   const swept=a.area.map(vec);
   if(t.ember){
     const tiles=(r>=3?cells.filter(q=>swept.some(w=>dist(q,w)<=1)):swept).filter(q=>!same(q,u));
@@ -7122,7 +7135,7 @@ function techWorth(u,e,foes){
   if(!wide&&e.hp<=u.low&&game.canUse(u,attackTile(u,e,"attack"),"attack"))return false;
   if(wide)return foes.filter(v=>techArea(u,p).some(q=>unitAt(v,q))).length>1||t.delay>0&&e.ap>.6&&!e.raid&&!e.task||t.power>=1.45&&!moving;
   if(t.chain)return !moving;
-  if(t.pierce)return !!e.guard||!!e.armor||!!e.frontArmor&&!behind(u,e)||e.hp>u.high*2;
+  if(t.pierce&&!t.twin)return !!e.guard||!!e.armor||!!e.frontArmor&&!behind(u,e)||e.hp>u.high*2;
   if(t.double||t.twin||t.ember||t.afterimage)return !moving&&e.hp>u.high*.9;
   return !moving;
 }
@@ -8662,11 +8675,15 @@ function paintFixture(c,item,ox,oy,k){
   }
 }
 // 바닥 표시: 도착 지점, 레버, 화물차가 곧 지나갈 칸
-// 승패가 난 뒤: 안내 표시는 지우고, 발판·다리·무너진 바닥처럼 사람이 딛고 선 땅은 그대로 둔다.
-function drawRestingGround(){
+// 발판·다리·무너지는 바닥처럼 사람이 딛고 서는 땅. 이동 칸·공격 칸 표시를 덮지 않도록 표시보다 먼저 그린다.
+// 승패가 난 뒤에도 남는다(안내 표시만 사라진다).
+function drawStandingGround(){
   const f=game.fixtures;if(!f)return;
   if(f.fallen.size||f.shaking.size)drawCrumbling(f);
-  if(f.bridges)for(const p of [...f.bridges.groups[f.bridges.at]].sort((a,b)=>a.x+a.y-b.x-b.y))drawBridge(p,1,"#e3d6ff");
+  if(f.bridges){
+    const b=f.bridges,warn=!game.result&&bridgeWarn(f),grow=game.result?1:clamp((game.clock-b.since)/.5);
+    for(const p of [...b.groups[b.at]].sort((a,c)=>a.x+a.y-c.x-c.y))drawBridge(p,grow*(warn?.55+.35*Math.sin(clock*13):1),warn?"#ffb0c8":"#e3d6ff");
+  }
   for(const d of f.doors)if(d.kind==="plank"&&d.open)for(const p of plankOrder(d))drawPlank(project(p),p);
 }
 function drawFixtureGround(){
@@ -9011,7 +9028,6 @@ function paintPlow(c,item,x,y,k){
 }
 function drawHazardGround(f){
   drawCouncilGround(f);
-  if(f.fallen.size||f.shaking.size)drawCrumbling(f);
   if(f.plow?.hp&&f.plow.at<f.plow.path.length-1&&f.plow.next-game.clock<1.6){
     ctx.save();ctx.setLineDash([8,5]);
     for(const p of plowCells(f.plow,f.plow.at+1))if(!plowAt(p))tile(p,"#ff9b3d44","#ffb15c",2.8);
@@ -9674,9 +9690,7 @@ function drawBridge(p,alpha,edge){
 }
 function drawCitadelGround(f){
   if(f.bridges){
-    const b=f.bridges,left=Math.max(0,Math.ceil(b.next-game.clock)),warn=bridgeWarn(f),grow=clamp((game.clock-b.since)/.5);
-    const order=(a,c)=>a.x+a.y-c.x-c.y;
-    for(const p of [...b.groups[b.at]].sort(order))drawBridge(p,grow*(warn?.55+.35*Math.sin(clock*13):1),warn?"#ffb0c8":"#e3d6ff");
+    const b=f.bridges,left=Math.max(0,Math.ceil(b.next-game.clock)),warn=bridgeWarn(f);
     ctx.save();ctx.setLineDash([6,8]);
     for(const p of hiddenBridges(f))tile(p,"#8f7bd01c","#b8a4ee70",1.6);ctx.restore();
     for(const [i,g] of b.groups.entries())for(const box of f.stage.layout.fixtures.bridges[i]){
@@ -10137,10 +10151,9 @@ function drawEscapeGround(f){
   const r=f.stage.rule;
   if((r.outpost||r.valves)&&!game.result)drawObjectiveTiles({nodes:r.valves?flagsLeft(r):r.nodes,hold:r.hold});
   for(const d of f.doors){
-    if(d.kind==="plank")for(const p of plankOrder(d)){
+    if(d.kind==="plank"&&!d.open)for(const p of plankOrder(d)){
       const b=project(p);
-      if(!d.open){ctx.save();ctx.setLineDash([5,7]);path([{x:b.x-60,y:b.y},{x:b.x,y:b.y-26},{x:b.x+60,y:b.y},{x:b.x,y:b.y+26},{x:b.x-60,y:b.y}],"#e8f7ff66",1.6);ctx.restore();continue}
-      drawPlank(b,p);
+      ctx.save();ctx.setLineDash([5,7]);path([{x:b.x-60,y:b.y},{x:b.x,y:b.y-26},{x:b.x+60,y:b.y},{x:b.x,y:b.y+26},{x:b.x-60,y:b.y}],"#e8f7ff66",1.6);ctx.restore();
     }
     if(d.kind==="crate"&&d.open)for(const p of d.cells)tile(p,"#d9a45a1c","#e8bd7a88",1.4);
   }
@@ -15435,7 +15448,7 @@ function effectDraw(e){if(e.enemyEffect){const point=project(e);drawEnemyEffect(
   ctx.restore()
 }
 function draw(){const introShot=!!$("#intro");
-  ctx.clearRect(0,0,1600,900);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(battlefield(),-margin-camera.x,-margin-camera.y,1600+2*margin,900+2*margin);drawCurrent(ctx,curStage,clock,margin+camera.x,margin+camera.y);drawGround();
+  ctx.clearRect(0,0,1600,900);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(battlefield(),-margin-camera.x,-margin-camera.y,1600+2*margin,900+2*margin);drawCurrent(ctx,curStage,clock,margin+camera.x,margin+camera.y);drawGround();if(!introShot)drawStandingGround();
   const u=hero(),{cell,unit}=target(pointer),active=!introShot&&!siegeUiOpen()&&!game.result&&!isAuto(u)&&ready(u)&&!modal.open;
   const kind=charge?.kind||crateMode(u,unit,cell)||modeOn(unit),moving=kind==="move",routes=active&&moving?game.routes(u):null;
   const previewCell=armed==="magic"&&spell===5?u:cell;
@@ -15487,7 +15500,7 @@ function draw(){const introShot=!!$("#intro");
   }
   if(!introShot&&!game.result&&stageNow().rule.type==="objectives")drawObjectiveTiles();
   if(!introShot&&!game.result&&stageNow().rule.type==="siege")drawSiegeTerrain();
-  if(!introShot)game.result?drawRestingGround():drawFixtureGround();
+  if(!introShot&&!game.result)drawFixtureGround();
   for(const e of effects)if(e.type==="dust")effectDraw(e);
   
   const aim=kind==="heal"?(inRange(u,cell,kind)?unit:null):charge?game.units.find(e=>e.hp&&e.team&&unitAt(e,charge.cell)):unit?.team?unit:null;
